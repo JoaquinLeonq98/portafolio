@@ -1,0 +1,41 @@
+---
+import SectionHeading from './SectionHeading.astro';
+
+const steps = [
+  {
+    title: 'Diagnóstico',
+    body: 'Una llamada para entender tu negocio, el problema y cómo trabaja hoy tu equipo. Si hace falta, reviso tus hojas de cálculo, documentos o sistema actual.',
+  },
+  {
+    title: 'Propuesta por etapas',
+    body: 'Recibes el alcance, las entregas y una estimación honesta. Empezamos por lo que más valor da y dejamos claro qué queda para después.',
+  },
+  {
+    title: 'Desarrollo con avances visibles',
+    body: 'Trabajo en entregas cortas que puedes probar en un ambiente de prueba. Cada cambio pasa por revisión y pruebas antes de llegar a producción.',
+  },
+  {
+    title: 'Lanzamiento y soporte',
+    body: 'Publicamos, capacito a tu equipo y dejo la documentación. Después sigo con mantenimiento, correcciones y mejoras según lo que pidan los usuarios.',
+  },
+];
+---
+<section class="scroll-mt-24 border-t border-line bg-surface py-16 md:py-24" id="proceso" aria-labelledby="proceso-heading">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <SectionHeading
+      id="proceso-heading"
+      eyebrow="Cómo trabajo"
+      title="De la idea al sistema en producción"
+      subtitle="Un proceso simple para que sepas en cada momento qué se está construyendo, cuándo lo verás y cuánto cuesta."
+    />
+    <ol data-reveal-group class="grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2 lg:grid-cols-4">
+      {steps.map((step, index) => (
+        <li class="bg-surface p-7">
+          <span class="text-gradient text-4xl font-semibold tabular-nums tracking-[-0.03em]" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <h3 class="mt-5 text-lg font-semibold tracking-[-0.015em] text-ink">{step.title}</h3>
+          <p class="mt-3 text-[0.9375rem] leading-7 text-muted">{step.body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

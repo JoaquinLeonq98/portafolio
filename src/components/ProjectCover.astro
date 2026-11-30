@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import type { ProjectEntry } from '../data/projects';
+
+interface Props {
+  project: ProjectEntry;
+  /** Atributo `sizes` de la imagen responsiva. */
+  sizes: string;
+  class?: string;
+  eager?: boolean;
+}
+
+const { project, sizes, class: className, eager = false } = Astro.props;
+const cover = project.cover;
+const contain = cover?.fit === 'contain';
+const imgClass = contain
+  ? 'cover-img absolute left-1/2 top-1/2 max-h-[44%] max-w-[52%] -translate-x-1/2 -translate-y-1/2 object-contain'
+  : 'cover-img absolute inset-0 h-full w-full object-cover object-top';
+const loading = eager ? 'eager' : 'lazy';
+---
+
+<div
+  data-plate
+  class:list={['relative overflow-hidden bg-surface-2', className]}
+  style={contain && cover?.background ? `background:${cover.background}` : undefined}
+>
+  {cover ? (
+    typeof cover.src === 'string' ? (
+      <img src={cover.src} alt="" width="1200" height="750" loading={loading} decoding="async" class={imgClass} />
+    ) : (
+      <Image src={cover.src} alt="" widths={[480, 720, 960, 1280]} sizes={sizes} loading={loading} class={imgClass} />
+    )
+  ) : (
+    <div class="cover-type absolute inset-0 grid place-items-center p-8">
+      <p class="text-center text-[clamp(1.5rem,3vw,2.5rem)] font-semibold leading-none tracking-[-0.03em] text-ink/70">
+        {project.title}
+        <span class="mt-3 block text-sm font-medium tracking-normal text-muted">{project.kind}</span>
+      </p>
+    </div>
+  )}
+</div>
+
+<style>
+  .cover-img { transition: scale .7s cubic-bezier(.22, 1, .36, 1); }
+  .cover-type { background: var(--glow); }
+</style>

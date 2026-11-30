@@ -2,6 +2,17 @@ import { z } from 'zod';
 
 import { sanitizePlainText } from './sanitizePlainText';
 
+/** Opciones de «¿Qué necesitas?»: la clave viaja en el JSON, la etiqueta va al correo y al formulario. */
+export const projectTypes = {
+  web: 'Sitio web',
+  sistema: 'Sistema o plataforma a la medida',
+  saas: 'Producto SaaS o MVP',
+  soporte: 'Soporte o mejoras de un sistema existente',
+  empleo: 'Oferta de empleo o colaboración',
+  otro: 'Otro',
+} as const;
+export type ProjectType = keyof typeof projectTypes;
+
 export const contactPayloadSchema = z.object({
   name: z
     .string()
@@ -13,6 +24,9 @@ export const contactPayloadSchema = z.object({
     .toLowerCase()
     .max(254)
     .regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, { message: 'Email no válido' }),
+  projectType: z
+    .enum(Object.keys(projectTypes) as [ProjectType, ...ProjectType[]], { error: 'Tipo de proyecto no válido' })
+    .optional(),
   message: z
     .string()
     .transform((s) => sanitizePlainText(s, 4000))

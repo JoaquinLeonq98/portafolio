@@ -1,29 +1,55 @@
 ---
+/** Servicios en lenguaje de cliente, cada uno con un caso real como prueba. */
 const services = [
   {
-    title: 'Digitalizar tu negocio en la web',
-    body: 'Sitios y experiencias que venden, informan y captan contactos: mensaje claro, buena usabilidad en móvil y formularios que realmente convierten. Ideal para pymes que dan el salto digital o renuevan su presencia.',
+    icon: 'web',
+    title: 'Sitios web que generan clientes',
+    body: 'Sitios rápidos y claros, pensados para que el visitante entienda qué ofreces y te contacte: cotización por WhatsApp, formularios que sí llegan, agenda en línea y SEO local.',
+    ideal: 'Pymes, consultorios y empresas B2B que quieren más contactos.',
+    example: { label: 'Solvatec', href: '/proyectos/solvatec' },
   },
   {
-    title: 'Software a la medida de tus procesos',
-    body: 'Cuando las hojas de cálculo ya no alcanzan: herramientas internas, paneles y flujos que ordenan inventarios, pedidos, citas o seguimiento de clientes. Te acompaño de la idea al despliegue, con entregas por etapas.',
+    icon: 'system',
+    title: 'Plataformas y sistemas a la medida',
+    body: 'Cuando las hojas de cálculo ya no alcanzan: portales internos, paneles y flujos que ordenan horas, órdenes de compra, solicitudes o inventarios, con permisos por rol y reportes.',
+    ideal: 'Equipos que operan procesos repetitivos o regulados.',
+    example: { label: 'Portal NCS', href: '/proyectos/portal-ncs' },
   },
   {
-    title: 'Calidad y rigor en entornos exigentes',
-    body: 'Trayectoria en sectores altamente regulados: pruebas exhaustivas, trazabilidad y cumplimiento de estándares de seguridad y operación. Pensado para equipos que no pueden permitirse fallos en producción ni sorpresas ante auditorías.',
+    icon: 'product',
+    title: 'Productos SaaS y MVP',
+    body: 'De la idea a un producto que se puede vender: alcance por etapas, arquitectura que escala, cobro por módulos y una landing que explica el valor. Lo hacemos con nuestro propio SaaS.',
+    ideal: 'Emprendedores y empresas que quieren lanzar un producto digital.',
+    example: { label: 'Prizmma', href: '/proyectos/prizmma' },
   },
   {
-    title: 'Freelance de confianza para equipos y reclutadores',
-    body: 'Puedo integrarme a tu equipo de producto o entregar proyectos cerrados con documentación y handover claros. Comunicación directa, estimaciones honestas y foco en el resultado que importa al negocio.',
+    icon: 'support',
+    title: 'Soporte, mejoras y automatización',
+    body: 'Mantenimiento, correcciones y nuevas funciones sobre sistemas en producción, más automatizaciones con IA con revisión humana: evidencias, reportes y tareas que hoy se hacen a mano.',
+    ideal: 'Negocios con un sistema que necesita evolucionar sin detenerse.',
+    example: { label: 'Consultorio psicoterapéutico', href: '/proyectos/sulem-rodriguez-psicoterapeuta' },
   },
 ];
 ---
 
-<ul data-reveal-group class="grid border-t border-line md:grid-cols-2">
-  {services.map((service, index) => (
-    <li class:list={['service border-b border-line py-8 md:py-10', index % 2 === 0 ? 'md:pr-12 md:border-r' : 'md:pl-12']}>
-      <h3 class="text-xl font-semibold tracking-[-0.02em] text-ink md:text-2xl">{service.title}</h3>
-      <p class="mt-4 max-w-[58ch] text-base leading-7 text-muted">{service.body}</p>
+<ul data-reveal-group class="grid gap-6 md:grid-cols-2">
+  {services.map((service) => (
+    <li class="card flex flex-col p-7 sm:p-8">
+      <span class="grid h-12 w-12 place-items-center rounded-xl border border-line bg-surface-2 text-accent" aria-hidden="true">
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          {service.icon === 'web' && <><rect x="3" y="4" width="18" height="14" rx="2" /><path d="M3 8h18M8 21h8M12 18v3" /></>}
+          {service.icon === 'system' && <><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><path d="M17.5 14v7M14 17.5h7" /></>}
+          {service.icon === 'product' && <><path d="M12 3 3 8l9 5 9-5-9-5Z" /><path d="m3 13 9 5 9-5M3 18l9 5 9-5" opacity=".55" /></>}
+          {service.icon === 'support' && <><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z" /></>}
+        </svg>
+      </span>
+      <h3 class="mt-6 text-xl font-semibold tracking-[-0.02em] text-ink md:text-2xl">{service.title}</h3>
+      <p class="mt-3 text-base leading-7 text-muted">{service.body}</p>
+      <p class="mt-4 text-sm leading-6 text-muted"><span class="font-medium text-ink">Ideal para:</span> {service.ideal}</p>
+      <p class="mt-auto pt-6 text-sm">
+        <span class="text-muted">Caso:</span>
+        <a href={service.example.href} class="link-ink font-medium">{service.example.label} <span aria-hidden="true">→</span></a>
+      </p>
     </li>
   ))}
 </ul>

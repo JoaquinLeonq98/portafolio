@@ -9,26 +9,16 @@ export type ExperienceEntry = {
 /** Experiencia profesional tomada del CV 2026 (ES). */
 export const experience: ExperienceEntry[] = [
   {
-    org: 'Tridot México',
-    role: 'Cofundador · Desarrollador full-stack y automatización con IA',
+    org: 'Nuluvo',
+    role: 'Cofundador · Desarrollo full-stack, producto y automatización con IA',
     period: '2026 – actualidad',
     place: 'Querétaro (remoto)',
     points: [
-      'Cofundé un estudio de diseño y desarrollo para pymes y empresas: sitios, software a la medida, puntos de venta, SEO y mantenimiento (tridotmx.com).',
-      'L&G System: plataforma para una unidad de verificación de comercio exterior, en un equipo de tres personas (NestJS, Drizzle, PostgreSQL, Next.js 16, AWS Cognito, Amplify y S3).',
-      'Convertí las juntas con el cliente en épicas e issues de Linear; corregí el foliado de solicitudes y cubrí el flujo con pruebas e2e (Playwright y Testcontainers).',
-      'Automaticé la prospección comercial con un agente de IA: investigación de leads, correos personalizados por Gmail y bitácora para no duplicar contactos.',
-    ],
-  },
-  {
-    org: 'Asistencia 40H',
-    role: 'Cofundador · Producto y arquitectura',
-    period: 'Septiembre 2026 – actualidad',
-    place: 'Querétaro (SaaS en desarrollo)',
-    points: [
-      'SaaS multiempresa para que las pymes registren la jornada conforme a la reforma de 40 horas (LFT, art. 132 fr. XXXIV).',
-      'Orquesté agentes de IA especializados para el plan técnico, el SRS y los AGENTS.md, con verificación legal en fuentes primarias (DOF, LFT).',
-      'Arquitectura prevista: Angular + Tailwind + Material (PWA) y Rust en Cloudflare Workers (Durable Objects, D1, R2, Queues).',
+      'Cofundé Nuluvo, estudio de software para empresas mexicanas: plataformas a la medida, sitios web, SEO y mantenimiento.',
+      'Somos dueños de Prizmma (prizmma.app), plataforma de recursos humanos por módulos: API FastAPI en Cloudflare Workers con datos aislados por empresa, app web Angular y app móvil con Expo.',
+      'L&G System: plataforma para una unidad de verificación de comercio exterior, en un equipo de tres personas (NestJS, Drizzle, PostgreSQL, Next.js y AWS).',
+      'Sitios para clientes como Solvatec, con cotización por WhatsApp, reclutamiento en línea y SEO local.',
+      'Automaticé la prospección comercial con un agente de IA: investigación de leads, correos personalizados y bitácora para no duplicar contactos.',
     ],
   },
   {
@@ -39,7 +29,7 @@ export const experience: ExperienceEntry[] = [
     points: [
       'Diseño y desarrollo de aplicaciones web con Next.js, Astro y NestJS; backends con Spring Boot y PostgreSQL.',
       'Responsable del flujo de despliegue: AWS, Vercel y VPS con Docker.',
-      'Portal de registro de horas para NCS y, en 2026, especificación funcional del módulo que genera evidencias de prueba (de Excel a Word por lote).',
+      'Portal de operación para NCS: horas por proyecto, capacidad, órdenes de compra y evidencias de prueba generadas en lote desde Excel.',
     ],
   },
   {
