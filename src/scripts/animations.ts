@@ -8,19 +8,19 @@ const motion = gsap.matchMedia();
 motion.add('(prefers-reduced-motion: no-preference)', () => {
   const entrances = new Map<Element, gsap.core.Animation>();
   const intro = gsap.timeline({ defaults: { ease: 'expo.out', clearProps: 'opacity,transform,transition' } });
-  gsap.set('header nav > *, [data-hero-copy] > *', { transition: 'none' });
+  gsap.set('header nav > *, [data-hero-copy] > *, [data-hero-visual]', { transition: 'none' });
   intro.from('header nav > *', { y: -8, opacity: 0, duration: .6, stagger: .05 }, 0);
   const hero = document.querySelector('[data-hero-copy]');
   if (hero) {
     intro.from(hero.children, { y: 22, opacity: 0, duration: 1, stagger: .08 }, .1);
-    intro.from('#indice-heading, #indice-heading + ol > li', { y: 12, opacity: 0, duration: .8, stagger: .045 }, .3);
+    intro.from('[data-hero-visual]', { y: 32, opacity: 0, duration: 1.2 }, .35);
   }
 
-  // Lámina: se descubre desde el medianil hacia afuera, como al abrir el pliego.
+  // Portada de cada proyecto: se descubre de abajo hacia arriba al entrar en pantalla.
   document.querySelectorAll<HTMLElement>('[data-plate]').forEach(plate => {
-    const fromRight = plate.closest('.spread--right') !== null;
+    if (plate.closest('[data-hero-visual]')) return;
     const tween = gsap.fromTo(plate,
-      { clipPath: fromRight ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' },
+      { clipPath: 'inset(100% 0 0 0)' },
       {
         clipPath: 'inset(0 0% 0 0%)', duration: 1.1, ease: 'expo.out', clearProps: 'clipPath',
         scrollTrigger: { trigger: plate, start: 'top 88%', once: true },

@@ -10,16 +10,16 @@ web
 
 Two audiences with equal weight:
 
-- **Clients:** pymes and companies in Mexico evaluating whether to hire Joaquín (freelance or through Tridot México) for a website, custom software, or automation. They need to understand what he builds, see real projects, and contact him.
+- **Clients:** pymes and companies in Mexico evaluating whether to hire Joaquín (freelance or through Nuluvo, his studio) for a website, custom software, or automation. They need to understand what he builds, see real projects, and contact him.
 - **Recruiters and technical teams:** people screening him for a full-stack role or contract. They need stack, experience, depth of past work, and the CV.
 
 ## Product Purpose
 
-Personal portfolio of Joaquín León Quero, full-stack developer and IT management engineer in Querétaro. It shows projects with enough technical context to judge them, offers services, and converts visits into contact (form, email, phone) or a CV download. Success: a visitor knows who he is and what he builds within the first viewport, and finds a project relevant to them within seconds.
+Personal portfolio of Joaquín León Quero, full-stack developer and IT management engineer in Querétaro. It shows projects with enough technical context to judge them, offers services, and converts visits into contact (form, email, phone) or a CV download. Success: a visitor knows what he builds and how to hire him within the first viewport, finds a relevant case (challenge, solution, outcomes, support) within seconds, and contacts him (form, WhatsApp) or downloads the CV.
 
 ## Positioning
 
-Full-stack developer who combines product delivery (web, backend, deployment) with banking-grade rigor (COBOL/Mainframe at BBVA, QA certification of Base24 EPS and PCI) and AI-assisted automation with human review. Cofounder of Tridot México.
+Full-stack developer who combines product delivery (web, backend, deployment) with banking-grade rigor (COBOL/Mainframe at BBVA, QA certification of Base24 EPS and PCI) and AI-assisted automation with human review. Cofounder of Nuluvo, the studio that owns Prizmma (HR SaaS, https://prizmma.app/).
 
 ## Operating Context
 
@@ -36,7 +36,7 @@ Full-stack developer who combines product delivery (web, backend, deployment) wi
 
 ## Brand Commitments
 
-- Name and mark: "JLQ." with the accent-colored period.
+- Name and mark: "JLQ." with the accent-colored period. Tridot México no longer exists; the studio is Nuluvo.
 - Palette the user explicitly wants to keep: deep slate (`slate-950` ground in dark) with sky and violet accents.
 - Typeface currently in use: Onest Variable.
 - Real portrait photo (`src/assets/JoaquinPerfil.jpg`).
@@ -46,7 +46,7 @@ Full-stack developer who combines product delivery (web, backend, deployment) wi
 - Projects with real data, client logos and screenshots in `src/assets/projects/` and `public/projects/`.
 - CV PDF: `public/CV_Joaquin_Leon_2026_ES.pdf`.
 - Bank Core technical documentation PDF.
-- No testimonials, client counts, or metrics are approved for the site; do not invent them.
+- No testimonials or business metrics are approved for the site; do not invent them. Counts taken from the repos (commits) are allowed when stated as such.
 
 ## Product Principles
 

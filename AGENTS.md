@@ -17,30 +17,27 @@ Sitio personal de **Joaquín León Quero** (Astro 7 + Tailwind + TypeScript, des
 
 ## Cómo añadir o editar un proyecto
 
-1. Añadir entrada en el array `projects` de `src/data/projects.ts`.
-2. **Preview de tarjeta:** `previewSrc` (URL, `/public/…` o import de `src/assets/`). Si falta, se usa `/projects/placeholder.svg`.
-3. **Galería:** opcional; items `{ image: ImageMetadata, alt }` (local) o `{ src, alt }` (URL/`public/`).
-4. **`inDevelopment: true`** muestra badge «En desarrollo» en tarjeta y ficha.
-5. **`href`** opcional; sin él no aparece «Visitar sitio».
-6. Iconos de stack: `{ name, icon }` (local en `StackIcon`) o `{ name, remoteIcon }` (Simple Icons CDN).
+1. Añadir entrada en el array `projects` de `src/data/projects.ts`. El primero del array es el destacado (tarjeta ancha).
+2. **Campos de caso:** `challenge` (el reto), `fullDescription` (lo que construimos), `outcomes` (qué se resolvió, sin métricas inventadas) y `support` (acompañamiento). Los dos últimos son opcionales.
+3. **Clasificación:** `category` (`saas`, `plataforma`, `web`, `demo`) alimenta los filtros; `status` (`produccion`, `desarrollo`, `entregado`, `demo`) la insignia.
+4. **Portada:** `cover: { src, fit?, background? }`. Capturas con `fit` por defecto; logos con `fit: 'contain'` y `background`. Sin `cover` se muestra el título como composición tipográfica.
+5. **Galería:** opcional; items `{ image: ImageMetadata, alt }` (local) o `{ src, alt }` (URL/`public/`).
+6. **`href`** opcional; sin él no aparece «Visitar sitio».
+7. Iconos de stack: `{ name, icon }` (local en `StackIcon`) o `{ name, remoteIcon }` (Simple Icons CDN).
+8. Datos de contacto (correo, teléfono, WhatsApp): solo en `src/data/contact.ts`.
 
 ## Proyectos actuales (resumen)
 
-### Consultorio Psicoterapéutico (`sulem-rodriguez-psicoterapeuta`)
-- **Estado:** terminado.
-- Agenda propia + Google Calendar. Dominio: https://psicologia-sulem.com/
+### Nuluvo y Prizmma
+- Nuluvo es el estudio que cofundó Joaquín (sustituye a Tridot México, que ya no existe).
+- `prizmma`: SaaS propio de RH por módulos, https://prizmma.app/ (repos locales en `~/Projects/saas`). Reglas de textos: no decir «cumple con la STPS» ni «certificado»; lo no construido va como «Próximamente».
 
-### Portal NCS (`portal-ncs`) — en producción
-- Control de horas. Próximo módulo: evidencias Word por lote desde matriz Excel (especificación lista). URL privada: https://portal.ncs.com.mx
-
-### L&G System (`lg-system`) — en desarrollo
-- UVA de etiquetado (NestJS, Next.js 16, Drizzle, AWS Cognito/Amplify/S3, Playwright).
-
-### Tridot / Asistencia 40H / POS
-- `tridot-mexico` (estudio, tridotmx.com), `asistencia-40h` (SaaS 40 h), `punto-de-venta`.
-
-### Otros
-- `bank-core`, `cafeteria-wordpress-astro`, `coparmex-evo-queretaro`, `zyra-mexico`
+### Clientes
+- `portal-ncs` (en producción, https://portal.ncs.com.mx): horas, capacidad, órdenes de compra, reportes y evidencias de QA en lote.
+- `lg-system` (en desarrollo, confidencial): UVA de etiquetado.
+- `solvatec` (https://solvatec.com.mx/): sitio de maquila y logística.
+- `sulem-rodriguez-psicoterapeuta` (https://psicologia-sulem.com/): agenda con Google Calendar.
+- `zyra-mexico`, `coparmex-evo-queretaro`, `bank-core` (demo), `cafeteria-wordpress-astro`, `punto-de-venta`.
 
 ## Convenciones
 

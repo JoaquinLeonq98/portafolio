@@ -1,26 +1,30 @@
 ---
+import { projectStatuses, type ProjectStatus } from '../data/projects';
+
 interface Props {
+  status: ProjectStatus;
   class?: string;
 }
 
-const { class: className } = Astro.props;
+const { status, class: className } = Astro.props;
+const tone = { produccion: 'text-live', desarrollo: 'text-pending', entregado: 'text-accent', demo: 'text-folio' }[status];
 ---
 
-<span class:list={['inline-flex w-fit items-center gap-2 text-sm font-medium text-pending', className]}>
-  <span class="status-dot relative flex h-1.5 w-1.5" aria-hidden="true">
-    <span class="absolute inset-0 rounded-full bg-pending"></span>
+<span class:list={['inline-flex w-fit items-center gap-2 text-sm font-medium', tone, className]}>
+  <span class:list={['status-dot relative flex h-1.5 w-1.5', status === 'desarrollo' && 'status-dot--pulse']} aria-hidden="true">
+    <span class="absolute inset-0 rounded-full bg-current"></span>
   </span>
-  En desarrollo
+  {projectStatuses[status]}
 </span>
 
 <style>
   @media (prefers-reduced-motion: no-preference) {
-    .status-dot::before {
+    .status-dot--pulse::before {
       content: '';
       position: absolute;
       inset: 0;
       border-radius: 9999px;
-      background: var(--pending);
+      background: currentColor;
       animation: status-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
     }
   }

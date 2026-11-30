@@ -3,7 +3,7 @@ import { env } from 'cloudflare:workers';
 import { Resend } from 'resend';
 import { ZodError } from 'zod';
 
-import { contactPayloadSchema } from '../../lib/contact-schema';
+import { contactPayloadSchema, projectTypes } from '../../lib/contact-schema';
 import { allowContactSubmission } from '../../lib/rate-limit';
 
 export const prerender = false;
@@ -90,9 +90,11 @@ export const POST: APIRoute = async (context) => {
   }
 
   const resend = new Resend(apiKey);
+  const projectType = data.projectType ? projectTypes[data.projectType] : 'Sin especificar';
   const text = [
     `Nombre: ${data.name}`,
     `Email: ${data.email}`,
+    `Necesita: ${projectType}`,
     '',
     'Mensaje:',
     data.message,
@@ -105,7 +107,7 @@ export const POST: APIRoute = async (context) => {
       from,
       to: [to],
       replyTo: data.email,
-      subject: `Portafolio: mensaje de ${data.name}`,
+      subject: `Portafolio (${projectType}): mensaje de ${data.name}`,
       text,
     });
 
