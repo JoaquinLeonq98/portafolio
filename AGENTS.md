@@ -47,7 +47,7 @@ Sitio personal de **Joaquín León Quero** (Astro 7 + Tailwind + TypeScript, des
 ### Clientes
 - `portal-ncs` (en producción, https://portal.ncs.com.mx): horas, capacidad, órdenes de compra, reportes y evidencias de QA en lote.
 - `lg-system` (en desarrollo, confidencial): UVA de etiquetado.
-- `solvatec` (https://solvatec.com.mx/): sitio de maquila y logística.
+- `solvatec` (https://solvatec.com.mx/): sitio de maquila y logística. Correos con Cloudflare Email Service (no Resend); la foto principal es de stock, no decir «solo fotos reales».
 - `sulem-rodriguez-psicoterapeuta` (https://psicologiaconsule.com/): agenda con Google Calendar.
 - `zyra-mexico`, `coparmex-evo-queretaro`, `bank-core` (demo), `cafeteria-wordpress-astro`, `punto-de-venta`.
 
