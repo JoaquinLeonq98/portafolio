@@ -1,155 +1,60 @@
----
-const links = [
-  { href: '/#proyectos', label: 'Proyectos' },
-  { href: '/#servicios', label: 'Servicios' },
-  { href: '/#proceso', label: 'Cómo trabajo' },
-  { href: '/#sobre-mi', label: 'Sobre mí' },
-  { href: '/#experiencia', label: 'Trayectoria' },
-];
----
-<header class="site-header sticky top-0 z-50 border-b border-line">
-  <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8" aria-label="Principal">
-    <a
-      href="/#inicio"
-      aria-label="Joaquín León Quero, inicio"
-      class="inline-flex min-h-11 items-center text-lg font-semibold tracking-tight text-ink transition hover:text-accent"
-    >
-      JLQ<span class="text-accent">.</span>
-    </a>
-
-    <div class="flex items-center gap-1 md:order-last">
-      <button
-        type="button"
-        class="theme-toggle inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-muted transition hover:text-ink"
-        data-theme-toggle
-        aria-label="Cambiar a tema oscuro"
-        aria-pressed="false"
-      >
-        <svg class="theme-icon-moon h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-          <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" stroke-linejoin="round" />
-        </svg>
-        <svg class="theme-icon-sun h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" stroke-linecap="round" />
-        </svg>
-      </button>
-      <button
-        type="button"
-        id="nav-toggle"
-        class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-muted transition hover:text-ink md:hidden"
-        aria-expanded="false"
-        aria-controls="nav-panel"
-        aria-label="Abrir menú"
-      >
-        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 8h16M4 16h16" />
-        </svg>
-      </button>
-    </div>
-
-    <div
-      id="nav-panel"
-      class="nav-panel absolute left-0 right-0 top-full hidden flex-col gap-1 border-b border-line px-5 py-4 md:static md:ml-auto md:flex md:flex-row md:items-center md:gap-1 md:border-0 md:p-0"
-    >
-      {links.map((link) => (
-        <a class="nav-link inline-flex min-h-11 items-center px-3 text-sm text-muted transition hover:text-ink" href={link.href}>
-          {link.label}
-        </a>
-      ))}
-      <a class="button-primary button-sm mt-2 md:ml-3 md:mt-0" href="/#contacto">Cotizar proyecto</a>
-    </div>
+<header class="cabecera ancho">
+  <a class="marca" href="/#inicio" aria-label="Joaquín León Quero, inicio">Joaquín León</a>
+  <nav aria-label="Principal">
+    <a href="/#proyectos">Proyectos</a>
+    <a class="solo-escritorio" href="/#servicios">Servicios</a>
+    <a href="/#trayectoria"><span class="solo-escritorio">Trayectoria</span><span class="solo-movil">CV</span></a>
   </nav>
+  <button class="tema" type="button" aria-label="Cambiar a tema oscuro">
+    <svg class="luna" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"></path>
+    </svg>
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.2"></circle>
+      <path
+        d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"
+      ></path>
+    </svg>
+  </button>
+  <a class="boton lleno" href="#contacto">Hablemos</a>
 </header>
 
-<style>
-  .site-header { background: color-mix(in oklab, var(--paper) 86%, transparent); backdrop-filter: saturate(1.4) blur(14px); }
-  .nav-panel { background: var(--paper); }
-  @media (min-width: 768px) { .nav-panel { background: transparent; } }
-  .nav-link { text-decoration-line: underline; text-decoration-color: transparent; text-underline-offset: 6px; }
-  .nav-link:hover { text-decoration-color: var(--accent); }
-  .theme-icon-sun { display: none; }
-  :global([data-theme='dark']) .theme-icon-sun { display: block; }
-  :global([data-theme='dark']) .theme-icon-moon { display: none; }
-</style>
-
 <script>
-  import { gsap } from 'gsap';
+  import { quieto, repintarLienzos } from '../scripts/lienzo';
 
-  const toggle = document.getElementById('nav-toggle');
-  const panel = document.getElementById('nav-panel');
-  const themeToggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
-  const themeColor = document.querySelector('[data-theme-color]');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let menuAnimation: gsap.core.Tween | undefined;
+  const html = document.documentElement;
+  const boton = document.querySelector<HTMLButtonElement>('.tema')!;
+  const colorNavegador = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!;
 
-  function syncThemeLabel() {
-    const dark = document.documentElement.dataset.theme === 'dark';
-    themeToggle?.setAttribute('aria-label', dark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
-    themeToggle?.setAttribute('aria-pressed', dark ? 'true' : 'false');
-    themeColor?.setAttribute('content', dark ? '#020617' : '#f4f6f9');
+  function aplicar(tema: 'light' | 'dark') {
+    html.dataset.theme = tema;
+    colorNavegador.content = tema === 'dark' ? '#000000' : '#ffffff';
+    boton.setAttribute('aria-label', tema === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+    repintarLienzos();
   }
+  aplicar(html.dataset.theme === 'dark' ? 'dark' : 'light');
 
-  function applyTheme(theme: 'light' | 'dark') {
-    document.documentElement.dataset.theme = theme;
-    syncThemeLabel();
-  }
-
-  themeToggle?.addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('theme', next); } catch { /* almacenamiento bloqueado */ }
-    if (!document.startViewTransition || reducedMotion.matches) applyTheme(next);
-    else document.startViewTransition(() => applyTheme(next));
-  });
-
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
-    let stored: string | null = null;
-    try { stored = localStorage.getItem('theme'); } catch { /* almacenamiento bloqueado */ }
-    if (!stored) applyTheme(event.matches ? 'dark' : 'light');
-  });
-  syncThemeLabel();
-
-  function clearMenuAnimation() {
-    menuAnimation?.kill();
-    if (panel) gsap.set(panel.children, { clearProps: 'opacity,transform,transition' });
-  }
-  reducedMotion.addEventListener('change', clearMenuAnimation);
-  window.matchMedia('(min-width: 768px)').addEventListener('change', clearMenuAnimation);
-
-  function closeMenu() {
-    clearMenuAnimation();
-    panel?.classList.add('hidden');
-    toggle?.setAttribute('aria-expanded', 'false');
-    toggle?.setAttribute('aria-label', 'Abrir menú');
-  }
-
-  toggle?.addEventListener('click', () => {
-    clearMenuAnimation();
-    panel?.classList.toggle('hidden');
-    const open = panel ? !panel.classList.contains('hidden') : false;
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-    if (open && panel && !reducedMotion.matches) {
-      gsap.set(panel.children, { transition: 'none' });
-      menuAnimation = gsap.fromTo(panel.children, { y: -8, opacity: 0 }, {
-        y: 0, opacity: 1, duration: .3, stagger: .035, ease: 'power2.out', clearProps: 'opacity,transform,transition',
-      });
+  /* El tema nuevo entra como puntos que crecen. */
+  boton.addEventListener('click', () => {
+    const tema = html.dataset.theme === 'dark' ? 'light' : 'dark';
+    try {
+      localStorage.setItem('theme', tema);
+    } catch {
+      /* almacenamiento bloqueado */
     }
+    if (!document.startViewTransition || quieto.matches) return aplicar(tema);
+    html.classList.add('cambiando-tema');
+    document.startViewTransition(() => aplicar(tema)).finished.finally(() => html.classList.remove('cambiando-tema'));
   });
 
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
-      closeMenu();
-      toggle.focus();
+  /* Mientras nadie elija a mano, el sitio sigue al sistema. */
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    let elegido: string | null = null;
+    try {
+      elegido = localStorage.getItem('theme');
+    } catch {
+      /* almacenamiento bloqueado */
     }
-  });
-
-  panel?.addEventListener('focusin', clearMenuAnimation);
-
-  panel?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      if (window.matchMedia('(max-width: 767px)').matches) closeMenu();
-    });
+    if (!elegido) aplicar(e.matches ? 'dark' : 'light');
   });
 </script>
-
-<noscript><style>#nav-toggle,[data-theme-toggle]{display:none}#nav-panel{display:flex;position:static;flex-wrap:wrap;flex-direction:row}header nav{flex-wrap:wrap}</style></noscript>

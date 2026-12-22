@@ -1,21 +1,5 @@
-# Security Policy
+# Seguridad
 
-## Supported Versions
+Solo recibe correcciones la versión publicada en https://joaquinleon.dev (rama `master`).
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
-
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
-
-## Reporting a Vulnerability
-
-Use this section to tell people how to report a vulnerability.
-
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Si encuentras una vulnerabilidad, no abras un issue público: escribe desde el formulario de https://joaquinleon.dev/#contacto con los pasos para reproducirla.

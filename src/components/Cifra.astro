@@ -1,0 +1,14 @@
+---
+interface Props {
+  texto: string;
+}
+const { texto } = Astro.props;
+---
+
+<canvas class="cifra-puntos" data-texto={texto} role="img" aria-label={texto}></canvas>
+
+<script>
+  import { iniciarCifra } from '../scripts/cifra';
+
+  document.querySelectorAll<HTMLCanvasElement>('.cifra-puntos').forEach(iniciarCifra);
+</script>

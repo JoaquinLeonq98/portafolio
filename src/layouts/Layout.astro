@@ -1,49 +1,96 @@
 ---
 import '@fontsource-variable/onest';
+import letra from '@fontsource-variable/onest/files/onest-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 
 interface Props {
   title: string;
-  description?: string;
+  description: string;
+  /** Datos estructurados de schema.org para buscadores. */
+  datos?: Record<string, unknown>;
+  /** Fuera de los buscadores y sin URL canónica. */
+  noIndexar?: boolean;
+  /** El contacto va pegado al bloque anterior, sin el espacio de sección. */
+  contactoPegado?: boolean;
 }
-const {
-  title,
-  description = 'Joaquín León Quero, desarrollador full-stack en Querétaro y cofundador de Nuluvo, dueños de Prizmma. Software a la medida, sitios web que generan clientes y productos SaaS para empresas mexicanas.',
-} = Astro.props;
+const { title, description, datos, noIndexar = false, contactoPegado = false } = Astro.props;
+
+const url = new URL(Astro.url.pathname, Astro.site);
+const imagen = new URL('/compartir.png', Astro.site);
 ---
+
 <!doctype html>
-<html lang="es">
+<html lang="es-MX">
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f4f6f9" data-theme-color />
+    <meta name="theme-color" content="#ffffff" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:site_name" content="Joaquín León" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:image" content={imagen} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Logo JL de Joaquín León. En remoto para México y otros países. Software, web e IA."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    {noIndexar ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={letra} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
+    {
+      datos && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify({ '@context': 'https://schema.org', ...datos }).replaceAll('<', '\\u003c')}
+        />
+      )
+    }
     <script is:inline>
+      /* Antes del CSS: fija el tema sin destello */
       (function () {
-        var stored = null;
-        try { stored = localStorage.getItem('theme'); } catch (e) {}
-        var theme = stored === 'light' || stored === 'dark'
-          ? stored
-          : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        document.documentElement.dataset.theme = theme;
-        var meta = document.querySelector('[data-theme-color]');
-        if (meta) meta.setAttribute('content', theme === 'dark' ? '#020617' : '#f4f6f9');
+        var html = document.documentElement;
+        var elegido = null;
+        try {
+          elegido = localStorage.getItem('theme');
+        } catch (e) {}
+        var oscuro = elegido ? elegido === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        html.dataset.theme = oscuro ? 'dark' : 'light';
+        html.classList.add('js');
+        document.querySelector('meta[name="theme-color"]').content = oscuro ? '#000000' : '#ffffff';
       })();
     </script>
   </head>
-  <body class="min-h-screen bg-paper text-ink antialiased">
-    <a href="#contenido" class="skip-link">Saltar al contenido</a>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
     <Header />
-    <slot />
+    <main id="contenido" tabindex="-1"><slot /></main>
+    <Footer pegado={contactoPegado} />
     <script>
-      import '../scripts/animations';
+      /* Aparecer al bajar */
+      const ver = new IntersectionObserver(
+        (entradas) =>
+          entradas.forEach(({ isIntersecting, target }) => {
+            if (!isIntersecting) return;
+            target.classList.add('visto');
+            ver.unobserve(target);
+          }),
+        { rootMargin: '0px 0px -6% 0px' },
+      );
+      document.querySelectorAll('.sube').forEach((el) => ver.observe(el));
     </script>
   </body>
 </html>

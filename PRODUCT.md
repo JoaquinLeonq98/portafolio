@@ -10,12 +10,12 @@ web
 
 Two audiences with equal weight:
 
-- **Clients:** pymes and companies in Mexico evaluating whether to hire Joaquín (freelance or through Nuluvo, his studio) for a website, custom software, or automation. They need to understand what he builds, see real projects, and contact him.
+- **Clients:** pymes and companies in Mexico and, remotely, other countries evaluating whether to hire Joaquín (freelance or through Nuluvo, his studio) for a website, custom software, or automation. They need to understand what he builds, see real projects, and contact him.
 - **Recruiters and technical teams:** people screening him for a full-stack role or contract. They need stack, experience, depth of past work, and the CV.
 
 ## Product Purpose
 
-Personal portfolio of Joaquín León Quero, full-stack developer and IT management engineer in Querétaro. It shows projects with enough technical context to judge them, offers services, and converts visits into contact (form, email, phone) or a CV download. Success: a visitor knows what he builds and how to hire him within the first viewport, finds a relevant case (challenge, solution, outcomes, support) within seconds, and contacts him (form, WhatsApp) or downloads the CV.
+Personal portfolio of Joaquín León Quero, full-stack developer and IT management engineer based in Querétaro who works remotely for Mexico and other countries. It shows projects with enough technical context to judge them, offers services, and converts visits into contact (form, email, phone) or a CV download. Success: a visitor knows what he builds and how to hire him within the first viewport, finds a relevant case (challenge, solution, outcomes, support) within seconds, and contacts him (form, WhatsApp) or downloads the CV.
 
 ## Positioning
 
@@ -24,20 +24,20 @@ Full-stack developer who combines product delivery (web, backend, deployment) wi
 ## Operating Context
 
 - Visitors arrive from the CV, LinkedIn, GitHub, or direct outreach; many on mobile.
-- Project detail pages (`/proyectos/[slug]`) carry the depth: description, technical sheet, stack, gallery, confidentiality notes.
+- `/proyectos` lists every project with a type filter. Project pages (`/proyectos/[slug]`) carry the depth: a short visual story first, then full texts, technical sheet, gallery and confidentiality notes folded under "A detalle".
 - Several client projects are confidential: no screenshots of internal apps (NCS portal, L&G System, Zyra core).
 
 ## Capabilities and Constraints
 
 - Astro 7 + Tailwind 4 + TypeScript, deployed on Cloudflare Workers; only `/api/contact` is on-demand.
 - Projects live in `src/data/projects.ts` (single source). Contact form posts to `/api/contact` (Resend).
-- Copy is in Spanish. The CV (`public/CV_Joaquin_Leon_2026_ES.pdf`, Oct 2026) is the source of truth for profile, experience, skills and featured work.
-- Must support light and dark themes (user request, Oct 2026). Sulem live URL is `https://psicologia-sulem.com/`. NCS next module (Excel → Word evidence batches) is specified and not yet built.
+- Copy is in Spanish. The CV (`public/CV_Joaquin_Leon_2026_ES.pdf`, Dec 2026) is the source of truth for profile, experience, skills and featured work.
+- Must support light and dark themes (user request, Oct 2026). Sulem live URL is `https://sulem-rodriguez-psicoterapia.netlify.app/`. NCS next module (Excel → Word evidence batches) is specified and not yet built.
 
 ## Brand Commitments
 
-- Name and mark: "JLQ." with the accent-colored period. Tridot México no longer exists; the studio is Nuluvo.
-- Palette the user explicitly wants to keep: deep slate (`slate-950` ground in dark) with sky and violet accents.
+- Name and mark: "Joaquín León" in the header; the personal JL logo (`public/favicon.svg`) as favicon and share image. The studio is Nuluvo: the same company founded in 2023 as Tridot México, renamed in 2026 for branding reasons.
+- Palette (redesign, Dec 2026): white, black and grays, with blue as the single, sparing accent. Dots are the site's signature.
 - Typeface currently in use: Onest Variable.
 - Real portrait photo (`src/assets/JoaquinPerfil.jpg`).
 
@@ -57,4 +57,4 @@ Full-stack developer who combines product delivery (web, backend, deployment) wi
 
 ## Accessibility & Inclusion
 
-WCAG AA contrast in both themes, keyboard-navigable carousel and menu, respect for `prefers-reduced-motion` and `prefers-color-scheme`.
+WCAG AA contrast in both themes, full keyboard navigation with visible focus, respect for `prefers-reduced-motion` and `prefers-color-scheme`.

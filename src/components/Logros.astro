@@ -1,0 +1,33 @@
+---
+import type { Logro } from '../data/projects';
+import Flecha from './Flecha.astro';
+import Icono from './Icono.astro';
+import Ilustracion from './Ilustracion.astro';
+
+interface Props {
+  logros: (Logro & { ejemplo?: { nombre: string; href: string } })[];
+}
+const { logros } = Astro.props;
+---
+
+<ul class:list={['logros', `n${logros.length}`]}>
+  {
+    logros.map(({ icono, titulo, texto, ilustracion, ejemplo }) => (
+      <li class="logro panel sube">
+        <Ilustracion datos={ilustracion} />
+        <div class="dice">
+          <Icono nombre={icono} />
+          <div>
+            <h3>{titulo}</h3>
+            <p>{texto}</p>
+            {ejemplo && (
+              <a class="ejemplo" href={ejemplo.href}>
+                Ver {ejemplo.nombre} <Flecha />
+              </a>
+            )}
+          </div>
+        </div>
+      </li>
+    ))
+  }
+</ul>

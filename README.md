@@ -42,7 +42,8 @@ mise exec node@24 -- pnpm dev
 
 - Worker: `portafolio` (`wrangler.jsonc`). El dominio `joaquinleon.dev` está ligado a ese Worker.
 - Dominio: `joaquinleon.dev` (zona ya en Cloudflare).
-- Comando de build: `npm run build`.
+- Publicación automática (Workers Builds) desde `master`: `pnpm run build` y después `npx wrangler deploy`. `packageManager` en `package.json` fija la versión de pnpm; sin él, Cloudflare usa pnpm 9 y la instalación falla.
+- Se usa Wrangler con `@astrojs/cloudflare` 14. La versión 15 exige cambiar a `cf` y `cloudflare.config.ts`, y también el comando de despliegue en Cloudflare.
 - Despliegue: `npm run deploy` (build y `wrangler deploy`).
 - Node en Workers Builds: `24` (el plan gratuito de Workers Builds ya cumple el mínimo de Astro; fija `NODE_VERSION=24` si el proyecto lo exige).
 - Instalar dependencias de desarrollo: son necesarias para Tailwind y `astro check`.
@@ -55,15 +56,15 @@ Secretos de runtime del Worker (no variables de build): `RESEND_API_KEY`, `CONTA
 
 Se usa el plugin oficial `@tailwindcss/vite` para Tailwind 4. La integración antigua `@astrojs/tailwind` admite Astro 3–5 y se ha retirado para evitar una segunda instalación de Astro vulnerable.
 
-El override de `sharp` fija una versión corregida (0.35.4 o superior), porque `ipx@3` todavía solicita Sharp 0.34. Comprueba la optimización de imágenes y el build cuando cambie esa dependencia. Al actualizar dependencias, mantén sincronizados ambos lockfiles y los overrides de npm y pnpm.
+El override de `sharp` fija una versión corregida (0.35.5 o superior). Comprueba la optimización de imágenes y el build cuando cambie esa dependencia. Al actualizar dependencias, mantén sincronizados ambos lockfiles y los overrides de npm y pnpm.
 
 ## Contenido
 
 - `src/data/projects.ts`: fuente única de proyectos, galerías y enlaces.
-- `src/components/ProjectCarousel.astro`: carrusel infinito con una fila en móvil y dos en pantallas amplias; incluye flechas, indicadores, teclado y arrastre táctil. Sin JavaScript permite desplazamiento horizontal nativo.
-- `src/components/Banner.astro`: presentación y descarga del CV.
-- `src/styles/global.css`: estilos base, foco de teclado y movimiento reducido.
+- `src/data/experience.ts`: trayectoria resumida; el detalle está en el CV.
+- `src/pages/`: portada, lista de proyectos y plantilla de ficha.
+- `src/components/Ilustracion.astro`: ilustraciones de las tarjetas, con datos de ejemplo.
+- `src/scripts/`: lienzos de puntos (portada, letrero y cifras) en TypeScript, sin dependencias.
+- `src/styles/`: `global.css` define los colores e importa el resto en orden.
 
-Las páginas mantienen contenido visible sin JavaScript. Menú, carrusel y formulario ofrecen estados accesibles; el envío del formulario requiere JavaScript.
-
-El carrusel excluye del foco las tarjetas fuera de vista y sus copias. GSAP anima la presentación en cada carga o recarga, el menú móvil y el desplazamiento del carrusel. ScrollTrigger revela encabezados, servicios, tecnologías, contacto y fichas al hacer scroll. Las animaciones y los hovers respetan `prefers-reduced-motion`; cambiar esa preferencia también detiene las animaciones activas.
+El contenido se lee sin JavaScript; los controles que lo necesitan se ocultan y el formulario ofrece el correo. Con `prefers-reduced-motion` nada se mueve y todo se ve completo. `AGENTS.md` explica cómo añadir un proyecto y las reglas del diseño.

@@ -1,0 +1,33 @@
+---
+import type { Punto } from '../data/projects';
+
+interface Props {
+  puntos: Punto[];
+  /** Descripción del lienzo para lectores de pantalla. */
+  descripcion: string;
+  /** Nombre del grupo de botones. */
+  grupo: string;
+}
+const { puntos, descripcion, grupo } = Astro.props;
+---
+
+<div class="puntos panel">
+  <canvas role="img" aria-label={descripcion}></canvas>
+  <div class="tareas">
+    <div role="group" aria-label={grupo}>
+      {
+        puntos.map(({ texto, dibujo }, i) => (
+          <button type="button" data-dibujo={dibujo} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {texto}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<script>
+  import { iniciarPuntos } from '../scripts/puntos';
+
+  document.querySelectorAll<HTMLElement>('.puntos').forEach(iniciarPuntos);
+</script>

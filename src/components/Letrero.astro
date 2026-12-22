@@ -1,0 +1,16 @@
+---
+interface Props {
+  textos: string[];
+}
+const { textos } = Astro.props;
+---
+
+<div class="letrero">
+  <canvas role="img" aria-label={`Tecnologías que uso: ${textos.join(', ')}`} data-texto={textos.join('   ')}></canvas>
+</div>
+
+<script>
+  import { iniciarLetrero } from '../scripts/letrero';
+
+  document.querySelectorAll<HTMLCanvasElement>('.letrero canvas').forEach(iniciarLetrero);
+</script>

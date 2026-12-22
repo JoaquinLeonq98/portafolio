@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import type { ProjectEntry } from '../data/projects';
+
+interface Props {
+  project: ProjectEntry;
+  sizes: string;
+  /** Con enlace, la teja es el propio enlace. Sin él es decorativa: el nombre va junto a ella. */
+  href?: string;
+  /** Copia para que el muro corra sin corte: fuera del foco y de los lectores de pantalla. */
+  copia?: boolean;
+}
+const { project, sizes, href, copia = false } = Astro.props;
+const { teja } = project;
+const nombre = project.nombre ?? project.title;
+const Etiqueta = href ? 'a' : 'span';
+---
+
+<Etiqueta
+  class:list={[
+    'teja',
+    teja.tipo === 'logo' && ['marca-l', { gris: teja.gris }],
+    teja.tipo === 'nombre' && ['letra', { azul: teja.azul }],
+  ]}
+  href={href}
+  aria-hidden={copia ? 'true' : undefined}
+  tabindex={copia ? -1 : undefined}
+>
+  {
+    teja.tipo === 'nombre' ? (
+      <span>{nombre}</span>
+    ) : (
+      <Image
+        src={teja.imagen}
+        alt={href ? nombre : ''}
+        widths={[320, 480, 640, 840].filter((ancho) => ancho <= teja.imagen.width)}
+        sizes={sizes}
+        loading="lazy"
+      />
+    )
+  }
+</Etiqueta>

@@ -1,0 +1,418 @@
+---
+import type { IlustracionDatos } from '../data/projects';
+import Icono from './Icono.astro';
+
+/** Ilustraciones decorativas con datos de ejemplo. Se mueven al aparecer: ver `movimiento.css`. */
+interface Props {
+  datos: IlustracionDatos;
+}
+const { datos } = Astro.props;
+const serie = (n: number) => Array.from({ length: n }, (_, i) => i);
+
+/** Acuse de lectura: 46 de 48. */
+const SIN_LEER = [29, 44];
+const CURVAS = ['M150 40C230 40 220 115 290 115', 'M150 115C230 115 220 115 290 115', 'M150 190C230 190 220 115 290 115'];
+const LUGARES = [
+  [22, 30],
+  [48, 56],
+  [70, 24],
+  [80, 66],
+  [34, 74],
+];
+const BARRAS = [34, 52, 44, 68, 60, 82, 96];
+const EQUIPO = [
+  { dias: 5, estado: 'Con carga', clase: 'lleno' },
+  { dias: 0, estado: 'Sin plan', clase: undefined },
+  { dias: 3, estado: 'Por vencer', clase: 'acento' },
+];
+---
+
+{
+  datos.tipo === 'horas' && (
+    <div aria-hidden="true" class="il il-horas">
+      <span class="chip aviso">
+        <Icono nombre="campana" />
+        90 % usado
+      </span>
+      <div class="hoja">
+        <p>Etapa 1</p>
+        <i style="--n:62%" />
+        <p>Etapa 2</p>
+        <i class="tope" style="--n:90%" />
+        <p>Etapa 3</p>
+        <i style="--n:28%" />
+      </div>
+    </div>
+  )
+}
+{
+  datos.tipo === 'lote' && (
+    <div aria-hidden="true" class="il il-lote">
+      <div class="excel">
+        {serie(20).map((i) => (
+          <i style={`--i:${i}`} />
+        ))}
+      </div>
+      <div class="paso">
+        {serie(5).map((i) => (
+          <i style={`--i:${i}`} />
+        ))}
+      </div>
+      <div class="pila-doc">
+        {serie(4).map((i) => (
+          <span style={`--i:${i}`}>
+            <Icono nombre="documento" />
+          </span>
+        ))}
+        <span class="chip">
+          <Icono nombre="caja" />
+          ZIP
+        </span>
+      </div>
+    </div>
+  )
+}
+{
+  datos.tipo === 'ordenes' && (
+    <div aria-hidden="true" class="il il-ordenes">
+      <svg viewBox="0 0 420 230" aria-hidden="true">
+        {CURVAS.map((d, i) => (
+          <>
+            <path d={d} />
+            <path class="corre" style={`--i:${i}`} d={d} />
+          </>
+        ))}
+      </svg>
+      <div class="col">
+        {datos.origenes.map(({ icono, texto, hecha }) => (
+          <span class:list={['chip', { hecha }]}>
+            <Icono nombre={icono} />
+            {texto}
+          </span>
+        ))}
+      </div>
+      <span class="nodo">
+        <Icono nombre={datos.destino.icono} />
+        <b>{datos.destino.texto}</b>
+      </span>
+    </div>
+  )
+}
+{
+  datos.tipo === 'equipo' && (
+    <div aria-hidden="true" class="il il-equipo">
+      {EQUIPO.map(({ dias, estado, clase }, f) => (
+        <div style={`--f:${f}`}>
+          <span class="cara">
+            <Icono nombre="persona" />
+          </span>
+          <span class="dias">
+            {serie(5).map((i) => (
+              <i class:list={{ si: i < dias }} style={`--i:${i}`} />
+            ))}
+          </span>
+          <em class={clase}>{estado}</em>
+        </div>
+      ))}
+    </div>
+  )
+}
+{
+  datos.tipo === 'expediente' && (
+    <div aria-hidden="true" class="il il-exp">
+      <div class="hoja">
+        <div class="quien">
+          <span class="cara">
+            <Icono nombre="persona" />
+          </span>
+          <span>
+            <b>Ana</b>Supervisora de línea
+          </span>
+        </div>
+        {['CURP', 'RFC', 'NSS'].map((dato, i) => (
+          <p style={`--i:${i}`}>
+            <span>{dato}</span>
+            <span class="oculto">
+              {serie(8).map(() => (
+                <i />
+              ))}
+            </span>
+            <Icono nombre="candado" />
+          </p>
+        ))}
+      </div>
+      <span class="chip aviso">
+        <Icono nombre="candado" />
+        Solo RH y Ana
+      </span>
+    </div>
+  )
+}
+{
+  datos.tipo === 'calendario' && (
+    <div aria-hidden="true" class="il il-vac">
+      <div class="hoja">
+        {serie(28).map((dia) => (
+          <i
+            class:list={{ sel: datos.dias.includes(dia), fes: dia === datos.festivo }}
+            style={`--i:${dia - datos.dias[0]}`}
+          />
+        ))}
+      </div>
+      <span class="chip aviso">
+        <Icono nombre={datos.aviso.icono} />
+        {datos.aviso.texto}
+      </span>
+    </div>
+  )
+}
+{
+  datos.tipo === 'avisos' && (
+    <div aria-hidden="true" class="il il-avisos">
+      <div class="gente">
+        {serie(48).map((i) => (
+          <i class:list={{ si: !SIN_LEER.includes(i) }} style={`--i:${i}`} />
+        ))}
+      </div>
+      <span class="chip aviso">
+        <Icono nombre="palomita" />
+        46 de 48 leído
+      </span>
+    </div>
+  )
+}
+{
+  datos.tipo === 'pasos' && (
+    <div aria-hidden="true" class="il il-bit">
+      {datos.pasos.map(({ icono, texto }, i) => (
+        <span style={`--i:${i}`}>
+          <Icono nombre={icono} />
+          <b>{texto}</b>
+        </span>
+      ))}
+    </div>
+  )
+}
+{
+  datos.tipo === 'lee' && (
+    <div aria-hidden="true" class="il il-lee">
+      <div class="pdf">
+        <em>PDF</em>
+        {serie(6).map(() => (
+          <i />
+        ))}
+        <u />
+      </div>
+      <div class="hoja">
+        {['Pedimento', 'Partida', 'Cliente'].map((campo, i) => (
+          <p>
+            {campo}
+            <i style={`--i:${i}`} />
+          </p>
+        ))}
+      </div>
+    </div>
+  )
+}
+{
+  datos.tipo === 'cuadricula' && (
+    <div aria-hidden="true" class="il il-cua">
+      <div class="hoja">
+        {serie(36).map((i) => (
+          <i class:list={{ cab: i < 6 }} style={`--i:${Math.floor(i / 6)}`} />
+        ))}
+      </div>
+      <span class="chip aviso">
+        <Icono nombre="tabla" />
+        Pegado desde Excel
+      </span>
+    </div>
+  )
+}
+{
+  datos.tipo === 'folios' && (
+    <div aria-hidden="true" class="il il-fol">
+      {[41, 42, 43].map((folio, i) => (
+        <span style={`--i:${i}`}>
+          <Icono nombre="documento" />
+          Folio {folio}
+          <Icono nombre="candado" />
+        </span>
+      ))}
+      <span class="no">
+        <Icono nombre="documento" />
+        Folio 42<em>Repetido</em>
+      </span>
+    </div>
+  )
+}
+{
+  datos.tipo === 'modulos' && (
+    <div aria-hidden="true" class="il il-mod">
+      {datos.modulos.map(({ icono, texto }, i) => (
+        <span class:list={{ si: i < datos.modulos.length - 1 }} style={`--i:${i}`}>
+          <Icono nombre={icono} />
+          <b>{texto}</b>
+          <u />
+        </span>
+      ))}
+    </div>
+  )
+}
+{
+  datos.tipo === 'web' && (
+    <div aria-hidden="true" class="il il-web">
+      <div class="nave">
+        <u />
+        <b />
+        <b />
+        <i />
+        <i />
+        <i />
+      </div>
+      <span class="chip aviso">
+        <Icono nombre="chat" />
+        Quiero cotizar
+      </span>
+    </div>
+  )
+}
+{
+  datos.tipo === 'tablero' && (
+    <div aria-hidden="true" class="il il-tablero">
+      <div>
+        <p>Por hacer</p>
+        <i />
+        <i />
+      </div>
+      <div>
+        <p>En curso</p>
+        <i />
+      </div>
+      <div>
+        <p>Listo</p>
+        <i />
+        <i />
+      </div>
+      <b />
+    </div>
+  )
+}
+{
+  datos.tipo === 'lista' && (
+    <div aria-hidden="true" class="il il-lista">
+      <div class="hoja">
+        {datos.filas.map(({ icono, texto, resultado }, i) => (
+          <p style={`--i:${i}`}>
+            <Icono nombre={icono} />
+            <span>{texto}</span>
+            <em>{resultado ?? <Icono nombre="palomita" />}</em>
+          </p>
+        ))}
+      </div>
+      {datos.aviso && (
+        <span class="chip aviso">
+          <Icono nombre={datos.aviso.icono} />
+          {datos.aviso.texto}
+        </span>
+      )}
+    </div>
+  )
+}
+{
+  datos.tipo === 'tacha' && (
+    <div aria-hidden="true" class="il il-tacha">
+      <span>{datos.antes}</span>
+      <b>{datos.ahora}</b>
+    </div>
+  )
+}
+{
+  datos.tipo === 'firma' && (
+    <div aria-hidden="true" class="il il-firma">
+      <div class="hoja">
+        <i />
+        <i />
+        <i />
+        <svg viewBox="0 0 240 80" aria-hidden="true">
+          <path
+            class="trazo"
+            pathLength="100"
+            d="M10 60C40 0 70-8 62 24S36 74 54 68s26-40 40-36-10 32 4 32 20-26 34-24-4 24 10 24 22-14 36-14 24 6 44-2"
+          />
+        </svg>
+        <u />
+      </div>
+      <span class="chip aviso">
+        <Icono nombre="palomita" />
+        Firmado
+      </span>
+    </div>
+  )
+}
+{
+  datos.tipo === 'mapa' && (
+    <div aria-hidden="true" class="il il-mapa">
+      <svg class="tierra" viewBox="0 0 420 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M-10 190C80 150 120 210 210 170S340 60 440 90M90-10C110 80 70 150 130 270M300-10c-30 90 40 130 10 280M-10 70c120 30 220-40 440-20" />
+      </svg>
+      {LUGARES.map(([x, y], i) => (
+        <span style={`--x:${x}%;--y:${y}%;--i:${i}`}>
+          <Icono nombre="lugar" />
+        </span>
+      ))}
+    </div>
+  )
+}
+{
+  datos.tipo === 'dispositivos' && (
+    <div aria-hidden="true" class="il il-eq">
+      <div class="mon">
+        <i />
+        <i />
+        <i />
+        <Icono nombre="campana" />
+      </div>
+      <div class="cel">
+        <i />
+        <i />
+        <Icono nombre="campana" />
+      </div>
+      <div class="fila">
+        {datos.canales.map((canal) => (
+          <span class="chip">
+            <Icono nombre="palomita" />
+            {canal}
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+{
+  datos.tipo === 'recibo' && (
+    <div aria-hidden="true" class="il il-rec">
+      <div class="hoja">
+        {datos.filas.map(([concepto, valor], i) => (
+          <p style={`--i:${i}`}>
+            <span>{concepto}</span>
+            <span>{valor}</span>
+          </p>
+        ))}
+        <p class="total" style={`--i:${datos.filas.length}`}>
+          <span>{datos.total[0]}</span>
+          <b>{datos.total[1]}</b>
+        </p>
+      </div>
+    </div>
+  )
+}
+{
+  datos.tipo === 'barras' && (
+    <div aria-hidden="true" class="il il-bar">
+      {BARRAS.map((alto, i) => (
+        <i style={`--h:${alto}%;--i:${i}`} />
+      ))}
+    </div>
+  )
+}

@@ -1,0 +1,770 @@
+/* Ilustraciones: las dibuja Ilustracion.astro */
+.il {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  padding: 28px;
+  font-size: 16px;
+  min-height: 300px;
+}
+.il .hoja {
+  width: min(100%, 420px);
+  padding: 26px;
+  border-radius: 22px;
+  background: var(--panel-2);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px 10px 12px;
+  border-radius: 99px;
+  background: var(--panel-2);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.chip .ic {
+  width: 20px;
+  height: 20px;
+}
+.chip.aviso {
+  position: absolute;
+  z-index: 1;
+  background: var(--acento);
+  color: var(--fondo);
+}
+.cara {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--panel-2);
+}
+.il-horas p {
+  color: var(--suave);
+}
+.il-horas p:not(:first-child) {
+  margin-top: 18px;
+}
+.il-horas .hoja > i {
+  display: block;
+  height: 14px;
+  margin-top: 8px;
+  border-radius: 9px;
+  background: linear-gradient(var(--tinta) 0 0) 0 / var(--n) 100% no-repeat var(--fina);
+}
+.il-horas .hoja > .tope {
+  background: linear-gradient(var(--acento) 0 0) 0 / var(--n) 100% no-repeat var(--fina);
+}
+.il-horas .aviso {
+  top: 14%;
+  right: 12%;
+}
+.il-lote {
+  display: flex;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 22px);
+}
+.excel {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  width: 148px;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--panel-2);
+}
+.excel i {
+  height: 20px;
+  border-radius: 4px;
+  background: var(--fina);
+}
+.paso {
+  display: flex;
+  gap: 7px;
+}
+.paso i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--acento);
+}
+.pila-doc {
+  position: relative;
+  width: 130px;
+  height: 190px;
+}
+.pila-doc span:not(.chip) {
+  position: absolute;
+  left: calc(var(--i) * 12px);
+  top: calc(var(--i) * 12px);
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 116px;
+  border-radius: 14px;
+  background: var(--panel-2);
+  border: 1px solid var(--fina);
+}
+.pila-doc span .ic {
+  width: 34px;
+  height: 34px;
+}
+.pila-doc .chip {
+  position: absolute;
+  bottom: 0;
+  left: 30px;
+  background: var(--acento);
+  color: var(--fondo);
+}
+.il-ordenes {
+  padding: 28px 0;
+}
+.il-ordenes svg:not(.ic) {
+  grid-area: 1/1;
+  width: 420px;
+  max-width: 100%;
+  stroke: var(--fina);
+  stroke-width: 2;
+}
+.il-ordenes .corre {
+  stroke: var(--acento);
+  stroke-width: 3;
+  stroke-dasharray: 12 220;
+  stroke-dashoffset: 12;
+}
+.il-ordenes .col {
+  grid-area: 1/1;
+  justify-self: start;
+  display: grid;
+  gap: 31px;
+  margin-left: calc(50% - 196px);
+}
+.il-ordenes .hecha {
+  color: var(--acento);
+}
+.nodo {
+  grid-area: 1/1;
+  min-width: 108px;
+  margin-left: 280px;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 22px 18px;
+  border-radius: 22px;
+  background: var(--tinta);
+  color: var(--fondo);
+}
+.nodo .ic {
+  width: 34px;
+  height: 34px;
+}
+.nodo b {
+  font-weight: 500;
+}
+.il-equipo {
+  gap: 16px;
+}
+.il-equipo > div {
+  display: grid;
+  grid-template-columns: 44px auto 104px;
+  align-items: center;
+  gap: 16px;
+}
+.dias {
+  display: flex;
+  gap: 6px;
+}
+.dias i {
+  width: clamp(22px, 3vw, 38px);
+  height: 38px;
+  border-radius: 9px;
+  background: var(--fina);
+}
+.dias .si {
+  background: var(--tinta);
+}
+.il-equipo div:last-child .si {
+  background: var(--acento);
+}
+.il-equipo em {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--suave);
+}
+.il-equipo .lleno {
+  color: var(--tinta);
+}
+.il-equipo .acento {
+  color: var(--acento);
+}
+.quien {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  color: var(--suave);
+  margin-bottom: 14px;
+}
+.quien b {
+  display: block;
+  font-weight: 500;
+  color: var(--tinta);
+  font-size: 19px;
+}
+.quien .cara {
+  background: var(--acento);
+  color: var(--fondo);
+}
+.il-exp p {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--fina);
+  color: var(--suave);
+}
+.il-exp p > span:first-child {
+  width: 48px;
+}
+.il-exp p .ic {
+  margin-left: auto;
+  width: 20px;
+  height: 20px;
+}
+.oculto {
+  display: flex;
+  gap: 5px;
+}
+.oculto i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--tinta);
+}
+.il-exp .aviso {
+  bottom: 7%;
+  right: 13%;
+}
+.il-vac .hoja {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  width: min(100%, 340px);
+  padding: 22px;
+}
+.il-vac i {
+  aspect-ratio: 1;
+  border-radius: 9px;
+  background: var(--panel);
+}
+.il-vac .sel {
+  background: var(--acento);
+}
+.il-vac .fes {
+  background: none;
+  border: 2px dashed var(--suave);
+}
+.il-vac .aviso {
+  bottom: 8%;
+  background: var(--tinta);
+}
+.gente {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 9px;
+  width: min(100%, 380px);
+}
+.gente i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--fina);
+}
+.gente .si {
+  background: var(--acento);
+}
+.il-avisos {
+  gap: 26px;
+}
+.il-avisos .chip.aviso {
+  position: static;
+  background: var(--tinta);
+}
+.il-bit {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+  padding-inline: 18px;
+}
+.il-bit span {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 22px 8px;
+  width: 104px;
+  border-radius: 20px;
+  background: var(--panel-2);
+}
+.il-bit b {
+  font-weight: 500;
+  font-size: 15px;
+}
+.il-bit span + span::before {
+  content: '';
+  position: absolute;
+  right: calc(100% + 3px);
+  top: 50%;
+  width: 20px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--acento);
+}
+.il-bit span:last-child {
+  background: var(--acento);
+  color: var(--fondo);
+}
+.logros li > *,
+.hoja {
+  min-width: 0;
+}
+.il-lista p {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 0;
+  font-weight: 500;
+}
+.il-lista p + p,
+.il-rec p + p {
+  border-top: 1px solid var(--fina);
+}
+.il-lista em {
+  margin-left: auto;
+  font-style: normal;
+  color: var(--acento);
+  display: flex;
+}
+.il-lista .aviso {
+  bottom: 8%;
+  right: 12%;
+}
+.nave {
+  position: relative;
+  width: min(100%, 380px);
+  display: grid;
+  gap: 12px;
+  padding: 48px 26px 30px;
+  border-radius: 22px;
+  background: var(--panel-2);
+}
+.nave u {
+  position: absolute;
+  left: 22px;
+  top: 20px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--fina);
+  box-shadow:
+    16px 0 var(--fina),
+    32px 0 var(--fina);
+}
+.nave b {
+  height: 20px;
+  width: 78%;
+  border-radius: 7px;
+  background: var(--tinta);
+}
+.nave b + b {
+  width: 52%;
+  margin-bottom: 8px;
+}
+.nave i {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--fina);
+}
+.nave i:last-child {
+  width: 64%;
+}
+.il-web .aviso {
+  bottom: 12%;
+  right: 12%;
+  padding: 14px 22px 14px 16px;
+  font-size: 18px;
+}
+.il-tablero {
+  position: relative;
+  grid-template-columns: repeat(3, minmax(0, 120px));
+  gap: 12px;
+  align-items: start;
+}
+.il-tablero {
+  justify-content: center;
+}
+.il-tablero > div {
+  grid-row: 1;
+  width: 100%;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  height: 236px;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--panel-2);
+}
+.il-tablero p {
+  font-size: 15px;
+  color: var(--suave);
+  white-space: nowrap;
+}
+.il-tablero i {
+  height: 46px;
+  border-radius: 10px;
+  background: var(--fina);
+}
+.il-tablero > div:nth-child(3) i {
+  background: var(--tinta);
+}
+.il-tablero > div:nth-child(1) {
+  grid-column: 1;
+}
+.il-tablero > div:nth-child(2) {
+  grid-column: 2;
+}
+.il-tablero > div:nth-child(3) {
+  grid-column: 3;
+}
+.il-tablero > b {
+  grid-area: 1 / 1;
+  align-self: start;
+  justify-self: center;
+  margin-top: 160px;
+  width: calc(100% - 28px);
+  height: 46px;
+  border-radius: 10px;
+  background: var(--acento);
+}
+.il-mod {
+  justify-content: center;
+  grid-template-columns: repeat(2, minmax(0, 190px));
+  gap: 12px;
+}
+.il-mod span {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px 8px;
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--panel-2);
+}
+.il-mod b {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  font-weight: 500;
+}
+.il-mod u {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  border-radius: 99px;
+  background: var(--fina);
+}
+.il-mod u::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+}
+.il-mod .si u {
+  background: var(--acento);
+}
+.il-mod .si u::after {
+  translate: 18px 0;
+}
+.il-lee {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+}
+.pdf {
+  position: relative;
+  flex: none;
+  width: 138px;
+  display: grid;
+  gap: 11px;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--panel-2);
+  overflow: hidden;
+}
+.pdf em {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--acento);
+}
+.pdf i {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--fina);
+}
+.pdf i:nth-of-type(3n) {
+  width: 60%;
+}
+.pdf u {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 4px;
+  background: var(--acento);
+}
+.il-lee .hoja {
+  width: 230px;
+  padding: 22px;
+}
+.il-lee p {
+  color: var(--suave);
+  font-size: 15px;
+}
+.il-lee p + p {
+  margin-top: 14px;
+}
+.il-lee p i {
+  display: block;
+  height: 14px;
+  margin-top: 6px;
+  border-radius: 6px;
+  background: var(--tinta);
+  transform-origin: 0 50%;
+}
+.il-cua .hoja {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+  width: min(100%, 360px);
+  padding: 20px;
+}
+.il-cua i {
+  height: 27px;
+  border-radius: 5px;
+  background: var(--acento);
+  opacity: 0.28;
+}
+.il-cua .cab {
+  background: var(--tinta);
+  opacity: 1;
+}
+.il-cua .aviso {
+  bottom: 11%;
+}
+.il-fol {
+  gap: 10px;
+}
+.il-fol span {
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 290px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--panel-2);
+  font-weight: 500;
+}
+.il-fol span > :last-child {
+  margin-left: auto;
+  color: var(--suave);
+}
+.il-fol .no {
+  background: none;
+  border: 2px dashed var(--punto);
+  color: var(--suave);
+}
+.il-fol em {
+  font-style: normal;
+  color: var(--acento) !important;
+}
+.il-firma .hoja {
+  width: min(100%, 320px);
+  display: grid;
+  gap: 12px;
+  padding: 28px;
+}
+.il-firma i {
+  height: 9px;
+  border-radius: 5px;
+  background: var(--fina);
+}
+.il-firma i:nth-child(3) {
+  width: 58%;
+}
+.il-firma svg:not(.ic) {
+  width: 100%;
+  margin-top: 10px;
+  stroke: var(--acento);
+  stroke-width: 4;
+}
+.il-firma .trazo {
+  stroke-dasharray: 101 101;
+}
+.il-firma u {
+  height: 2px;
+  background: var(--tinta);
+}
+.il-firma .aviso {
+  bottom: 9%;
+  right: 14%;
+  background: var(--tinta);
+}
+.il-mapa {
+  padding: 0;
+}
+.tierra {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: var(--fina);
+  stroke-width: 5;
+}
+.il-mapa span {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50% 50% 50% 6px;
+  background: var(--panel-2);
+}
+.il-mapa span:nth-of-type(2) {
+  background: var(--acento);
+  color: var(--fondo);
+}
+.il-eq {
+  justify-content: center;
+  grid-template-columns: auto auto;
+  gap: 16px;
+  align-items: end;
+}
+.mon,
+.cel {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  background: var(--panel-2);
+  border-radius: 18px;
+  padding: 20px;
+}
+.mon {
+  width: 230px;
+  height: 154px;
+}
+.cel {
+  width: 92px;
+  height: 174px;
+  border-radius: 22px;
+}
+.mon i,
+.cel i {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--fina);
+}
+.mon i:nth-child(2) {
+  width: 70%;
+}
+.mon i:nth-child(3) {
+  width: 46%;
+}
+.mon .ic,
+.cel .ic {
+  position: absolute;
+  right: -10px;
+  top: -12px;
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+  border-radius: 50%;
+  background: var(--acento);
+  color: var(--fondo);
+}
+.il-eq .fila {
+  grid-column: 1 / -1;
+}
+.il-tacha {
+  gap: 20px;
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.il-tacha span {
+  position: relative;
+  color: var(--suave);
+}
+.il-tacha span::after {
+  content: '';
+  position: absolute;
+  left: -3%;
+  right: -3%;
+  top: 54%;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--acento);
+  transform-origin: 0 50%;
+}
+.il-tacha b {
+  font-weight: 500;
+  padding: 16px 28px;
+  border-radius: 99px;
+  background: var(--panel-2);
+}
+.il-rec .hoja {
+  width: min(100%, 330px);
+}
+.il-rec p {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+}
+.il-rec p span:last-child {
+  color: var(--suave);
+}
+.il-rec .total {
+  font-size: 21px;
+  font-weight: 500;
+}
+.il-rec .total b {
+  color: var(--acento);
+  font-weight: 500;
+}
+.il-bar {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: 12px;
+  height: 320px;
+  padding-top: 60px;
+}
+.il-bar i {
+  width: 38px;
+  height: var(--h);
+  border-radius: 10px;
+  background: var(--tinta);
+  transform-origin: 50% 100%;
+}
+.il-bar i:last-child {
+  background: var(--acento);
+}

@@ -1,0 +1,512 @@
+/* Movimiento: todo vive dentro de prefers-reduced-motion: no-preference */
+@property --r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .entra {
+    animation: entra 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s) backwards;
+  }
+  .js .sube {
+    opacity: 0;
+    translate: 0 28px;
+    transition:
+      opacity 0.8s,
+      translate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .js .sube.visto {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @keyframes entra {
+    from {
+      opacity: 0;
+      translate: 0 24px;
+    }
+  }
+  .columna {
+    animation: subir 38s linear infinite;
+  }
+  .columna.baja {
+    animation-direction: reverse;
+    animation-duration: 44s;
+  }
+  .columnas:hover .columna {
+    animation-play-state: paused;
+  }
+  /* Con teclado el muro se detiene en su inicio, para poder llevar el foco a la vista. */
+  .columnas:has(:focus-visible) .columna {
+    animation: none;
+  }
+  @keyframes subir {
+    to {
+      translate: 0 -50%;
+    }
+  }
+  /* Páginas de proyecto: cada ilustración arranca al aparecer y se repite con pausa */
+  .js .frase span {
+    opacity: 0.16;
+    transition: opacity 0.5s calc(var(--i) * 70ms + 0.2s);
+  }
+  .js .visto .frase span {
+    opacity: 1;
+  }
+  .sueltos span {
+    animation: flotar 5s ease-in-out calc(var(--i) * -1.3s) infinite alternate;
+  }
+  @keyframes flotar {
+    from {
+      transform: translateY(-5px);
+    }
+    to {
+      transform: translateY(6px);
+    }
+  }
+  .visto .il-horas .hoja > i {
+    animation: llenar 7s cubic-bezier(0.3, 0.8, 0.3, 1) infinite;
+  }
+  @keyframes llenar {
+    0% {
+      background-size: 0 100%;
+    }
+    28%,
+    100% {
+      background-size: var(--n) 100%;
+    }
+  }
+  .visto .chip.aviso {
+    animation: brincar 7s cubic-bezier(0.3, 1.5, 0.5, 1) infinite;
+  }
+  @keyframes brincar {
+    0%,
+    26% {
+      opacity: 0;
+      scale: 0.6;
+    }
+    34%,
+    96% {
+      opacity: 1;
+      scale: 1;
+    }
+    100% {
+      opacity: 0;
+      scale: 1;
+    }
+  }
+  .visto .excel i {
+    animation: leer 7s calc(var(--i) * 70ms) infinite;
+  }
+  @keyframes leer {
+    0%,
+    26%,
+    100% {
+      background: var(--fina);
+    }
+    6%,
+    14% {
+      background: var(--acento);
+    }
+  }
+  .paso i {
+    animation: pasar 1.2s calc(var(--i) * 0.13s) infinite;
+  }
+  @keyframes pasar {
+    0%,
+    60%,
+    100% {
+      opacity: 0.2;
+    }
+    25% {
+      opacity: 1;
+    }
+  }
+  .visto .pila-doc span:not(.chip) {
+    animation: sacar 7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 0.22s + 0.5s) infinite backwards;
+  }
+  @keyframes sacar {
+    0% {
+      opacity: 0;
+      transform: translateX(-46px) scale(0.8);
+    }
+    9%,
+    92% {
+      opacity: 1;
+      transform: none;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  .visto .pila-doc .chip {
+    animation: brincar 7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.5s infinite backwards;
+  }
+  .visto .corre {
+    animation: correr 2.6s linear calc(var(--i) * 0.6s) infinite;
+  }
+  @keyframes correr {
+    to {
+      stroke-dashoffset: -200;
+    }
+  }
+  .visto .dias .si {
+    animation: marcar 7s calc(var(--f) * 0.25s + var(--i) * 0.12s) infinite backwards;
+  }
+  @keyframes marcar {
+    0% {
+      scale: 0;
+    }
+    6%,
+    96% {
+      scale: 1;
+    }
+    100% {
+      scale: 0;
+    }
+  }
+  .visto .oculto {
+    animation: tapar 7s infinite;
+  }
+  @keyframes tapar {
+    0% {
+      clip-path: inset(0 100% 0 0);
+    }
+    20%,
+    100% {
+      clip-path: inset(0);
+    }
+  }
+  .visto .il-vac .sel {
+    animation: marcar 7s calc(var(--i) * 0.16s + 0.3s) infinite backwards;
+  }
+  .visto .gente .si {
+    animation: marcar 7s calc(var(--i) * 34ms) infinite backwards;
+  }
+  .visto .il-bit span {
+    animation: enlazar 7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 0.35s) infinite backwards;
+  }
+  @keyframes enlazar {
+    0% {
+      opacity: 0;
+      transform: translateX(-18px);
+    }
+    8%,
+    90% {
+      opacity: 1;
+      transform: none;
+    }
+    97%,
+    100% {
+      opacity: 0;
+    }
+  }
+  .visto .il-lista p,
+  .visto .il-rec p,
+  .visto .il-fol span:not(.no) {
+    animation: asomar 7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 0.3s) infinite backwards;
+  }
+  @keyframes asomar {
+    0% {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    8%,
+    94% {
+      opacity: 1;
+      transform: none;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  .visto .il-fol .no {
+    animation: rebotar 7s 1s infinite backwards;
+  }
+  @keyframes rebotar {
+    0%,
+    14% {
+      opacity: 0;
+      transform: translateY(26px);
+    }
+    20% {
+      opacity: 1;
+      transform: none;
+    }
+    22%,
+    26% {
+      transform: translateX(-7px);
+    }
+    24%,
+    28% {
+      transform: translateX(7px);
+    }
+    30%,
+    92% {
+      opacity: 1;
+      transform: none;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  .visto .nave b,
+  .visto .nave i {
+    animation: crecer 7s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+    transform-origin: 0 50%;
+  }
+  .visto .il-lee p i {
+    animation: crecer 7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 0.35s + 0.6s) infinite backwards;
+  }
+  @keyframes crecer {
+    0% {
+      transform: scaleX(0);
+    }
+    14%,
+    96% {
+      transform: none;
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  .visto .il-tablero > b {
+    animation: mover 6s cubic-bezier(0.5, 0, 0.2, 1) infinite;
+  }
+  @keyframes mover {
+    0%,
+    12% {
+      translate: 0 0;
+    }
+    34%,
+    50% {
+      translate: calc(100% + 40px) -56px;
+    }
+    74%,
+    92% {
+      translate: calc(200% + 80px) 0;
+      opacity: 1;
+    }
+    96% {
+      translate: calc(200% + 80px) 0;
+      opacity: 0;
+    }
+    97% {
+      translate: 0 0;
+      opacity: 0;
+    }
+    100% {
+      translate: 0 0;
+      opacity: 1;
+    }
+  }
+  .visto .il-mod .si u {
+    animation: prender-f 7s calc(var(--i) * 0.5s) infinite backwards;
+  }
+  .visto .il-mod .si u::after {
+    animation: prender 7s calc(var(--i) * 0.5s) infinite backwards;
+  }
+  @keyframes prender {
+    0%,
+    8% {
+      translate: 0 0;
+    }
+    13%,
+    96% {
+      translate: 18px 0;
+    }
+    100% {
+      translate: 0 0;
+    }
+  }
+  @keyframes prender-f {
+    0%,
+    8% {
+      background: var(--fina);
+    }
+    13%,
+    96% {
+      background: var(--acento);
+    }
+    100% {
+      background: var(--fina);
+    }
+  }
+  .visto .pdf u {
+    animation: escanear 3.5s ease-in-out infinite alternate;
+  }
+  @keyframes escanear {
+    to {
+      top: calc(100% - 4px);
+    }
+  }
+  .visto .il-cua i:not(.cab) {
+    animation: pegar 7s calc(var(--i) * 0.14s + 0.3s) infinite backwards;
+  }
+  @keyframes pegar {
+    0% {
+      opacity: 0.05;
+    }
+    6% {
+      opacity: 0.9;
+    }
+    14%,
+    95% {
+      opacity: 0.28;
+    }
+    100% {
+      opacity: 0.05;
+    }
+  }
+  .visto .il-firma .trazo {
+    animation: firmar 7s ease-in-out infinite;
+  }
+  @keyframes firmar {
+    0% {
+      stroke-dashoffset: 101;
+    }
+    26%,
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+  .visto .il-mapa span {
+    animation: caer 7s cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--i) * 0.25s) infinite backwards;
+  }
+  @keyframes caer {
+    0% {
+      opacity: 0;
+      transform: translateY(-46px);
+    }
+    8%,
+    94% {
+      opacity: 1;
+      transform: none;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  .visto .il-eq .ic:not(.chip .ic) {
+    animation: sonar 2.8s infinite;
+  }
+  @keyframes sonar {
+    0%,
+    60%,
+    100% {
+      rotate: 0deg;
+    }
+    66%,
+    78% {
+      rotate: 14deg;
+    }
+    72%,
+    84% {
+      rotate: -14deg;
+    }
+  }
+  .visto .il-tacha span::after {
+    animation: tachar 6s cubic-bezier(0.6, 0, 0.2, 1) infinite;
+  }
+  @keyframes tachar {
+    0%,
+    8% {
+      transform: scaleX(0);
+    }
+    22%,
+    95% {
+      transform: none;
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  .visto .il-bar i {
+    animation: subir-b 7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 0.1s) infinite backwards;
+  }
+  @keyframes subir-b {
+    0% {
+      transform: scaleY(0);
+    }
+    14%,
+    95% {
+      transform: none;
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  .visto .capas li::after {
+    animation: viajar 3.6s linear calc(var(--i) * 1.2s) infinite;
+  }
+  @keyframes viajar {
+    0% {
+      left: 88px;
+      opacity: 1;
+    }
+    32% {
+      left: calc(100% - 26px);
+      opacity: 1;
+    }
+    34%,
+    100% {
+      left: calc(100% - 26px);
+      opacity: 0;
+    }
+  }
+  @media (max-width: 859px) {
+    .visto .capas li::after {
+      animation-name: bajar;
+    }
+    @keyframes bajar {
+      0% {
+        top: 80px;
+        opacity: 1;
+      }
+      32% {
+        top: 102px;
+        opacity: 1;
+      }
+      34%,
+      100% {
+        opacity: 0;
+      }
+    }
+  }
+  .ficha div:last-child .ic path {
+    stroke-dasharray: 26 8;
+    animation: latir 2.4s linear infinite;
+  }
+  @keyframes latir {
+    from {
+      stroke-dashoffset: 68;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  /* Cambio de tema: el nuevo entra como puntos que crecen */
+  .cambiando-tema::view-transition-old(root) {
+    animation: none;
+  }
+  .cambiando-tema::view-transition-new(root) {
+    animation: puntear 0.75s cubic-bezier(0.5, 0, 0.3, 1) both;
+    mix-blend-mode: normal;
+    mask: radial-gradient(circle, #000 var(--r), transparent calc(var(--r) + 0.6px)) 50% 50% / 22px 22px;
+  }
+  @keyframes puntear {
+    from {
+      --r: 0px;
+    }
+    to {
+      --r: 17px;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

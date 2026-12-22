@@ -1,43 +1,30 @@
 ---
-import { contact } from '../data/contact';
+import { contact, whatsappHref } from '../data/contact';
+import EnlaceExterno from './EnlaceExterno.astro';
+import Flecha from './Flecha.astro';
+import Form from './Form.astro';
 
-const year = new Date().getFullYear();
-const links = [
-  { href: '/#proyectos', label: 'Proyectos' },
-  { href: '/#servicios', label: 'Servicios' },
-  { href: '/#proceso', label: 'Cómo trabajo' },
-  { href: '/#contacto', label: 'Contacto' },
-];
+interface Props {
+  /** Pegado al bloque anterior, sin el espacio de sección. */
+  pegado?: boolean;
+}
+const { pegado = false } = Astro.props;
 ---
 
-<footer class="mt-16 border-t border-line">
-  <div class="mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
-    <div>
-      <a href="/#inicio" class="text-lg font-semibold tracking-tight text-ink">JLQ<span class="text-accent">.</span></a>
-      <p class="mt-3 max-w-[40ch] text-sm leading-6 text-muted">
-        Joaquín León Quero, cofundador de Nuluvo. Software a la medida, sitios web y{' '}
-        <a href={contact.prizmma} target="_blank" rel="noopener noreferrer" class="link-ink">Prizmma</a>, nuestro SaaS de recursos humanos.
-      </p>
+<footer id="contacto" class:list={['contacto', pegado ? 'pegado' : 'bloque']}>
+  <div class="ancho">
+    <div class="panel sube">
+      <div>
+        <h2 id="titulo-contacto" aria-live="polite">Cuéntame qué necesitas.</h2>
+        <EnlaceExterno class="boton" href={whatsappHref}>Prefiero WhatsApp <Flecha /></EnlaceExterno>
+      </div>
+      <Form />
     </div>
-    <nav aria-label="Pie de página">
-      <p class="text-sm font-medium text-ink">Navegación</p>
-      <ul class="mt-3 space-y-1">
-        {links.map((link) => (
-          <li><a href={link.href} class="link-ink inline-flex min-h-9 items-center text-sm text-muted">{link.label}</a></li>
-        ))}
-      </ul>
-    </nav>
-    <div>
-      <p class="text-sm font-medium text-ink">Contacto</p>
-      <ul class="mt-3 space-y-1 text-sm">
-        <li><a href={`mailto:${contact.email}`} class="link-ink inline-flex min-h-9 items-center text-muted">{contact.email}</a></li>
-        <li><a href={`tel:${contact.phoneE164}`} class="link-ink inline-flex min-h-9 items-center text-muted">{contact.phoneDisplay}</a></li>
-        <li><a href={contact.linkedin} target="_blank" rel="noopener noreferrer" class="link-ink inline-flex min-h-9 items-center text-muted">LinkedIn</a></li>
-        <li><a href={contact.github} target="_blank" rel="noopener noreferrer" class="link-ink inline-flex min-h-9 items-center text-muted">GitHub</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="border-t border-line">
-    <p class="mx-auto max-w-7xl px-5 py-6 text-sm text-muted sm:px-8">© {year} Joaquín León Quero. Querétaro, México.</p>
+    <p class="pie">
+      <span>© {new Date().getFullYear()} Joaquín León Quero</span>
+      <a href={`mailto:${contact.email}`}>Correo</a>
+      <EnlaceExterno href={contact.linkedin}>LinkedIn</EnlaceExterno>
+      <EnlaceExterno href={contact.github}>GitHub</EnlaceExterno>
+    </p>
   </div>
 </footer>
