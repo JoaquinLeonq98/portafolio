@@ -29,6 +29,7 @@ import solHero from '../assets/projects/solvatec/solvatec-hero.webp';
 import solServicios from '../assets/projects/solvatec/solvatec-servicios.webp';
 import solGaleria from '../assets/projects/solvatec/solvatec-galeria.webp';
 import solProceso from '../assets/projects/solvatec/solvatec-proceso.webp';
+import solContacto from '../assets/projects/solvatec/solvatec-contacto.webp';
 import solMovil from '../assets/projects/solvatec/solvatec-movil.webp';
 import zyraLanding from '../assets/projects/zyra-landing.png';
 import type { NombreIcono } from './iconos';
@@ -517,10 +518,10 @@ export const projects: ProjectEntry[] = [
     status: 'produccion',
     client: 'Solvatec',
     tipo: 'Sitio corporativo B2B',
-    period: 'Noviembre de 2026',
+    period: 'Noviembre a diciembre de 2026',
     href: 'https://solvatec.com.mx/',
     excerpt:
-      'Sitio para una empresa de maquila, CEDIS y logística con registro REPSE: cotización por WhatsApp en cada servicio, reclutamiento en línea y SEO local.',
+      'Sitio para una empresa de maquila, CEDIS y logística con registro REPSE: cotización por WhatsApp o formulario, reclutamiento en línea y SEO local.',
     resumen: 'Cotizaciones por WhatsApp',
     portada: { tipo: 'captura', imagen: solPortada, alt: 'Página de inicio de Solvatec', posicion: '0 0' },
     teja: { tipo: 'captura', imagen: solTeja },
@@ -541,7 +542,7 @@ export const projects: ProjectEntry[] = [
       {
         icono: 'chat',
         titulo: 'Cotizar toma un toque',
-        texto: 'Cada servicio abre WhatsApp con el mensaje ya escrito.',
+        texto: 'WhatsApp con el mensaje ya escrito, o un formulario que llega por correo.',
         ilustracion: { tipo: 'web' },
       },
       {
@@ -589,8 +590,8 @@ export const projects: ProjectEntry[] = [
     capas: [
       { icono: 'pantalla', nombre: 'Sitio', texto: 'Astro, Tailwind' },
       { icono: 'codigo', nombre: 'Servidor', texto: 'Cloudflare Workers' },
-      { icono: 'correo', nombre: 'Correo', texto: 'Resend' },
-      { icono: 'nube', nombre: 'Publicación', texto: 'GitHub Actions' },
+      { icono: 'correo', nombre: 'Correo', texto: 'Cloudflare Email Service' },
+      { icono: 'nube', nombre: 'Pruebas', texto: 'GitHub Actions' },
     ],
     cifra: { texto: 'REPSE', pie: 'registro verificable, con vista previa y descarga' },
     extras: [
@@ -601,12 +602,12 @@ export const projects: ProjectEntry[] = [
     challenge:
       'La empresa necesitaba un sitio que generara solicitudes de cotización de otras empresas, transmitiera confianza desde el primer vistazo (su registro REPSE y su operación real) y le ayudara a reclutar personal operativo.',
     fullDescription: [
-      'Diseñé y desarrollé un sitio de una página con secciones claras: nosotros, registro REPSE, servicios, sectores, proceso de trabajo, galería y contacto. Cada servicio tiene su propio botón para cotizar por WhatsApp con el mensaje ya escrito, y el documento REPSE se abre en un visor con vista previa y descarga.',
-      'La página «Trabaja con nosotros» recibe postulaciones: el servidor valida el CV y lo envía por correo. Todas las fotos son de la operación real del cliente, sin imágenes de stock, y el sitio funciona en tema claro y oscuro.',
+      'Diseñé y desarrollé un sitio de una página con secciones claras: nosotros, registro REPSE, servicios, sectores, proceso de trabajo, galería y contacto. Cada servicio tiene su propio botón para cotizar por WhatsApp con el mensaje ya escrito, y el documento REPSE se abre en un visor con vista previa y descarga. Quien prefiere escribir usa el formulario de cotización: el correo llega al equipo comercial y basta con responder para contestarle al interesado.',
+      'La página «Trabaja con nosotros» recibe postulaciones: el servidor valida el CV y lo envía por correo. Los dos formularios usan Cloudflare Email Service, sin depender de otro proveedor, y tienen protección contra spam. La galería muestra la operación real del cliente y el sitio funciona en tema claro y oscuro.',
       'El SEO se trabajó de forma integral: títulos y descripciones por página, datos estructurados del negocio, mapa del sitio, imagen para redes y zona objetivo en Ciudad de México y el Estado de México.',
     ].join('\n\n'),
     outcomes: [
-      'Un camino directo a la cotización desde cada servicio y un botón de WhatsApp siempre visible.',
+      'Dos caminos para cotizar: WhatsApp desde cada servicio y un formulario que llega por correo.',
       'Credibilidad inmediata: registro REPSE verificable y fotos reales de la operación.',
       'Reclutamiento en línea con validación del CV antes de enviarlo.',
       'Sitio estático rápido, con analítica sin cookies y cabeceras de seguridad.',
@@ -618,19 +619,21 @@ export const projects: ProjectEntry[] = [
     ],
     techSheet: [
       'Astro con Tailwind CSS v4 y tokens de diseño propios',
-      'Cloudflare Workers con assets estáticos y endpoint para el formulario de empleo',
-      'Correo transaccional con Resend (CV adjunto)',
+      'Cloudflare Workers con assets estáticos y endpoints para cotización y empleo',
+      'Cloudflare Email Service para los correos de cotización y empleo (CV adjunto)',
+      'Cloudflare Turnstile y validación en el servidor contra spam',
       'JSON-LD, sitemap, Open Graph, robots y llms.txt',
       'Pruebas con node --test y CI en GitHub Actions',
     ],
     gallery: [
       { imagen: solHero, alt: 'Inicio: maquila y servicios logísticos con registro REPSE' },
       { imagen: solServicios, alt: 'Servicios con botón para cotizar cada uno por WhatsApp' },
+      { imagen: solContacto, alt: 'Formulario de cotización y contactos directos' },
       { imagen: solProceso, alt: 'Proceso de trabajo con el cliente' },
       { imagen: solGaleria, alt: 'Galería con fotos reales de la operación' },
       { imagen: solMovil, alt: 'Versión móvil del inicio' },
     ],
-    tech: ['Astro', 'Tailwind', 'Cloudflare', 'Resend', 'TypeScript'],
+    tech: ['Astro', 'Tailwind', 'Cloudflare Workers', 'Cloudflare Email Service', 'TypeScript'],
   },
   {
     slug: 'sulem-rodriguez-psicoterapeuta',
