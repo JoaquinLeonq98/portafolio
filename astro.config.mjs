@@ -5,6 +5,10 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
+  /** Base de las URL canónicas, del sitemap y de la imagen para compartir. */
+  site: 'https://joaquinleon.dev',
+  /** Descarga la página al pasar el cursor o enfocar un enlace interno. */
+  prefetch: { prefetchAll: true },
   /** Sin sesiones: no aprovisiona un namespace KV al desplegar. */
   session: false,
   /**
@@ -17,18 +21,4 @@ export default defineConfig({
   }),
   vite: { plugins: [tailwindcss()] },
   server: { port: 4321 },
-  image: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'darkgrey-alpaca-160443.hostingersite.com',
-        pathname: '/wp-content/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'evo.coparmexqro.org',
-        pathname: '/assets/**',
-      },
-    ],
-  },
 });

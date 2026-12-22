@@ -1,0 +1,10 @@
+---
+import { iconos, type NombreIcono } from '../data/iconos';
+
+interface Props {
+  nombre: NombreIcono;
+}
+const { nombre } = Astro.props;
+---
+
+<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" set:html={iconos[nombre]} />

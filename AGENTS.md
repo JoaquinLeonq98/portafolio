@@ -7,41 +7,58 @@ Sitio personal de **Joaquín León Quero** (Astro 7 + Tailwind + TypeScript, des
 | Ruta | Uso |
 |------|-----|
 | `src/data/projects.ts` | **Fuente única** de proyectos (no hay CMS ni JSON externo) |
-| `src/data/experience.ts` | Trayectoria, formación e idiomas (alineados al CV) |
-| `src/data/projectTech.ts` | Tipos de tecnologías en tarjetas |
-| `src/components/ProjectSpread.astro` | Lámina de cada proyecto en home |
-| `src/pages/proyectos/[slug].astro` | Ficha detalle por slug |
-| `src/assets/projects/` | Capturas locales (import en `projects.ts`) |
-| `public/projects/` | Previews estáticos y placeholder |
+| `src/data/experience.ts` | Trayectoria resumida, tecnologías, formación e idiomas (alineados al CV) |
+| `src/data/iconos.ts` | Iconos de línea (24 × 24, trazo 1.6); los dibuja `Icono.astro` |
+| `src/pages/proyectos/index.astro` | Lista de proyectos con filtro por tipo |
+| `src/pages/proyectos/[slug].astro` | Plantilla única de la ficha de proyecto |
+| `src/components/Ilustracion.astro` | Ilustraciones de las tarjetas; `tipo` elige el dibujo |
+| `src/components/{Puntos,Letrero,Cifra}.astro` | Lienzos de puntos; su código está en `src/scripts/` |
+| `src/styles/global.css` | Tokens de color e importación ordenada de los demás estilos |
+| `src/assets/projects/` | Capturas y logotipos; en `recortes/`, encuadres sacados de los originales |
 | `public/CV_Joaquin_Leon_2026_ES.pdf` | CV descargable (fuente de verdad del perfil) |
 
 ## Cómo añadir o editar un proyecto
 
-1. Añadir entrada en el array `projects` de `src/data/projects.ts`. El primero del array es el destacado (tarjeta ancha).
-2. **Campos de caso:** `challenge` (el reto), `fullDescription` (lo que construimos), `outcomes` (qué se resolvió, sin métricas inventadas) y `support` (acompañamiento). Los dos últimos son opcionales.
-3. **Clasificación:** `category` (`saas`, `plataforma`, `web`, `demo`) alimenta los filtros; `status` (`produccion`, `desarrollo`, `entregado`, `demo`) la insignia.
-4. **Portada:** `cover: { src, fit?, background? }`. Capturas con `fit` por defecto; logos con `fit: 'contain'` y `background`. Sin `cover` se muestra el título como composición tipográfica.
-5. **Galería:** opcional; items `{ image: ImageMetadata, alt }` (local) o `{ src, alt }` (URL/`public/`).
-6. **`href`** opcional; sin él no aparece «Visitar sitio».
-7. Iconos de stack: `{ name, icon }` (local en `StackIcon`) o `{ name, remoteIcon }` (Simple Icons CDN).
-8. Datos de contacto (correo, teléfono, WhatsApp): solo en `src/data/contact.ts`.
+1. Añadir la entrada en `projects` de `src/data/projects.ts`. El tipo `ProjectEntry` documenta cada campo. El orden del array define la lista y el «Siguiente proyecto».
+2. **Diseño:** `lema`, `puntos` (de 3 a 4), `retoCorto`, `sueltos`, `logros` (de 2 a 4, con ilustración), `capas`, `cifra` y `extras`. Textos cortos, sin métricas inventadas.
+3. **Textos completos:** `challenge`, `fullDescription`, `outcomes`, `techSheet`, `tech`, `support`, `upcoming`, `confidentialityNote` y `gallery`. Van plegados en «A detalle».
+4. **Imágenes:** `portada` (captura, logo o siglas) y `teja` (recuadro 16:10 del muro y de la lista). Siempre importadas desde `src/assets`.
+5. **Muro y destacados:** los slugs del muro y los cinco destacados se eligen en `src/components/Projects.astro`.
+6. **`category`** (`plataforma`, `web`, `saas`, `demo`) alimenta los filtros; **`status`**, el estado de la ficha.
+7. **`href`** opcional; sin él no aparece «Visitar sitio».
+8. Datos de contacto y CV: solo en `src/data/contact.ts`. Opciones de «¿Qué necesitas?»: `src/lib/contact-schema.ts`.
+
+## SEO y vista al compartir
+
+- `site` en `astro.config.mjs` es la base de las URL canónicas, del sitemap y de la imagen para compartir.
+- `Layout.astro` pide `title` y `description` propios de cada página; `datos` agrega datos estructurados (schema.org).
+- Las URL públicas terminan en `/`. Los enlaces internos también, para no pasar por una redirección.
+- `src/pages/404.astro` usa `noIndexar`; las cabeceras de seguridad están en `public/_headers`.
+- Una página nueva se agrega a mano en `src/pages/sitemap.xml.ts`; los proyectos entran solos.
+- Alcance: base en Querétaro y servicio en remoto «para México y otros países» (misma frase que nuluvo.com).
+- Logo personal JL: `public/favicon.svg`. `favicon.ico`, `apple-touch-icon.png` y `compartir.png` (1200 × 630) salen de él. No deformarlo.
 
 ## Proyectos actuales (resumen)
 
 ### Nuluvo y Prizmma
-- Nuluvo es el estudio que cofundó Joaquín (sustituye a Tridot México, que ya no existe).
+- Nuluvo (Nuluvo Lab en el CV y los datos estructurados) es el estudio que cofundó Joaquín en 2023 como Tridot México. Solo cambió de nombre en 2026, por temas de marca: es la misma empresa y la misma trayectoria.
 - `prizmma`: SaaS propio de RH por módulos, https://prizmma.app/ (repos locales en `~/Projects/saas`). Reglas de textos: no decir «cumple con la STPS» ni «certificado»; lo no construido va como «Próximamente».
 
 ### Clientes
 - `portal-ncs` (en producción, https://portal.ncs.com.mx): horas, capacidad, órdenes de compra, reportes y evidencias de QA en lote.
 - `lg-system` (en desarrollo, confidencial): UVA de etiquetado.
 - `solvatec` (https://solvatec.com.mx/): sitio de maquila y logística.
-- `sulem-rodriguez-psicoterapeuta` (https://psicologia-sulem.com/): agenda con Google Calendar.
+- `sulem-rodriguez-psicoterapeuta` (https://sulem-rodriguez-psicoterapia.netlify.app/): agenda con Google Calendar. El dominio psicologia-sulem.com no existía al 2026-12-21.
 - `zyra-mexico`, `coparmex-evo-queretaro`, `bank-core` (demo), `cafeteria-wordpress-astro`, `punto-de-venta`.
 
 ## Convenciones
 
 - Textos en **español**.
 - No inline imports (imports al inicio del módulo).
-- Paleta sky/violet sobre slate; **modo claro y oscuro** (`data-theme` + tokens en `src/styles/global.css`).
-- Imágenes remotas: registrar dominio en `astro.config.mjs` si se usan con `astro:assets`.
+- Blanco, negro y grises; el azul es el único acento y se usa poco. Sin sombras, degradados, vidrio esmerilado ni emojis.
+- Títulos en peso 500. Paneles con esquinas de 28 px (24 en celular) y botones en forma de píldora.
+- Los puntos son el sello del sitio: portada, letrero, cifras y cambio de tema. No usarlos de adorno.
+- **Modo claro y oscuro**: `data-theme` en `<html>`, `localStorage.theme` y tokens en `src/styles/global.css`.
+- Los archivos de `src/styles` dependen de su orden de importación: `celular.css` y `movimiento.css` van al final.
+- Toda animación va dentro de `prefers-reduced-motion: no-preference`; sin ella el contenido se ve completo.
+- Sin librerías de animación.

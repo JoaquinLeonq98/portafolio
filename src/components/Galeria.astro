@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import type { ProjectEntry } from '../data/projects';
+
+/** Capturas del proyecto; cada una se amplía en un diálogo. */
+interface Props {
+  imagenes: NonNullable<ProjectEntry['gallery']>;
+}
+const { imagenes } = Astro.props;
+---
+
+<ul class="capturas">
+  {
+    imagenes.map(({ imagen, alt }) => (
+      <li>
+        <button type="button" data-original={imagen.src} aria-label={`Ampliar: ${alt}`}>
+          <Image src={imagen} alt={alt} width={Math.min(720, imagen.width)} loading="lazy" />
+        </button>
+      </li>
+    ))
+  }
+</ul>
+<dialog class="visor" aria-label="Captura ampliada">
+  <form method="dialog"><button class="boton">Cerrar</button></form>
+  <img alt="" />
+</dialog>
+
+<script>
+  const visor = document.querySelector<HTMLDialogElement>('.visor')!;
+  const ampliada = visor.querySelector('img')!;
+
+  document.querySelectorAll<HTMLButtonElement>('.capturas button').forEach((boton) =>
+    boton.addEventListener('click', () => {
+      ampliada.src = boton.dataset.original!;
+      ampliada.alt = boton.querySelector('img')!.alt;
+      visor.showModal();
+    }),
+  );
+  visor.addEventListener('click', (e) => {
+    if (e.target === visor) visor.close();
+  });
+  visor.addEventListener('close', () => ampliada.removeAttribute('src'));
+</script>

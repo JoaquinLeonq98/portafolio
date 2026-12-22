@@ -1,95 +1,50 @@
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
 import { Resend } from 'resend';
-import { ZodError } from 'zod';
 
 import { contactPayloadSchema, projectTypes } from '../../lib/contact-schema';
 import { allowContactSubmission } from '../../lib/rate-limit';
 
 export const prerender = false;
 
-function clientIp(request: Request, clientAddress: string | undefined): string {
-  const cf = request.headers.get('cf-connecting-ip')?.trim();
-  if (cf) return cf;
-  if (clientAddress && clientAddress !== 'unknown') return clientAddress;
-  const xf = request.headers.get('x-forwarded-for');
-  if (xf) {
-    const first = xf.split(',')[0]?.trim();
-    if (first) return first;
-  }
-  return request.headers.get('x-real-ip')?.trim() || 'unknown';
-}
+/** Holgado para un mensaje de 4000 caracteres con acentos y emojis. */
+const MAX_BYTES = 32_000;
 
-function workerEnv(value: string | undefined): string {
-  return String(value ?? '').trim();
-}
+const fallo = (status: number, error: string) => Response.json({ ok: false, error }, { status });
 
-export const POST: APIRoute = async (context) => {
-  const { request } = context;
-  let clientAddress: string | undefined;
-  try {
-    clientAddress = context.clientAddress;
-  } catch {
-    clientAddress = undefined;
-  }
+export const POST: APIRoute = async ({ request }) => {
   if (request.headers.get('content-type')?.split(';')[0]?.trim() !== 'application/json') {
-    return new Response(JSON.stringify({ ok: false, error: 'Content-Type inválido' }), {
-      status: 415,
-      headers: { 'Content-Type': 'application/json' },
-    });
+    return fallo(415, 'Content-Type inválido');
   }
+
+  const crudo = await request.arrayBuffer();
+  if (crudo.byteLength > MAX_BYTES) return fallo(413, 'El mensaje es demasiado largo.');
 
   let body: unknown;
   try {
-    body = await request.json();
+    body = JSON.parse(new TextDecoder().decode(crudo));
   } catch {
-    return new Response(JSON.stringify({ ok: false, error: 'JSON inválido' }), {
-      status: 400,
-      headers: { 'Content-Type': 'application/json' },
-    });
+    return fallo(400, 'JSON inválido');
   }
 
-  let data;
-  try {
-    data = contactPayloadSchema.parse(body);
-  } catch (e) {
-    if (e instanceof ZodError) {
-      const msg = e.issues.map((x: { message: string }) => x.message).join(' ');
-      return new Response(JSON.stringify({ ok: false, error: msg }), {
-        status: 400,
-        headers: { 'Content-Type': 'application/json' },
-      });
-    }
-    throw e;
+  const resultado = contactPayloadSchema.safeParse(body);
+  if (!resultado.success) {
+    return fallo(400, resultado.error.issues.map(({ message }) => message).join('. '));
   }
+  const { data } = resultado;
 
-  if (data.website.trim().length > 0) {
-    return new Response(JSON.stringify({ ok: true }), {
-      status: 200,
-      headers: { 'Content-Type': 'application/json' },
-    });
-  }
+  /* Campo trampa: se responde como si se hubiera enviado. */
+  if (data.website) return Response.json({ ok: true });
 
-  const ip = clientIp(request, clientAddress);
-  if (!allowContactSubmission(ip)) {
-    return new Response(
-      JSON.stringify({ ok: false, error: 'Demasiados envíos. Intenta más tarde.' }),
-      { status: 429, headers: { 'Content-Type': 'application/json' } },
-    );
-  }
+  /* Cloudflare siempre fija esta cabecera; las demás las puede inventar quien llama. */
+  const ip = request.headers.get('cf-connecting-ip') ?? 'desconocida';
+  if (!allowContactSubmission(ip)) return fallo(429, 'Demasiados envíos. Intenta más tarde.');
 
-  const apiKey = workerEnv(env.RESEND_API_KEY);
-  const to = workerEnv(env.CONTACT_TO_EMAIL);
-  const from = workerEnv(env.CONTACT_FROM_EMAIL);
+  const apiKey = env.RESEND_API_KEY?.trim();
+  const to = env.CONTACT_TO_EMAIL?.trim();
+  const from = env.CONTACT_FROM_EMAIL?.trim();
+  if (!apiKey || !to || !from) return fallo(503, 'Contacto no configurado en el servidor.');
 
-  if (!apiKey || !to || !from) {
-    return new Response(JSON.stringify({ ok: false, error: 'Contacto no configurado en el servidor.' }), {
-      status: 503,
-      headers: { 'Content-Type': 'application/json' },
-    });
-  }
-
-  const resend = new Resend(apiKey);
   const projectType = data.projectType ? projectTypes[data.projectType] : 'Sin especificar';
   const text = [
     `Nombre: ${data.name}`,
@@ -103,38 +58,26 @@ export const POST: APIRoute = async (context) => {
   ].join('\n');
 
   try {
-    const { error } = await resend.emails.send({
+    const { error } = await new Resend(apiKey).emails.send({
       from,
       to: [to],
       replyTo: data.email,
       subject: `Portafolio (${projectType}): mensaje de ${data.name}`,
       text,
     });
-
     if (error) {
       console.error('[api/contact] Resend:', error.name, error.message);
-      const publicMsg = import.meta.env.DEV
-        ? `Resend: ${error.message} (${error.name})`
-        : 'No se pudo enviar el mensaje en este momento. Por favor, inténtalo más tarde.';
-      return new Response(JSON.stringify({ ok: false, error: publicMsg }), {
-        status: 502,
-        headers: { 'Content-Type': 'application/json' },
-      });
+      return fallo(
+        502,
+        import.meta.env.DEV
+          ? `Resend: ${error.message} (${error.name})`
+          : 'No se pudo enviar el mensaje en este momento. Por favor, inténtalo más tarde.',
+      );
     }
   } catch (e) {
     console.error('[api/contact]', e);
-    const msg =
-      import.meta.env.DEV && e instanceof Error
-        ? `Error al llamar a Resend: ${e.message}`
-        : 'Error inesperado al enviar el correo.';
-    return new Response(JSON.stringify({ ok: false, error: msg }), {
-      status: 502,
-      headers: { 'Content-Type': 'application/json' },
-    });
+    return fallo(502, 'Error inesperado al enviar el correo.');
   }
 
-  return new Response(JSON.stringify({ ok: true }), {
-    status: 200,
-    headers: { 'Content-Type': 'application/json' },
-  });
+  return Response.json({ ok: true });
 };

@@ -6,6 +6,7 @@ import { sanitizePlainText } from './sanitizePlainText';
 export const projectTypes = {
   web: 'Sitio web',
   sistema: 'Sistema o plataforma a la medida',
+  agente: 'Agente de IA o automatización',
   saas: 'Producto SaaS o MVP',
   soporte: 'Soporte o mejoras de un sistema existente',
   empleo: 'Oferta de empleo o colaboración',
@@ -16,7 +17,7 @@ export type ProjectType = keyof typeof projectTypes;
 export const contactPayloadSchema = z.object({
   name: z
     .string()
-    .transform((s) => sanitizePlainText(s, 120))
+    .transform((s) => sanitizePlainText(s.replace(/\s+/g, ' '), 120))
     .pipe(z.string().min(1, 'Nombre requerido').max(120)),
   email: z
     .string()

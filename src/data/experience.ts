@@ -1,77 +1,54 @@
 export type ExperienceEntry = {
   org: string;
   role: string;
-  period: string;
-  place: string;
-  points: string[];
+  summary: string;
+  when: string;
 };
 
-/** Experiencia profesional tomada del CV 2026 (ES). */
+/** Trayectoria resumida del CV 2026 (ES). El detalle de cada puesto está en el CV. */
 export const experience: ExperienceEntry[] = [
   {
-    org: 'Nuluvo',
-    role: 'Cofundador · Desarrollo full-stack, producto y automatización con IA',
-    period: '2026 – actualidad',
-    place: 'Querétaro (remoto)',
-    points: [
-      'Cofundé Nuluvo, estudio de software para empresas mexicanas: plataformas a la medida, sitios web, SEO y mantenimiento.',
-      'Somos dueños de Prizmma (prizmma.app), plataforma de recursos humanos por módulos: API FastAPI en Cloudflare Workers con datos aislados por empresa, app web Angular y app móvil con Expo.',
-      'L&G System: plataforma para una unidad de verificación de comercio exterior, en un equipo de tres personas (NestJS, Drizzle, PostgreSQL, Next.js y AWS).',
-      'Sitios para clientes como Solvatec, con cotización por WhatsApp, reclutamiento en línea y SEO local.',
-      'Automaticé la prospección comercial con un agente de IA: investigación de leads, correos personalizados y bitácora para no duplicar contactos.',
-    ],
+    org: 'Nuluvo Lab',
+    role: 'Cofundador, desarrollo full-stack e IA',
+    summary:
+      'Plataformas a la medida, el SaaS Prizmma y un agente de IA que automatiza nuestra prospección.',
+    when: '2023 a hoy',
+  },
+  {
+    org: 'Xidden',
+    role: 'Desarrollador junior',
+    summary: 'ERP con Angular 17 y microservicios en Node.js, RabbitMQ y MongoDB sobre AWS.',
+    when: '2025 a 2026, Querétaro',
+  },
+  {
+    org: 'NCS',
+    role: 'Certificador de QA senior',
+    summary: 'Certificación de banca en línea con Base24 EPS y mejoras de QA con Python.',
+    when: '2023 a 2026, Ciudad de México',
+  },
+  {
+    org: 'IDS para BBVA',
+    role: 'Desarrollador COBOL',
+    summary: 'Programas en mainframe para prevención de lavado de dinero.',
+    when: '2022 a 2023, Ciudad de México',
   },
   {
     org: 'Freelance',
     role: 'Desarrollador full-stack',
-    period: 'Enero 2021 – actualidad',
-    place: 'Remoto',
-    points: [
-      'Diseño y desarrollo de aplicaciones web con Next.js, Astro y NestJS; backends con Spring Boot y PostgreSQL.',
-      'Responsable del flujo de despliegue: AWS, Vercel y VPS con Docker.',
-      'Portal de operación para NCS: horas por proyecto, capacidad, órdenes de compra y evidencias de prueba generadas en lote desde Excel.',
-    ],
-  },
-  {
-    org: 'Xidden Technology',
-    role: 'Desarrollador junior',
-    period: 'Septiembre 2025 – abril 2026',
-    place: 'Querétaro',
-    points: [
-      'Lideré el desarrollo y mantenimiento de un ERP a medida con Angular 17 y Angular Material.',
-      'Backend en microservicios Node.js con RabbitMQ, MongoDB y PM2 en AWS; entornos con Docker.',
-    ],
-  },
-  {
-    org: 'Nonstop Consulting & Solutions (NCS)',
-    role: 'Certificador de QA senior',
-    period: 'Marzo 2023 – marzo 2026',
-    place: 'Ciudad de México',
-    points: [
-      'Certificación de proyectos de banca en línea con Base24 EPS y plataformas batch, alineada a los diseños técnicos.',
-      'Lideré la implementación técnica para la certificación PCI Express de la empresa.',
-      'Optimicé flujos de QA con herramientas de código abierto y scripts en Python.',
-    ],
-  },
-  {
-    org: 'IDS Comercial (cliente: BBVA)',
-    role: 'Desarrollador COBOL',
-    period: 'Febrero 2022 – marzo 2023',
-    place: 'Ciudad de México',
-    points: [
-      'Desarrollo y análisis de programas COBOL en host mainframe para Prevención de Lavado de Dinero (AML) de BBVA.',
-      'Mapeo y cruce de datos institucionales en un entorno bancario de alto riesgo, con estándares estrictos de seguridad.',
-    ],
+    summary: 'Apps web de punta a punta, del diseño al despliegue en AWS, Vercel y VPS.',
+    when: '2021 a hoy, remoto',
   },
 ];
 
-export const education = {
-  school: 'Universidad Virtual del Estado de Guanajuato (UVEG)',
-  degree: 'Ingeniería en Gestión de Tecnologías de Información',
-  period: 'Egreso: abril 2025',
-};
-
-export const languages = [
-  { name: 'Español', level: 'Nativo' },
-  { name: 'Inglés', level: 'Intermedio (B1): lectura técnica y comunicación escrita' },
+/** Tecnologías, formación e idiomas. */
+export const facts = [
+  { label: 'Frontend', value: 'TypeScript, Angular, Next.js, Astro, Tailwind' },
+  { label: 'Backend', value: 'NestJS, Node.js, Python con FastAPI, Laravel' },
+  { label: 'Móvil', value: 'Flutter, React Native con Expo' },
+  { label: 'Datos', value: 'PostgreSQL, MongoDB' },
+  { label: 'Nube', value: 'AWS, Cloudflare, Vercel, Docker' },
+  { label: 'IA', value: 'Anthropic, OpenAI, Cursor, GitHub Copilot' },
+  { label: 'Formación', value: 'Ingeniería en Gestión de Tecnologías de Información, UVEG, 2025' },
+  { label: 'Certificación', value: 'Trayectoria Profesional en Ciberseguridad, OEA' },
+  { label: 'Idiomas', value: 'Español nativo, inglés intermedio (B1)' },
 ];

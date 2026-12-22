@@ -1,188 +1,99 @@
 ---
-import { contact, whatsappHref } from '../data/contact';
+import { contact } from '../data/contact';
 import { projectTypes } from '../lib/contact-schema';
-
-const inputClass =
-  'w-full rounded-lg border border-line-strong bg-surface px-4 py-3 text-ink placeholder:text-faint focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25';
-const nextSteps = [
-  'Leo tu mensaje y, si hace falta, te hago algunas preguntas.',
-  'Agendamos una llamada corta para entender el problema.',
-  'Te envío una propuesta por etapas con alcance y costo.',
-];
 ---
 
-<section data-reveal class="card overflow-hidden" aria-labelledby="contact-form-title">
-  <div class="grid lg:grid-cols-12">
-    <div class="border-b border-line bg-surface-2/60 p-7 sm:p-9 lg:col-span-5 lg:border-b-0 lg:border-r">
-      <h3 id="contact-form-title" class="text-2xl font-semibold tracking-[-0.02em] text-ink">
-        Construyamos tu próximo proyecto
-      </h3>
-      <p class="mt-3 max-w-[42ch] text-muted">Cuéntame tu contexto y qué necesitas lograr. Esto es lo que sigue:</p>
-
-      <ol class="mt-7 space-y-4">
-        {nextSteps.map((step, index) => (
-          <li class="flex gap-4">
-            <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line-strong text-sm font-semibold text-accent">{index + 1}</span>
-            <span class="pt-0.5 text-[0.9375rem] leading-6 text-ink">{step}</span>
-          </li>
-        ))}
-      </ol>
-
-      <div class="mt-9 border-t border-line pt-7">
-        <p class="text-sm font-medium text-ink">¿Prefieres hablar directo?</p>
-        <div class="mt-4 flex flex-wrap gap-3">
-          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="button-secondary button-sm">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8L4 20Z" /><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8a5 5 0 0 1-2.8-2.8l.8-1-1-2L9 8.5Z" /></svg>
-            WhatsApp <span class="sr-only">(se abre en otra pestaña)</span>
-          </a>
-          <a href={`mailto:${contact.email}`} class="button-secondary button-sm">Correo</a>
-          <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" class="button-secondary button-sm">
-            LinkedIn <span class="sr-only">(se abre en otra pestaña)</span>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="p-7 sm:p-9 lg:col-span-7">
-      <form id="portfolio-contact-form" class="relative space-y-5">
-        <div class="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label for="contact-name" class="mb-2 block text-sm font-medium text-ink">Nombre</label>
-            <input type="text" id="contact-name" name="name" required maxlength="120" autocomplete="name" placeholder="Tu nombre" class={inputClass} />
-          </div>
-          <div>
-            <label for="contact-email" class="mb-2 block text-sm font-medium text-ink">Email</label>
-            <input type="email" id="contact-email" name="email" required maxlength="254" autocomplete="email" placeholder="correo@empresa.com" class={inputClass} />
-          </div>
-        </div>
-
-        <div>
-          <label for="contact-type" class="mb-2 block text-sm font-medium text-ink">
-            ¿Qué necesitas? <span class="font-normal text-muted">(opcional)</span>
-          </label>
-          <select id="contact-type" name="projectType" class:list={[inputClass, 'appearance-none bg-no-repeat pr-10 select-chevron']}>
-            <option value="">Elige una opción</option>
-            {Object.entries(projectTypes).map(([value, label]) => <option value={value}>{label}</option>)}
-          </select>
-        </div>
-
-        <div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
-          <label for="contact-website">Sitio web (no rellenar)</label>
-          <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off" />
-        </div>
-
-        <div>
-          <label for="contact-message" class="mb-2 block text-sm font-medium text-ink">Mensaje</label>
-          <textarea
-            id="contact-message"
-            name="message"
-            required
-            rows="6"
-            minlength="10"
-            maxlength="4000"
-            placeholder="¿Qué problema quieres resolver? ¿Tienes fecha o presupuesto en mente?"
-            class:list={[inputClass, 'resize-y']}
-          />
-        </div>
-
-        <div
-          id="contact-form-success"
-          class="hidden scroll-mt-4 rounded-lg border border-emerald-600/35 bg-emerald-500/10 px-4 py-3 text-left"
-          role="alert"
-          aria-live="polite"
-        >
-          <p class="flex items-start gap-2 text-sm font-semibold text-emerald-800 dark:text-emerald-200">
-            <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m8 12.5 2.5 2.5L16 9.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            <span>Mensaje enviado correctamente</span>
-          </p>
-          <p class="mt-1.5 pl-7 text-sm leading-relaxed text-emerald-900/85 dark:text-emerald-100/90">
-            Ya recibí tu mensaje. Te respondo en cuanto pueda. Si no ves la respuesta, revisa también spam o promociones.
-          </p>
-        </div>
-
-        <p id="contact-form-status" class="min-h-[1.25rem] text-sm text-muted" role="status" />
-
-        <button type="submit" id="contact-submit" disabled class="button-primary w-full disabled:cursor-not-allowed disabled:opacity-60">
-          Enviar mensaje
-        </button>
-        <noscript><p class="text-sm leading-6 text-muted">Activa JavaScript para enviar el formulario o escribe a <a class="link-ink" href={`mailto:${contact.email}`}>{contact.email}</a>.</p></noscript>
-      </form>
-    </div>
-
-    <script>
-      const isDev = import.meta.env.DEV;
-      const form = document.getElementById('portfolio-contact-form') as HTMLFormElement | null;
-      const statusEl = document.getElementById('contact-form-status');
-      const successPanel = document.getElementById('contact-form-success');
-      const submitBtn = document.getElementById('contact-submit') as HTMLButtonElement | null;
-
-      if (submitBtn) submitBtn.disabled = false;
-
-      form?.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (!statusEl || !submitBtn) return;
-
-        const name = (document.getElementById('contact-name') as HTMLInputElement).value;
-        const email = (document.getElementById('contact-email') as HTMLInputElement).value;
-        const projectType = (document.getElementById('contact-type') as HTMLSelectElement).value || undefined;
-        const message = (document.getElementById('contact-message') as HTMLTextAreaElement).value;
-        const website = (document.getElementById('contact-website') as HTMLInputElement).value;
-
-        successPanel?.classList.add('hidden');
-        statusEl.textContent = '';
-        statusEl.className = 'min-h-[1.25rem] text-sm text-muted';
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Enviando…';
-        form.setAttribute('aria-busy', 'true');
-
-        const url = new URL('/api/contact', window.location.origin).toString();
-
-        try {
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name, email, projectType, message, website }),
-          });
-          let data: { ok?: boolean; error?: string } = {};
-          try {
-            data = (await res.json()) as { ok?: boolean; error?: string };
-          } catch {
-            /* cuerpo vacío o no JSON */
-          }
-
-          if (res.ok && data.ok) {
-            statusEl.textContent = '';
-            successPanel?.classList.remove('hidden');
-            form.reset();
-            successPanel?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'nearest' });
-          } else {
-            statusEl.textContent = data.error || 'No se pudo enviar. Intenta de nuevo más tarde.';
-            statusEl.className = 'min-h-[1.25rem] text-sm text-rose-700 dark:text-rose-400';
-          }
-        } catch (err) {
-          const refused =
-            err instanceof TypeError &&
-            (String(err.message).includes('Failed to fetch') || String(err.message).includes('NetworkError'));
-          statusEl.textContent = refused
-            ? isDev
-              ? `No se pudo conectar con ${window.location.origin}. ¿Está en marcha npm run dev?`
-              : 'No se pudo conectar con el servidor. Intenta de nuevo en unos minutos.'
-            : 'Error de red. Comprueba tu conexión.';
-          statusEl.className = 'min-h-[1.25rem] text-sm text-rose-700 dark:text-rose-400';
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Enviar mensaje';
-          form.removeAttribute('aria-busy');
-        }
-      });
-    </script>
+<form id="formulario">
+  <label>
+    Nombre
+    <input name="name" type="text" autocomplete="name" placeholder="Tu nombre" maxlength="120" required />
+  </label>
+  <label>
+    Correo
+    <input name="email" type="email" autocomplete="email" placeholder="correo@empresa.com" maxlength="254" required />
+  </label>
+  <label>
+    ¿Qué necesitas?
+    <select name="projectType">
+      <option value="">Elige una opción</option>
+      {Object.entries(projectTypes).map(([valor, texto]) => <option value={valor}>{texto}</option>)}
+    </select>
+  </label>
+  <label>
+    Mensaje
+    <textarea
+      name="message"
+      rows="3"
+      minlength="10"
+      maxlength="4000"
+      placeholder="¿Qué problema quieres resolver?"
+      required></textarea>
+  </label>
+  {/* Campo trampa contra spam: las personas no lo ven y debe llegar vacío. */}
+  <div class="trampa" aria-hidden="true">
+    <label>Sitio web (no rellenar)<input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
   </div>
-</section>
+  <button class="boton lleno" type="submit" disabled>Enviar mensaje</button>
+  <p id="estado" role="status"></p>
+  <noscript>
+    <p>
+      Activa JavaScript para enviar el formulario o escribe a <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+    </p>
+  </noscript>
+</form>
 
-<style>
-  .select-chevron {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-    background-position: right .9rem center;
-    background-size: 1.1rem;
+<script>
+  const form = document.querySelector<HTMLFormElement>('#formulario')!;
+  const estado = document.querySelector<HTMLElement>('#estado')!;
+  const enviar = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  const necesidad = form.querySelector<HTMLSelectElement>('[name="projectType"]')!;
+  const mensaje = form.querySelector<HTMLTextAreaElement>('[name="message"]')!;
+  const titulo = document.querySelector<HTMLElement>('#titulo-contacto')!;
+
+  enviar.disabled = false;
+
+  /* El texto cambia si es una oferta de empleo. */
+  function ajustar() {
+    const empleo = necesidad.value === 'empleo';
+    titulo.textContent = empleo ? 'Hablemos de tu equipo.' : 'Cuéntame qué necesitas.';
+    mensaje.placeholder = empleo ? 'Cuéntame del puesto y del equipo' : '¿Qué problema quieres resolver?';
   }
-</style>
+  necesidad.addEventListener('change', ajustar);
+  document.querySelector('[data-vacante]')?.addEventListener('click', () => {
+    necesidad.value = 'empleo';
+    ajustar();
+  });
+  ajustar();
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const datos = Object.fromEntries(new FormData(form));
+    estado.textContent = '';
+    enviar.disabled = true;
+    enviar.textContent = 'Enviando…';
+    form.setAttribute('aria-busy', 'true');
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...datos, projectType: datos.projectType || undefined }),
+      });
+      const respuesta: { ok?: boolean; error?: string } = await res.json().catch(() => ({}));
+      if (res.ok && respuesta.ok) {
+        form.reset();
+        ajustar();
+        estado.textContent =
+          'Mensaje enviado. Te respondo en cuanto pueda; si no ves la respuesta, revisa también spam o promociones.';
+      } else {
+        estado.textContent = respuesta.error || 'No se pudo enviar. Intenta de nuevo más tarde.';
+      }
+    } catch {
+      estado.textContent = 'No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.';
+    } finally {
+      enviar.disabled = false;
+      enviar.textContent = 'Enviar mensaje';
+      form.removeAttribute('aria-busy');
+    }
+  });
+</script>

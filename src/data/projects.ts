@@ -11,29 +11,34 @@ import bc3 from '../assets/projects/bankcore3.png';
 import bc4 from '../assets/projects/bankcore4.png';
 import bc5 from '../assets/projects/bankcore5.png';
 import bc7 from '../assets/projects/bankcore7.png';
+import cafe1 from '../assets/projects/cafeteria/cafeteria-1.jpg';
+import cafe2 from '../assets/projects/cafeteria/cafeteria-2.jpg';
+import coparmexLogo from '../assets/projects/coparmex-evo-preview.png';
+import ncsLogo from '../assets/projects/ncs-logo.png';
 import przApp from '../assets/projects/prizmma/prizmma-app.webp';
 import przHero from '../assets/projects/prizmma/prizmma-hero.webp';
 import przPersonal from '../assets/projects/prizmma/prizmma-personal.webp';
 import przPortal from '../assets/projects/prizmma/prizmma-portal.webp';
 import przModulos from '../assets/projects/prizmma/prizmma-modulos.webp';
+import bankTeja from '../assets/projects/recortes/bank-teja.webp';
+import solPortada from '../assets/projects/recortes/solvatec-portada.webp';
+import solTeja from '../assets/projects/recortes/solvatec-teja.webp';
+import sulemTeja from '../assets/projects/recortes/sulem-teja.webp';
+import zyraTeja from '../assets/projects/recortes/zyra-teja.webp';
 import solHero from '../assets/projects/solvatec/solvatec-hero.webp';
 import solServicios from '../assets/projects/solvatec/solvatec-servicios.webp';
 import solGaleria from '../assets/projects/solvatec/solvatec-galeria.webp';
 import solProceso from '../assets/projects/solvatec/solvatec-proceso.webp';
 import solMovil from '../assets/projects/solvatec/solvatec-movil.webp';
-import type { ProjectTech } from './projectTech';
+import zyraLanding from '../assets/projects/zyra-landing.png';
+import type { NombreIcono } from './iconos';
 
-/** Galería: URL remota o pública (`src`) o imagen local optimizable (`image`). */
-export type ProjectGalleryItem =
-  | { src: string; alt: string }
-  | { image: ImageMetadata; alt: string };
-
-/** Filtros de la sección de proyectos (orden de los chips). */
+/** Filtros de `/proyectos` (en el orden de los botones). */
 export const projectCategories = {
-  saas: 'Producto SaaS',
-  plataforma: 'Plataformas a la medida',
-  web: 'Sitios web',
-  demo: 'Demos técnicas',
+  plataforma: 'Sistemas',
+  web: 'Sitios',
+  saas: 'SaaS',
+  demo: 'Demos',
 } as const;
 export type ProjectCategory = keyof typeof projectCategories;
 
@@ -45,52 +50,118 @@ export const projectStatuses = {
 } as const;
 export type ProjectStatus = keyof typeof projectStatuses;
 
-/** Imagen de la tarjeta. `contain` + `background` para logos; `cover` (por defecto) para capturas. */
-export type ProjectCover = {
-  src: ImageMetadata | string;
-  fit?: 'cover' | 'contain';
-  /** Color de fondo CSS detrás de un logo (`contain`). */
-  background?: string;
+/** Dibujos que sabe formar el lienzo de puntos (`src/scripts/puntos.ts`). */
+export type Dibujo =
+  | 'chat'
+  | 'documento'
+  | 'barras'
+  | 'palomita'
+  | 'reloj'
+  | 'recibo'
+  | 'equipo'
+  | 'persona'
+  | 'calendario'
+  | 'megafono'
+  | 'candado';
+export type Punto = { texto: string; dibujo: Dibujo };
+
+export type Etiqueta = { icono: NombreIcono; texto: string };
+
+/** Ilustraciones de `Ilustracion.astro`: `tipo` elige el dibujo; el resto son sus textos. */
+export type IlustracionDatos =
+  | { tipo: 'horas' | 'lote' | 'equipo' | 'expediente' | 'avisos' | 'lee' | 'cuadricula' }
+  | { tipo: 'folios' | 'firma' | 'mapa' | 'barras' | 'web' | 'tablero' }
+  /** `dias` y `festivo`: posiciones de 0 a 27 en cuatro semanas. */
+  | { tipo: 'calendario'; dias: number[]; festivo?: number; aviso: Etiqueta }
+  | { tipo: 'pasos'; pasos: Etiqueta[] }
+  /** El último módulo se dibuja apagado. */
+  | { tipo: 'modulos'; modulos: Etiqueta[] }
+  | { tipo: 'ordenes'; origenes: (Etiqueta & { hecha?: boolean })[]; destino: Etiqueta }
+  /** Sin `resultado` la fila termina en palomita. */
+  | { tipo: 'lista'; filas: (Etiqueta & { resultado?: string })[]; aviso?: Etiqueta }
+  | { tipo: 'tacha'; antes: string; ahora: string }
+  | { tipo: 'dispositivos'; canales: string[] }
+  | { tipo: 'recibo'; filas: [string, string][]; total: [string, string] };
+
+export type Logro = {
+  icono: NombreIcono;
+  titulo: string;
+  texto: string;
+  ilustracion: IlustracionDatos;
 };
+
+/** Imagen que acompaña a los puntos en la ficha. Sin captura ni logotipo, van las siglas. */
+export type Portada =
+  | { tipo: 'captura'; imagen: ImageMetadata; alt: string; posicion?: string }
+  | { tipo: 'logo'; imagen: ImageMetadata; gris?: boolean }
+  | { tipo: 'siglas'; texto: string };
+
+/** Recuadro 16:10 del muro y de `/proyectos`. `nombre` escribe el título del proyecto. */
+export type Teja =
+  | { tipo: 'captura'; imagen: ImageMetadata }
+  | { tipo: 'logo'; imagen: ImageMetadata; gris?: boolean }
+  | { tipo: 'nombre'; azul?: boolean };
 
 export type ProjectEntry = {
   slug: string;
+  /** Nombre completo, para el título de la página. */
   title: string;
-  /** Tipo de obra en pocas palabras (tarjeta y ficha). */
+  /** Nombre corto en pantalla, si es distinto de `title`. */
+  nombre?: string;
+  /** Tipo de obra para el título de la página (SEO). */
   kind: string;
   category: ProjectCategory;
   status: ProjectStatus;
-  /** Para quién: cliente, sector o «producto propio». */
+  /** Cliente, tipo y periodo de la ficha con iconos: textos cortos. */
   client: string;
-  /** Periodo legible, p. ej. «2026 – actualidad». */
+  tipo: string;
   period?: string;
-  /** Si falta, la tarjeta muestra el título como composición tipográfica. */
-  cover?: ProjectCover;
-  /** Una o dos frases: qué es y para quién (tarjeta y meta description). */
+  /** Enlace al sitio o producto en vivo. */
+  href?: string;
+  /** PDF en `public/` (ruta absoluta desde la raíz). */
+  documentationPdfHref?: string;
+  /** Meta description. */
   excerpt: string;
-  /** El problema del cliente antes del proyecto. */
+
+  /** Una línea bajo el nombre en `/proyectos`. */
+  resumen: string;
+  portada: Portada;
+  teja: Teja;
+  /** La frase bajo el nombre en la ficha. */
+  lema: string;
+  /** De 3 a 4 pares de texto y dibujo. */
+  puntos: Punto[];
+  /** El reto en una frase grande, con sus etiquetas flotantes. */
+  retoCorto: string;
+  sueltos: Etiqueta[];
+  /** Por defecto, «Qué se resolvió». */
+  tituloLogros?: string;
+  /** De 2 a 4 tarjetas con ilustración. */
+  logros: Logro[];
+  /** Aviso bajo las tarjetas: datos de ejemplo y confidencialidad. */
+  nota: string;
+  /** Imagen ancha después de las tarjetas. */
+  destacada?: { imagen: ImageMetadata; alt: string };
+  /** Cómo está hecho. */
+  capas: { icono: NombreIcono; nombre: string; texto: string }[];
+  /** Dato o palabra dibujada con puntos. Nunca una métrica inventada. */
+  cifra: { texto: string; pie: string };
+  extras: Etiqueta[];
+
+  /** Textos completos: van plegados en «A detalle». Párrafos separados por línea en blanco. */
   challenge: string;
-  /** Qué se construyó (párrafos separados por línea en blanco). */
   fullDescription: string;
   /** Qué cambió para el cliente: resultados verificables, sin métricas inventadas. */
   outcomes?: string[];
+  techSheet: string[];
+  tech: string[];
   /** Acompañamiento: entregas, soporte, mantenimiento, capacitación. */
   support?: string[];
-  /** Viñetas técnicas. */
-  techSheet: string[];
-  /** Enlace al sitio o producto en vivo. */
-  href?: string;
-  tech: ProjectTech[];
-  gallery?: ProjectGalleryItem[];
-  /** Aviso en ficha (p. ej. sin capturas por confidencialidad). */
-  confidentialityNote?: string;
-  /** PDF en `public/` (ruta absoluta desde la raíz). */
-  documentationPdfHref?: string;
-  /** Funcionalidades próximas; la ficha las muestra aparte del alcance actual. */
+  /** Funcionalidades próximas; se muestran aparte del alcance actual. */
   upcoming?: string[];
+  confidentialityNote?: string;
+  gallery?: { imagen: ImageMetadata; alt: string }[];
 };
-
-const icon = (slug: string, color: string) => `https://cdn.simpleicons.org/${slug}/${color}`;
 
 export const projects: ProjectEntry[] = [
   {
@@ -100,11 +171,90 @@ export const projects: ProjectEntry[] = [
     category: 'saas',
     status: 'desarrollo',
     client: 'Producto propio de Nuluvo',
-    period: 'Septiembre 2026 – actualidad',
-    cover: { src: przApp },
+    tipo: 'SaaS de recursos humanos',
+    period: 'Desde septiembre de 2026',
     href: 'https://prizmma.app/',
     excerpt:
       'Nuestro SaaS de recursos humanos para empresas mexicanas: expediente de cada colaborador, vacaciones, comunicados y un portal en el teléfono. Se contrata por módulos.',
+    resumen: 'Recursos humanos por módulos',
+    portada: {
+      tipo: 'captura',
+      imagen: przApp,
+      alt: 'Directorio de personal de Prizmma con ficha del colaborador y portal móvil',
+      posicion: '0 50%',
+    },
+    teja: { tipo: 'captura', imagen: przHero },
+    lema: 'Recursos humanos para empresas mexicanas, por módulos y también en el teléfono.',
+    puntos: [
+      { texto: 'Ficha', dibujo: 'persona' },
+      { texto: 'Vacaciones', dibujo: 'calendario' },
+      { texto: 'Avisos', dibujo: 'megafono' },
+      { texto: 'Jornada', dibujo: 'candado' },
+    ],
+    retoCorto:
+      'El personal se llevaba entre hojas de cálculo, correos y WhatsApp. Nadie sabía cuántos días le quedaban ni quién leyó un aviso.',
+    sueltos: [
+      { icono: 'tabla', texto: 'vacaciones.xlsx' },
+      { icono: 'correo', texto: 'Correos' },
+      { icono: 'chat', texto: 'Grupos de WhatsApp' },
+      { icono: 'documento', texto: 'Carpetas' },
+    ],
+    logros: [
+      {
+        icono: 'persona',
+        titulo: 'Un expediente por persona',
+        texto: 'CURP, RFC y NSS solo los ven RH y la propia persona.',
+        ilustracion: { tipo: 'expediente' },
+      },
+      {
+        icono: 'calendario',
+        titulo: 'Vacaciones sin cuentas a mano',
+        texto: 'El saldo sale de la antigüedad y los días festivos no se descuentan.',
+        ilustracion: {
+          tipo: 'calendario',
+          dias: [9, 10, 11, 12, 13],
+          festivo: 16,
+          aviso: { icono: 'palomita', texto: 'Aprobadas' },
+        },
+      },
+      {
+        icono: 'megafono',
+        titulo: 'Se sabe quién leyó',
+        texto: 'Cada comunicado guarda su acuse de lectura.',
+        ilustracion: { tipo: 'avisos' },
+      },
+      {
+        icono: 'enlace',
+        titulo: 'Jornada que no se altera',
+        texto: 'Horas, límites y alertas se calculan en el servidor y quedan en una bitácora.',
+        ilustracion: {
+          tipo: 'pasos',
+          pasos: [
+            { icono: 'reloj', texto: 'Entrada' },
+            { icono: 'persona', texto: 'Confirma' },
+            { icono: 'reloj', texto: 'Salida' },
+            { icono: 'candado', texto: 'Sellado' },
+          ],
+        },
+      },
+    ],
+    nota: 'Ilustraciones y capturas con datos de ejemplo.',
+    destacada: { imagen: przHero, alt: 'Página de inicio de Prizmma' },
+    capas: [
+      { icono: 'pantalla', nombre: 'Web y móvil', texto: 'Angular, Expo' },
+      { icono: 'codigo', nombre: 'API', texto: 'Python, FastAPI' },
+      { icono: 'datos', nombre: 'Datos', texto: 'SQLite por empresa, D1' },
+      { icono: 'nube', nombre: 'Publicación', texto: 'Cloudflare, GitHub Actions' },
+    ],
+    cifra: {
+      texto: '2027',
+      pie: 'año en que será obligatorio el registro electrónico de la jornada. El módulo ya está preparado.',
+    },
+    extras: [
+      { icono: 'modulos', texto: 'Cada empresa contrata solo los módulos que usa' },
+      { icono: 'telefono', texto: 'Kiosco para quien no tiene teléfono' },
+      { icono: 'cohete', texto: 'Diseñado, construido y operado por nosotros' },
+    ],
     challenge:
       'En muchas empresas mexicanas el RH vive repartido entre hojas de cálculo, correos, grupos de WhatsApp y carpetas: nadie sabe con certeza cuántos días de vacaciones le quedan a alguien, quién reporta a quién o quién leyó un aviso importante. A eso se suma la reforma a la Ley Federal del Trabajo, que exige llevar un registro electrónico de la jornada a partir de 2027.',
     fullDescription: [
@@ -137,21 +287,13 @@ export const projects: ProjectEntry[] = [
       'Nómina y CFDI, NOM-035, reclutamiento, desempeño, capacitación con DC-3, planeación de turnos y analítica de personas.',
     ],
     gallery: [
-      { image: przApp, alt: 'Directorio de personal con ficha del colaborador y portal móvil (datos de ejemplo)' },
-      { image: przHero, alt: 'Landing de Prizmma: gestión del personal desde una sola plataforma' },
-      { image: przPersonal, alt: 'Paquete base: ficha del colaborador con datos personales protegidos' },
-      { image: przPortal, alt: 'Portal del colaborador en el teléfono: vacaciones, solicitudes y avisos' },
-      { image: przModulos, alt: 'Catálogo de módulos: disponibles y próximamente' },
+      { imagen: przApp, alt: 'Directorio de personal con ficha del colaborador y portal móvil (datos de ejemplo)' },
+      { imagen: przHero, alt: 'Landing de Prizmma: gestión del personal desde una sola plataforma' },
+      { imagen: przPersonal, alt: 'Paquete base: ficha del colaborador con datos personales protegidos' },
+      { imagen: przPortal, alt: 'Portal del colaborador en el teléfono: vacaciones, solicitudes y avisos' },
+      { imagen: przModulos, alt: 'Catálogo de módulos: disponibles y próximamente' },
     ],
-    tech: [
-      { name: 'Angular', remoteIcon: icon('angular', 'DD0031') },
-      { name: 'Python', remoteIcon: icon('python', '3776AB') },
-      { name: 'FastAPI', remoteIcon: icon('fastapi', '009688') },
-      { name: 'Cloudflare', remoteIcon: icon('cloudflare', 'F38020') },
-      { name: 'Expo', remoteIcon: icon('expo', 'ffffff') },
-      { name: 'React Native', remoteIcon: icon('react', '61DAFB') },
-      { name: 'TypeScript', remoteIcon: icon('typescript', '3178C6') },
-    ],
+    tech: ['Angular', 'Python', 'FastAPI', 'Cloudflare', 'Expo', 'React Native', 'TypeScript'],
   },
   {
     slug: 'portal-ncs',
@@ -160,11 +302,76 @@ export const projects: ProjectEntry[] = [
     category: 'plataforma',
     status: 'produccion',
     client: 'Nonstop Consulting & Solutions',
-    period: 'Septiembre 2026 – actualidad',
-    cover: { src: '/projects/ncs-logo.png', fit: 'contain', background: '#ffffff' },
+    tipo: 'Portal interno',
+    period: 'Desde septiembre de 2026',
     href: 'https://portal.ncs.com.mx',
     excerpt:
       'Portal a la medida para una consultora de QA bancario: horas por proyecto, capacidad del equipo, órdenes de compra, reportes y evidencias de prueba generadas en lote.',
+    resumen: 'Horas, compras y evidencias',
+    portada: { tipo: 'logo', imagen: ncsLogo },
+    teja: { tipo: 'logo', imagen: ncsLogo },
+    lema: 'Un solo portal para las horas, las compras y las evidencias de una consultora de QA bancario.',
+    puntos: [
+      { texto: 'Horas', dibujo: 'reloj' },
+      { texto: 'Evidencias', dibujo: 'documento' },
+      { texto: 'Compras', dibujo: 'recibo' },
+      { texto: 'Equipo', dibujo: 'equipo' },
+    ],
+    retoCorto:
+      'Las horas vivían en hojas de cálculo, el presupuesto se rebasaba sin aviso y cada evidencia se armaba a mano.',
+    sueltos: [
+      { icono: 'tabla', texto: 'horas.xlsx' },
+      { icono: 'recibo', texto: 'Órdenes aparte' },
+      { icono: 'documento', texto: 'Word, caso por caso' },
+      { icono: 'campana', texto: 'Sin avisos' },
+    ],
+    logros: [
+      {
+        icono: 'reloj',
+        titulo: 'Avisa antes de pasarse',
+        texto: 'Horas por proyecto y etapa, con aviso al 90 % del presupuesto y tope diario de 8 horas.',
+        ilustracion: { tipo: 'horas' },
+      },
+      {
+        icono: 'documento',
+        titulo: 'De Excel a Word, en lote',
+        texto: 'Las evidencias de prueba se generan juntas y se bajan en un ZIP.',
+        ilustracion: { tipo: 'lote' },
+      },
+      {
+        icono: 'recibo',
+        titulo: 'Cada compra, con su proyecto',
+        texto: 'Órdenes conectadas, con resumen anual y estatus editable.',
+        ilustracion: {
+          tipo: 'ordenes',
+          origenes: [
+            { icono: 'recibo', texto: 'Emitida' },
+            { icono: 'recibo', texto: 'Pagada', hecha: true },
+            { icono: 'recibo', texto: 'Emitida' },
+          ],
+          destino: { icono: 'modulos', texto: 'Proyecto' },
+        },
+      },
+      {
+        icono: 'equipo',
+        titulo: 'Quién puede y quién no',
+        texto: 'Quién tiene carga, quién está sin plan y qué está por vencer.',
+        ilustracion: { tipo: 'equipo' },
+      },
+    ],
+    nota: 'Ilustraciones con datos de ejemplo. Es una herramienta interna y, por confidencialidad, no publico capturas.',
+    capas: [
+      { icono: 'pantalla', nombre: 'Pantalla', texto: 'Angular, Tailwind' },
+      { icono: 'codigo', nombre: 'API', texto: 'NestJS, Prisma' },
+      { icono: 'datos', nombre: 'Datos', texto: 'PostgreSQL' },
+      { icono: 'nube', nombre: 'Publicación', texto: 'Docker, GitHub Actions' },
+    ],
+    cifra: { texto: '450+', pie: 'cambios publicados en el frontend desde septiembre de 2026' },
+    extras: [
+      { icono: 'ciclo', texto: 'Mejora continua con lo que pide el equipo' },
+      { icono: 'accesibilidad', texto: 'Móvil, tableta y revisión de accesibilidad' },
+      { icono: 'cohete', texto: 'Despliegue automático en cada entrega' },
+    ],
     challenge:
       'El equipo controlaba en hojas de cálculo las horas que dedicaba a cada proyecto de cliente: el presupuesto de horas se rebasaba sin aviso, las órdenes de compra se seguían por separado y las evidencias de prueba de QA se armaban a mano en Word, caso por caso.',
     fullDescription: [
@@ -194,15 +401,7 @@ export const projects: ProjectEntry[] = [
     ],
     confidentialityNote:
       'Herramienta interna del cliente: el enlace lleva al acceso privado. Por confidencialidad no publico capturas con datos de proyectos, horas, órdenes de compra ni usuarios.',
-    tech: [
-      { name: 'Angular', remoteIcon: icon('angular', 'DD0031') },
-      { name: 'NestJS', remoteIcon: icon('nestjs', 'E0234E') },
-      { name: 'PostgreSQL', remoteIcon: icon('postgresql', '4169E1') },
-      { name: 'Prisma', remoteIcon: icon('prisma', 'ffffff') },
-      { name: 'Tailwind', remoteIcon: icon('tailwindcss', '06B6D4') },
-      { name: 'Docker', remoteIcon: icon('docker', '2496ED') },
-      { name: 'GitHub Actions', remoteIcon: icon('githubactions', '2088FF') },
-    ],
+    tech: ['Angular', 'NestJS', 'PostgreSQL', 'Prisma', 'Tailwind', 'Docker', 'GitHub Actions'],
   },
   {
     slug: 'lg-system',
@@ -210,11 +409,75 @@ export const projects: ProjectEntry[] = [
     kind: 'Plataforma de verificación de comercio exterior',
     category: 'plataforma',
     status: 'desarrollo',
-    client: 'LyG Normatividad, unidad de verificación acreditada',
-    period: 'Julio 2026 – actualidad',
-    cover: { src: '/projects/lyg-logo.svg', fit: 'contain', background: '#0b0b0b' },
+    client: 'LyG Normatividad',
+    tipo: 'Comercio exterior',
+    period: 'Desde junio de 2026',
     excerpt:
       'Plataforma propia para una unidad que verifica el etiquetado de mercancía importada: solicitudes desde el pedimento, inspección, folios regulados y auditoría.',
+    resumen: 'Verificación de importaciones',
+    portada: { tipo: 'siglas', texto: 'L&G' },
+    teja: { tipo: 'nombre', azul: true },
+    lema: 'La plataforma de una unidad que verifica el etiquetado de mercancía importada.',
+    puntos: [
+      { texto: 'Pedimento', dibujo: 'documento' },
+      { texto: 'Folios', dibujo: 'candado' },
+      { texto: 'Permisos', dibujo: 'equipo' },
+    ],
+    retoCorto:
+      'Operaban con un software genérico que no conocía su negocio. Los folios fallaban y se validaban a mano.',
+    sueltos: [
+      { icono: 'pantalla', texto: 'Software genérico' },
+      { icono: 'documento', texto: 'Pedimentos en PDF' },
+      { icono: 'tabla', texto: 'Todo recapturado' },
+      { icono: 'candado', texto: 'Folios a mano' },
+    ],
+    logros: [
+      {
+        icono: 'documento',
+        titulo: 'Lee el pedimento por ti',
+        texto: 'El sistema lee el PDF y prellena las partidas de la solicitud.',
+        ilustracion: { tipo: 'lee' },
+      },
+      {
+        icono: 'tabla',
+        titulo: 'Se captura como en Excel',
+        texto: 'El Layout 1 acepta copiar y pegar, con las validaciones oficiales.',
+        ilustracion: { tipo: 'cuadricula' },
+      },
+      {
+        icono: 'candado',
+        titulo: 'Un folio nunca se repite',
+        texto: 'La base de datos lo impide y todo queda en la bitácora.',
+        ilustracion: { tipo: 'folios' },
+      },
+      {
+        icono: 'equipo',
+        titulo: 'Cada quien ve lo suyo',
+        texto: 'Permisos por rol y un portal para cada cliente.',
+        ilustracion: {
+          tipo: 'modulos',
+          modulos: [
+            { icono: 'persona', texto: 'Clientes' },
+            { icono: 'documento', texto: 'Contratos' },
+            { icono: 'palomita', texto: 'Inspección' },
+            { icono: 'candado', texto: 'Datos ajenos' },
+          ],
+        },
+      },
+    ],
+    nota: 'Ilustraciones con datos de ejemplo. El proyecto es confidencial y no publico capturas.',
+    capas: [
+      { icono: 'pantalla', nombre: 'Pantalla', texto: 'Next.js' },
+      { icono: 'codigo', nombre: 'API', texto: 'NestJS' },
+      { icono: 'datos', nombre: 'Datos', texto: 'PostgreSQL, Drizzle' },
+      { icono: 'nube', nombre: 'Nube', texto: 'AWS' },
+    ],
+    cifra: { texto: '1600+', pie: 'cambios entre backend y frontend desde julio de 2026' },
+    extras: [
+      { icono: 'equipo', texto: 'Capacitación junto al equipo del cliente' },
+      { icono: 'calendario', texto: 'Avances visibles en cada entrega' },
+      { icono: 'palomita', texto: 'Pruebas de punta a punta con Playwright' },
+    ],
     challenge:
       'La unidad de verificación operaba sobre un software genérico de terceros que no modelaba su negocio: no existían pedimentos, folios regulados, contratos ni listas de inspección, y la validación de folios ante las fuentes oficiales fallaba y se repetía a mano.',
     fullDescription: [
@@ -244,15 +507,7 @@ export const projects: ProjectEntry[] = [
     ],
     confidentialityNote:
       'Proyecto para cliente bajo confidencialidad: no publico capturas de la aplicación ni datos de operación. Se muestran la identidad del cliente y el alcance técnico.',
-    tech: [
-      { name: 'NestJS', remoteIcon: icon('nestjs', 'E0234E') },
-      { name: 'Next.js', remoteIcon: icon('nextdotjs', 'ffffff') },
-      { name: 'PostgreSQL', remoteIcon: icon('postgresql', '4169E1') },
-      { name: 'Drizzle', remoteIcon: icon('drizzle', 'C5F74F') },
-      { name: 'AWS', icon: 'aws' },
-      { name: 'Playwright', remoteIcon: icon('playwright', '2EAD33') },
-      { name: 'TypeScript', remoteIcon: icon('typescript', '3178C6') },
-    ],
+    tech: ['NestJS', 'Next.js', 'PostgreSQL', 'Drizzle', 'AWS', 'Playwright', 'TypeScript'],
   },
   {
     slug: 'solvatec',
@@ -260,12 +515,89 @@ export const projects: ProjectEntry[] = [
     kind: 'Sitio corporativo B2B',
     category: 'web',
     status: 'produccion',
-    client: 'Solvatec, maquila y servicios logísticos',
-    period: 'Noviembre 2026',
-    cover: { src: solHero },
+    client: 'Solvatec',
+    tipo: 'Sitio corporativo B2B',
+    period: 'Noviembre de 2026',
     href: 'https://solvatec.com.mx/',
     excerpt:
       'Sitio para una empresa de maquila, CEDIS y logística con registro REPSE: cotización por WhatsApp en cada servicio, reclutamiento en línea y SEO local.',
+    resumen: 'Cotizaciones por WhatsApp',
+    portada: { tipo: 'captura', imagen: solPortada, alt: 'Página de inicio de Solvatec', posicion: '0 0' },
+    teja: { tipo: 'captura', imagen: solTeja },
+    lema: 'Un sitio que trae cotizaciones para una empresa de maquila y logística.',
+    puntos: [
+      { texto: 'Cotiza', dibujo: 'chat' },
+      { texto: 'REPSE', dibujo: 'documento' },
+      { texto: 'Recluta', dibujo: 'persona' },
+    ],
+    retoCorto:
+      'Necesitaban que otras empresas les pidieran cotización, dar confianza a primera vista y reclutar personal.',
+    sueltos: [
+      { icono: 'chat', texto: 'Más cotizaciones' },
+      { icono: 'escudo', texto: 'Mostrar el REPSE' },
+      { icono: 'persona', texto: 'Reclutar personal' },
+    ],
+    logros: [
+      {
+        icono: 'chat',
+        titulo: 'Cotizar toma un toque',
+        texto: 'Cada servicio abre WhatsApp con el mensaje ya escrito.',
+        ilustracion: { tipo: 'web' },
+      },
+      {
+        icono: 'escudo',
+        titulo: 'Confianza a primera vista',
+        texto: 'Registro REPSE verificable y fotos de su operación real.',
+        ilustracion: {
+          tipo: 'lista',
+          filas: [
+            { icono: 'documento', texto: 'Registro REPSE' },
+            { icono: 'pantalla', texto: 'Vista previa' },
+            { icono: 'casa', texto: 'Fotos reales' },
+          ],
+        },
+      },
+      {
+        icono: 'persona',
+        titulo: 'Recluta en línea',
+        texto: 'El servidor revisa el CV antes de enviarlo por correo.',
+        ilustracion: {
+          tipo: 'pasos',
+          pasos: [
+            { icono: 'persona', texto: 'Postula' },
+            { icono: 'documento', texto: 'CV' },
+            { icono: 'palomita', texto: 'Valida' },
+            { icono: 'correo', texto: 'Llega' },
+          ],
+        },
+      },
+      {
+        icono: 'rayo',
+        titulo: 'Rápido y seguro',
+        texto: 'Carga ligera, sin cookies de rastreo.',
+        ilustracion: {
+          tipo: 'lista',
+          filas: [
+            { icono: 'rayo', texto: 'Sitio estático' },
+            { icono: 'escudo', texto: 'Cabeceras seguras' },
+            { icono: 'pulso', texto: 'Analítica sin cookies' },
+          ],
+        },
+      },
+    ],
+    nota: 'Ilustraciones con datos de ejemplo.',
+    capas: [
+      { icono: 'pantalla', nombre: 'Sitio', texto: 'Astro, Tailwind' },
+      { icono: 'codigo', nombre: 'Servidor', texto: 'Cloudflare Workers' },
+      { icono: 'correo', nombre: 'Correo', texto: 'Resend' },
+      { icono: 'nube', nombre: 'Publicación', texto: 'GitHub Actions' },
+    ],
+    cifra: { texto: 'REPSE', pie: 'registro verificable, con vista previa y descarga' },
+    extras: [
+      { icono: 'lugar', texto: 'SEO para Ciudad de México y Estado de México' },
+      { icono: 'telefono', texto: 'Revisado en móvil, tableta y escritorio' },
+      { icono: 'palomita', texto: 'Cada cambio pasa por pruebas automáticas' },
+    ],
     challenge:
       'La empresa necesitaba un sitio que generara solicitudes de cotización de otras empresas, transmitiera confianza desde el primer vistazo (su registro REPSE y su operación real) y le ayudara a reclutar personal operativo.',
     fullDescription: [
@@ -292,19 +624,13 @@ export const projects: ProjectEntry[] = [
       'Pruebas con node --test y CI en GitHub Actions',
     ],
     gallery: [
-      { image: solHero, alt: 'Inicio: maquila y servicios logísticos con registro REPSE' },
-      { image: solServicios, alt: 'Servicios con botón para cotizar cada uno por WhatsApp' },
-      { image: solProceso, alt: 'Proceso de trabajo con el cliente' },
-      { image: solGaleria, alt: 'Galería con fotos reales de la operación' },
-      { image: solMovil, alt: 'Versión móvil del inicio' },
+      { imagen: solHero, alt: 'Inicio: maquila y servicios logísticos con registro REPSE' },
+      { imagen: solServicios, alt: 'Servicios con botón para cotizar cada uno por WhatsApp' },
+      { imagen: solProceso, alt: 'Proceso de trabajo con el cliente' },
+      { imagen: solGaleria, alt: 'Galería con fotos reales de la operación' },
+      { imagen: solMovil, alt: 'Versión móvil del inicio' },
     ],
-    tech: [
-      { name: 'Astro', icon: 'astro' },
-      { name: 'Tailwind', remoteIcon: icon('tailwindcss', '06B6D4') },
-      { name: 'Cloudflare', remoteIcon: icon('cloudflare', 'F38020') },
-      { name: 'Resend', remoteIcon: icon('resend', 'ffffff') },
-      { name: 'TypeScript', remoteIcon: icon('typescript', '3178C6') },
-    ],
+    tech: ['Astro', 'Tailwind', 'Cloudflare', 'Resend', 'TypeScript'],
   },
   {
     slug: 'sulem-rodriguez-psicoterapeuta',
@@ -312,12 +638,68 @@ export const projects: ProjectEntry[] = [
     kind: 'Sitio con agenda en línea',
     category: 'web',
     status: 'produccion',
-    client: 'Sulem Rodríguez, psicoterapeuta',
-    period: 'Abril – octubre 2026',
-    cover: { src: psicSulem6 },
-    href: 'https://psicologia-sulem.com/',
+    client: 'Sulem Rodríguez',
+    tipo: 'Sitio con agenda en línea',
+    period: 'Abril a octubre de 2026',
+    href: 'https://sulem-rodriguez-psicoterapia.netlify.app/',
     excerpt:
       'Sitio para un consultorio de psicoterapia con agenda propia: los pacientes ven la disponibilidad real y reservan su sesión, presencial o en línea.',
+    resumen: 'Citas que se reservan solas',
+    portada: { tipo: 'captura', imagen: psicSulem6, alt: 'Página de inicio del consultorio de Sulem Rodríguez' },
+    teja: { tipo: 'captura', imagen: sulemTeja },
+    lema: 'Un sitio donde los pacientes ven los horarios libres y reservan solos.',
+    puntos: [
+      { texto: 'Agenda', dibujo: 'calendario' },
+      { texto: 'Mensajes', dibujo: 'chat' },
+      { texto: 'Privacidad', dibujo: 'candado' },
+    ],
+    retoCorto: 'Quería recibir citas sin coordinar cada una por mensajes ni pagar una herramienta de terceros.',
+    sueltos: [
+      { icono: 'chat', texto: '¿Tienes espacio el jueves?' },
+      { icono: 'calendario', texto: 'Citas por mensaje' },
+      { icono: 'etiqueta', texto: 'Otra suscripción' },
+    ],
+    logros: [
+      {
+        icono: 'calendario',
+        titulo: 'Reservar sin mensajes',
+        texto: 'El paciente elige horario y la cita llega al calendario de la profesional.',
+        ilustracion: { tipo: 'calendario', dias: [11], aviso: { icono: 'palomita', texto: 'Cita reservada' } },
+      },
+      {
+        icono: 'etiqueta',
+        titulo: 'Sin renta de agenda',
+        texto: 'No paga cada mes una herramienta de terceros.',
+        ilustracion: { tipo: 'tacha', antes: 'Cuota mensual', ahora: 'Agenda propia' },
+      },
+      {
+        icono: 'video',
+        titulo: 'La videollamada ya está lista',
+        texto: 'Si la sesión es en línea, el enlace de Google Meet se crea al reservar.',
+        ilustracion: {
+          tipo: 'pasos',
+          pasos: [
+            { icono: 'calendario', texto: 'Reserva' },
+            { icono: 'palomita', texto: 'Confirma' },
+            { icono: 'enlace', texto: 'Enlace' },
+            { icono: 'video', texto: 'Sesión' },
+          ],
+        },
+      },
+    ],
+    nota: 'Ilustraciones con datos de ejemplo.',
+    capas: [
+      { icono: 'pantalla', nombre: 'Sitio', texto: 'Astro, Tailwind' },
+      { icono: 'calendario', nombre: 'Agenda', texto: 'Google Calendar' },
+      { icono: 'correo', nombre: 'Correo', texto: 'Resend' },
+      { icono: 'nube', nombre: 'Publicación', texto: 'Cloudflare' },
+    ],
+    cifra: { texto: '$0', pie: 'al mes en herramientas de agenda de terceros' },
+    extras: [
+      { icono: 'lugar', texto: 'SEO local para aparecer en la zona' },
+      { icono: 'escudo', texto: 'Protección contra spam y aviso de privacidad' },
+      { icono: 'accesibilidad', texto: 'Mejoras de accesibilidad tras el lanzamiento' },
+    ],
     challenge:
       'La psicoterapeuta necesitaba una presencia profesional que generara confianza y una forma de agendar sin pagar una herramienta de terceros ni coordinar cada cita por mensajes.',
     fullDescription: [
@@ -343,20 +725,14 @@ export const projects: ProjectEntry[] = [
       'Despliegue en Cloudflare Workers con dominio propio',
     ],
     gallery: [
-      { image: psicSulem6, alt: 'Inicio: propuesta de psicoterapia integrativa' },
-      { image: psicSulem3, alt: 'Agenda: datos de quien asistirá y calendario integrado' },
-      { image: psicSulem4, alt: 'Agenda: selección de horario disponible' },
-      { image: psicSulem5, alt: 'Servicios: niñez, adolescencia y adultez joven' },
-      { image: psicSulem1, alt: 'Contacto: datos del consultorio, formulario y mapa' },
-      { image: logoSulem, alt: 'Identidad visual del consultorio' },
+      { imagen: psicSulem6, alt: 'Inicio: propuesta de psicoterapia integrativa' },
+      { imagen: psicSulem3, alt: 'Agenda: datos de quien asistirá y calendario integrado' },
+      { imagen: psicSulem4, alt: 'Agenda: selección de horario disponible' },
+      { imagen: psicSulem5, alt: 'Servicios: niñez, adolescencia y adultez joven' },
+      { imagen: psicSulem1, alt: 'Contacto: datos del consultorio, formulario y mapa' },
+      { imagen: logoSulem, alt: 'Identidad visual del consultorio' },
     ],
-    tech: [
-      { name: 'Astro', icon: 'astro' },
-      { name: 'Tailwind', remoteIcon: icon('tailwindcss', '06B6D4') },
-      { name: 'Google Calendar', remoteIcon: icon('googlecalendar', '4285F4') },
-      { name: 'Resend', remoteIcon: icon('resend', 'ffffff') },
-      { name: 'Cloudflare', remoteIcon: icon('cloudflare', 'F38020') },
-    ],
+    tech: ['Astro', 'Tailwind', 'Google Calendar', 'Resend', 'Cloudflare'],
   },
   {
     slug: 'zyra-mexico',
@@ -365,11 +741,69 @@ export const projects: ProjectEntry[] = [
     category: 'plataforma',
     status: 'produccion',
     client: 'Zyra México',
-    period: '2025 – 2026',
-    cover: { src: '/projects/zyra-landing.png' },
+    tipo: 'Plataforma inmobiliaria',
+    period: '2025 a 2026',
     href: 'https://zyramexico.com/',
     excerpt:
       'Plataforma web y móvil para profesionales inmobiliarios: propiedades, inquilinos, pólizas, comisiones y firma electrónica en un mismo flujo de renta.',
+    resumen: 'Rentas, de inicio a firma',
+    portada: { tipo: 'captura', imagen: zyraLanding, alt: 'Página pública de Zyra México', posicion: '0 50%' },
+    teja: { tipo: 'captura', imagen: zyraTeja },
+    lema: 'Rentar una propiedad, de la investigación a la firma, en un mismo lugar.',
+    puntos: [
+      { texto: 'Renta', dibujo: 'documento' },
+      { texto: 'Firma', dibujo: 'palomita' },
+      { texto: 'Avisos', dibujo: 'megafono' },
+    ],
+    retoCorto:
+      'Investigar al inquilino, firmar y cobrar pasaba por herramientas sueltas, sin que nadie viera el proceso completo.',
+    sueltos: [
+      { icono: 'persona', texto: 'Investigación aparte' },
+      { icono: 'documento', texto: 'Contratos sueltos' },
+      { icono: 'etiqueta', texto: 'Cobro por otro lado' },
+      { icono: 'firma', texto: 'Firmas sin rastro' },
+    ],
+    logros: [
+      {
+        icono: 'casa',
+        titulo: 'Todos en el mismo proceso',
+        texto: 'Pasos claros para propietario, inquilino y asesor.',
+        ilustracion: {
+          tipo: 'ordenes',
+          origenes: [
+            { icono: 'casa', texto: 'Propietario' },
+            { icono: 'persona', texto: 'Inquilino' },
+            { icono: 'equipo', texto: 'Asesor' },
+          ],
+          destino: { icono: 'casa', texto: 'Zyra' },
+        },
+      },
+      {
+        icono: 'firma',
+        titulo: 'Firma sin salir',
+        texto: 'Los documentos se firman electrónicamente en la plataforma.',
+        ilustracion: { tipo: 'firma' },
+      },
+      {
+        icono: 'campana',
+        titulo: 'Avisos al momento',
+        texto: 'Llegan en tiempo real a la web y al teléfono.',
+        ilustracion: { tipo: 'dispositivos', canales: ['Web', 'App móvil'] },
+      },
+    ],
+    nota: 'Ilustraciones con datos de ejemplo. Por confidencialidad solo muestro la página pública.',
+    capas: [
+      { icono: 'telefono', nombre: 'Web y móvil', texto: 'Angular, Flutter' },
+      { icono: 'codigo', nombre: 'Servicios', texto: 'Express, API gateway' },
+      { icono: 'ciclo', nombre: 'Mensajes', texto: 'RabbitMQ, Firebase' },
+      { icono: 'datos', nombre: 'Datos', texto: 'MongoDB' },
+    ],
+    cifra: { texto: 'PUSH', pie: 'avisos nativos en web, Android e iOS' },
+    extras: [
+      { icono: 'lugar', texto: 'Mapas con Mapbox' },
+      { icono: 'modulos', texto: 'Un servicio por cada área del negocio' },
+      { icono: 'firma', texto: 'Firma electrónica integrada por API' },
+    ],
     challenge:
       'Los asesores inmobiliarios gestionaban la renta de una propiedad en herramientas sueltas: investigación del inquilino, contratos, cobro y firmas, sin trazabilidad para propietario, inquilino y asesor.',
     fullDescription: [
@@ -391,29 +825,77 @@ export const projects: ProjectEntry[] = [
     ],
     confidentialityNote:
       'Por acuerdos de confidencialidad no publico capturas del núcleo de la aplicación (paneles internos, datos o flujos operativos). Lo que ves es material de la landing pública.',
-    gallery: [{ src: '/projects/zyra-landing.png', alt: 'Zyra: landing pública y propuesta de valor' }],
-    tech: [
-      { name: 'Angular', remoteIcon: icon('angular', 'DD0031') },
-      { name: 'Flutter', remoteIcon: icon('flutter', '02569B') },
-      { name: 'Express', remoteIcon: icon('express', 'ffffff') },
-      { name: 'MongoDB', remoteIcon: icon('mongodb', '47A248') },
-      { name: 'RabbitMQ', remoteIcon: icon('rabbitmq', 'FF6600') },
-      { name: 'Firebase', remoteIcon: icon('firebase', 'DD2C00') },
-      { name: 'Mapbox', remoteIcon: icon('mapbox', 'ffffff') },
-    ],
+    gallery: [{ imagen: zyraLanding, alt: 'Zyra: landing pública y propuesta de valor' }],
+    tech: ['Angular', 'Flutter', 'Express', 'MongoDB', 'RabbitMQ', 'Firebase', 'Mapbox'],
   },
   {
     slug: 'coparmex-evo-queretaro',
     title: 'COPARMEX Querétaro — EVO',
+    nombre: 'COPARMEX EVO',
     kind: 'Web y app móvil',
     category: 'plataforma',
     status: 'produccion',
     client: 'COPARMEX Querétaro',
-    period: '2025 – 2026',
-    cover: { src: '/projects/coparmex-evo-preview.png' },
+    tipo: 'Web y app móvil',
+    period: '2025 a 2026',
     href: 'https://evo.coparmexqro.org/',
     excerpt:
       'Ecosistema digital de la federación: web con mapas para asociados y app publicada en Google Play y App Store.',
+    resumen: 'Web y app para asociados',
+    portada: { tipo: 'logo', imagen: coparmexLogo, gris: true },
+    teja: { tipo: 'logo', imagen: coparmexLogo, gris: true },
+    lema: 'El canal digital de los asociados de COPARMEX Querétaro, en web y en app.',
+    puntos: [
+      { texto: 'Asociados', dibujo: 'equipo' },
+      { texto: 'Avisos', dibujo: 'megafono' },
+      { texto: 'App', dibujo: 'palomita' },
+    ],
+    retoCorto: 'La federación necesitaba un canal propio para sus asociados, en la web y en el teléfono.',
+    sueltos: [
+      { icono: 'pantalla', texto: 'En la web' },
+      { icono: 'telefono', texto: 'En el teléfono' },
+      { icono: 'lugar', texto: 'Sobre un mapa' },
+    ],
+    logros: [
+      {
+        icono: 'lugar',
+        titulo: 'Información sobre el mapa',
+        texto: 'La web muestra datos ubicados para los asociados.',
+        ilustracion: { tipo: 'mapa' },
+      },
+      {
+        icono: 'telefono',
+        titulo: 'Publicada en las tiendas',
+        texto: 'Web y app móvil, hasta su salida en Google Play y App Store.',
+        ilustracion: { tipo: 'dispositivos', canales: ['Google Play', 'App Store'] },
+      },
+      {
+        icono: 'ciclo',
+        titulo: 'Una base que se reutiliza',
+        texto: 'La misma arquitectura sirvió después para Zyra México.',
+        ilustracion: {
+          tipo: 'pasos',
+          pasos: [
+            { icono: 'modulos', texto: 'Base EVO' },
+            { icono: 'codigo', texto: 'Adapta' },
+            { icono: 'casa', texto: 'Zyra' },
+          ],
+        },
+      },
+    ],
+    nota: 'Ilustraciones con datos de ejemplo.',
+    capas: [
+      { icono: 'telefono', nombre: 'Web y móvil', texto: 'Angular, Flutter' },
+      { icono: 'codigo', nombre: 'API', texto: 'Express' },
+      { icono: 'ciclo', nombre: 'Mensajes', texto: 'RabbitMQ' },
+      { icono: 'datos', nombre: 'Datos', texto: 'MongoDB' },
+    ],
+    cifra: { texto: 'APP', pie: 'publicada en Google Play y App Store' },
+    extras: [
+      { icono: 'lugar', texto: 'Mapas con Mapbox' },
+      { icono: 'pantalla', texto: 'Interfaz con Angular 17 y Sass' },
+      { icono: 'pulso', texto: 'Procesos operados con PM2' },
+    ],
     challenge:
       'La federación necesitaba un canal digital propio para sus asociados, disponible en la web y en el teléfono, con información georreferenciada.',
     fullDescription: [
@@ -430,15 +912,8 @@ export const projects: ProjectEntry[] = [
       'APIs Node.js con Express, MongoDB y RabbitMQ',
       'PM2 para operación de procesos en servidor',
     ],
-    gallery: [{ src: '/projects/coparmex-evo-preview.png', alt: 'Identidad visual EVO COPARMEX Querétaro' }],
-    tech: [
-      { name: 'Angular', remoteIcon: icon('angular', 'DD0031') },
-      { name: 'Flutter', remoteIcon: icon('flutter', '02569B') },
-      { name: 'Express', remoteIcon: icon('express', 'ffffff') },
-      { name: 'MongoDB', remoteIcon: icon('mongodb', '47A248') },
-      { name: 'RabbitMQ', remoteIcon: icon('rabbitmq', 'FF6600') },
-      { name: 'Mapbox', remoteIcon: icon('mapbox', 'ffffff') },
-    ],
+    gallery: [{ imagen: coparmexLogo, alt: 'Identidad visual EVO COPARMEX Querétaro' }],
+    tech: ['Angular', 'Flutter', 'Express', 'MongoDB', 'RabbitMQ', 'Mapbox'],
   },
   {
     slug: 'bank-core',
@@ -447,10 +922,75 @@ export const projects: ProjectEntry[] = [
     category: 'demo',
     status: 'demo',
     client: 'Proyecto de demostración',
-    cover: { src: bc1 },
+    tipo: 'API con COBOL',
     documentationPdfHref: '/Bank-Core-Project-Documentacion.pdf',
     excerpt:
       'Demo técnica: una API y una SPA actuales orquestando un lote COBOL sobre archivos maestros, como en un core bancario de mainframe.',
+    resumen: 'API moderna con COBOL',
+    portada: { tipo: 'captura', imagen: bc1, alt: 'Historial de transferencias de Bank Core', posicion: '50% 0' },
+    teja: { tipo: 'captura', imagen: bankTeja },
+    lema: 'Una demo donde una API moderna trabaja con COBOL, como en un banco.',
+    puntos: [
+      { texto: 'Lote', dibujo: 'barras' },
+      { texto: 'Cuentas', dibujo: 'recibo' },
+      { texto: 'Acceso', dibujo: 'candado' },
+    ],
+    retoCorto:
+      'Muchos bancos guardan su contabilidad en COBOL y necesitan abrirla a canales modernos sin reescribirla.',
+    sueltos: [
+      { icono: 'datos', texto: 'Mainframe' },
+      { icono: 'documento', texto: 'Archivos maestros' },
+      { icono: 'codigo', texto: 'Canales nuevos' },
+    ],
+    tituloLogros: 'Qué demuestra',
+    logros: [
+      {
+        icono: 'codigo',
+        titulo: 'Lo nuevo habla con lo viejo',
+        texto: 'La API ordena el lote COBOL que lee y escribe los archivos maestros.',
+        ilustracion: {
+          tipo: 'pasos',
+          pasos: [
+            { icono: 'pantalla', texto: 'React' },
+            { icono: 'codigo', texto: 'NestJS' },
+            { icono: 'ciclo', texto: 'COBOL' },
+            { icono: 'datos', texto: 'Archivos' },
+          ],
+        },
+      },
+      {
+        icono: 'escudo',
+        titulo: 'Cada movimiento se valida',
+        texto: 'El lote revisa la transferencia y deja su resultado en el historial.',
+        ilustracion: {
+          tipo: 'lista',
+          filas: [
+            { icono: 'recibo', texto: 'Débito', resultado: 'OK' },
+            { icono: 'recibo', texto: 'Crédito', resultado: 'OK' },
+            { icono: 'recibo', texto: 'Débito', resultado: 'Insuficiente' },
+          ],
+        },
+      },
+      {
+        icono: 'pulso',
+        titulo: 'El día se cierra con datos',
+        texto: 'Cierre diario simulado, gráficos, carga por lotes y exportación a CSV.',
+        ilustracion: { tipo: 'barras' },
+      },
+    ],
+    nota: 'Ilustraciones con datos de ejemplo. Es una demo: no sustituye un sistema bancario en producción.',
+    capas: [
+      { icono: 'pantalla', nombre: 'Pantalla', texto: 'React, Vite' },
+      { icono: 'codigo', nombre: 'API', texto: 'NestJS' },
+      { icono: 'ciclo', nombre: 'Lote', texto: 'COBOL, JCL' },
+      { icono: 'datos', nombre: 'Datos', texto: 'Archivos, SQLite' },
+    ],
+    cifra: { texto: 'COBOL', pie: 'leyendo y escribiendo los archivos maestros' },
+    extras: [
+      { icono: 'candado', texto: 'Acceso con cookies seguras' },
+      { icono: 'datos', texto: 'Usuarios y contabilidad, por separado' },
+      { icono: 'documento', texto: 'Arquitectura explicada en PDF' },
+    ],
     challenge:
       'Muchos bancos conservan su lógica contable en COBOL sobre mainframe y necesitan exponerla a canales modernos sin reescribirla. Esta demo muestra cómo hacerlo de forma segura y trazable.',
     fullDescription: [
@@ -466,21 +1006,14 @@ export const projects: ProjectEntry[] = [
       'Docker Compose con toolchain COBOL',
     ],
     gallery: [
-      { image: bc1, alt: 'Vista general de la aplicación' },
-      { image: bc2, alt: 'Cuentas y saldos' },
-      { image: bc3, alt: 'Flujo de transferencia' },
-      { image: bc4, alt: 'Historial y trazabilidad' },
-      { image: bc5, alt: 'Panel de analítica' },
-      { image: bc7, alt: 'Detalle adicional de la interfaz' },
+      { imagen: bc1, alt: 'Vista general de la aplicación' },
+      { imagen: bc2, alt: 'Cuentas y saldos' },
+      { imagen: bc3, alt: 'Flujo de transferencia' },
+      { imagen: bc4, alt: 'Historial y trazabilidad' },
+      { imagen: bc5, alt: 'Panel de analítica' },
+      { imagen: bc7, alt: 'Detalle adicional de la interfaz' },
     ],
-    tech: [
-      { name: 'COBOL', icon: 'cobol' },
-      { name: 'JCL', icon: 'jcl' },
-      { name: 'NestJS', remoteIcon: icon('nestjs', 'E0234E') },
-      { name: 'React', remoteIcon: icon('react', '61DAFB') },
-      { name: 'Docker', remoteIcon: icon('docker', '2496ED') },
-      { name: 'SQLite', remoteIcon: icon('sqlite', '003B57') },
-    ],
+    tech: ['COBOL', 'JCL', 'NestJS', 'React', 'Docker', 'SQLite'],
   },
   {
     slug: 'cafeteria-wordpress-astro',
@@ -489,12 +1022,66 @@ export const projects: ProjectEntry[] = [
     category: 'web',
     status: 'entregado',
     client: 'Cafetería local',
-    cover: {
-      src: 'https://darkgrey-alpaca-160443.hostingersite.com/wp-content/uploads/2026/02/galeria_01.jpg',
-    },
+    tipo: 'Sitio con WordPress',
     href: 'https://coffeeshop-wp-joaquinleon.netlify.app/',
-    excerpt:
-      'Sitio multipágina con contenido y carta editables por el propio negocio, rápido y bien posicionado.',
+    excerpt: 'Sitio multipágina con contenido y carta editables por el propio negocio, rápido y bien posicionado.',
+    resumen: 'Una carta que editan ellos',
+    portada: { tipo: 'captura', imagen: cafe1, alt: 'Imagen del sitio de la cafetería' },
+    teja: { tipo: 'captura', imagen: cafe1 },
+    lema: 'Un sitio rápido donde el negocio cambia su carta sin llamar a nadie.',
+    puntos: [
+      { texto: 'Carta', dibujo: 'recibo' },
+      { texto: 'Mensajes', dibujo: 'chat' },
+      { texto: 'Posición', dibujo: 'barras' },
+    ],
+    retoCorto: 'El negocio quería cambiar su carta sin depender de un desarrollador ni terminar con un sitio lento.',
+    sueltos: [
+      { icono: 'etiqueta', texto: 'Precio viejo' },
+      { icono: 'taza', texto: 'Platillo nuevo' },
+      { icono: 'rayo', texto: 'Que cargue rápido' },
+    ],
+    logros: [
+      {
+        icono: 'taza',
+        titulo: 'La carta la cambian ellos',
+        texto: 'Editan textos y precios en WordPress, sin tocar código.',
+        ilustracion: {
+          tipo: 'recibo',
+          filas: [
+            ['Espresso', 'Precio nuevo'],
+            ['Capuchino', 'Descripción nueva'],
+            ['Pan del día', 'Agregado'],
+          ],
+          total: ['Carta', 'Actualizada'],
+        },
+      },
+      {
+        icono: 'rayo',
+        titulo: 'Rápido para el cliente',
+        texto: 'Astro publica páginas ligeras y amigables para buscadores.',
+        ilustracion: {
+          tipo: 'lista',
+          filas: [
+            { icono: 'rayo', texto: 'Páginas estáticas' },
+            { icono: 'lugar', texto: 'Listo para buscadores' },
+            { icono: 'correo', texto: 'Formularios que llegan' },
+          ],
+        },
+      },
+    ],
+    nota: 'Ilustraciones con datos de ejemplo.',
+    capas: [
+      { icono: 'taza', nombre: 'Contenido', texto: 'WordPress' },
+      { icono: 'codigo', nombre: 'Conexión', texto: 'REST API' },
+      { icono: 'pantalla', nombre: 'Sitio', texto: 'Astro' },
+      { icono: 'nube', nombre: 'Publicación', texto: 'Netlify' },
+    ],
+    cifra: { texto: 'CMS', pie: 'el propio negocio edita sus páginas y su carta' },
+    extras: [
+      { icono: 'correo', texto: 'Las consultas llegan por correo con Brevo' },
+      { icono: 'palomita', texto: 'Formularios con validación clara' },
+      { icono: 'cohete', texto: 'Publicación continua en Netlify' },
+    ],
     challenge:
       'El negocio quería actualizar su carta y sus páginas sin depender de un desarrollador, pero sin sacrificar velocidad ni posicionamiento.',
     fullDescription: [
@@ -513,21 +1100,15 @@ export const projects: ProjectEntry[] = [
     ],
     gallery: [
       {
-        src: 'https://darkgrey-alpaca-160443.hostingersite.com/wp-content/uploads/2026/02/galeria_01.jpg',
+        imagen: cafe1,
         alt: 'Detalle del sitio de la cafetería',
       },
       {
-        src: 'https://darkgrey-alpaca-160443.hostingersite.com/wp-content/uploads/2026/02/galeria_02.jpg',
+        imagen: cafe2,
         alt: 'Otra vista del sitio de la cafetería',
       },
     ],
-    tech: [
-      { name: 'Astro', icon: 'astro' },
-      { name: 'WordPress', icon: 'wordpress' },
-      { name: 'REST API', icon: 'rest' },
-      { name: 'Brevo', icon: 'brevo' },
-      { name: 'Netlify', icon: 'netlify' },
-    ],
+    tech: ['Astro', 'WordPress', 'REST API', 'Brevo', 'Netlify'],
   },
   {
     slug: 'punto-de-venta',
@@ -536,7 +1117,71 @@ export const projects: ProjectEntry[] = [
     category: 'plataforma',
     status: 'desarrollo',
     client: 'Comercio minorista',
+    tipo: 'Aplicación de caja',
     excerpt: 'Sistema de caja con catálogo por categorías, descuentos y registro de ventas.',
+    resumen: 'Caja simple para negocios',
+    portada: { tipo: 'siglas', texto: 'POS' },
+    teja: { tipo: 'nombre' },
+    lema: 'Una caja sencilla para cobrar rápido y saber qué se vendió.',
+    puntos: [
+      { texto: 'Cobro', dibujo: 'recibo' },
+      { texto: 'Catálogo', dibujo: 'documento' },
+      { texto: 'Ventas', dibujo: 'barras' },
+    ],
+    retoCorto: 'Un negocio pequeño necesita cobrar rápido y sin errores, no un sistema que le queda grande.',
+    sueltos: [
+      { icono: 'etiqueta', texto: 'Descuentos a mano' },
+      { icono: 'recibo', texto: 'Cuentas con errores' },
+      { icono: 'pantalla', texto: 'Sistemas enormes' },
+    ],
+    tituloLogros: 'Qué hace',
+    logros: [
+      {
+        icono: 'recibo',
+        titulo: 'El total sale solo',
+        texto: 'Subtotal, descuento y total, claros para quien cobra.',
+        ilustracion: {
+          tipo: 'recibo',
+          filas: [
+            ['Subtotal', '$200'],
+            ['Descuento 10 %', '−$20'],
+          ],
+          total: ['Total', '$180'],
+        },
+      },
+      {
+        icono: 'modulos',
+        titulo: 'Productos por categoría',
+        texto: 'El catálogo se ordena para encontrar rápido.',
+        ilustracion: {
+          tipo: 'modulos',
+          modulos: [
+            { icono: 'taza', texto: 'Bebidas' },
+            { icono: 'casa', texto: 'Hogar' },
+            { icono: 'etiqueta', texto: 'Ofertas' },
+            { icono: 'mas', texto: 'Otra' },
+          ],
+        },
+      },
+      {
+        icono: 'pulso',
+        titulo: 'Se sabe qué se vendió',
+        texto: 'Cada venta queda registrada.',
+        ilustracion: { tipo: 'barras' },
+      },
+    ],
+    nota: 'Ilustraciones con datos de ejemplo.',
+    capas: [
+      { icono: 'pantalla', nombre: 'Caja', texto: 'Next.js' },
+      { icono: 'codigo', nombre: 'API', texto: 'NestJS' },
+      { icono: 'datos', nombre: 'Datos', texto: 'PostgreSQL' },
+    ],
+    cifra: { texto: 'CAJA', pie: 'catálogo, descuentos y ventas en una sola pantalla' },
+    extras: [
+      { icono: 'etiqueta', texto: 'Descuentos sin cuentas a mano' },
+      { icono: 'datos', texto: 'Productos, categorías y transacciones' },
+      { icono: 'codigo', texto: 'TypeScript de punta a punta' },
+    ],
     challenge:
       'Los negocios pequeños necesitan cobrar rápido, aplicar descuentos sin errores y saber qué se vendió, sin pagar un sistema de caja sobredimensionado.',
     fullDescription: [
@@ -548,12 +1193,7 @@ export const projects: ProjectEntry[] = [
       'Frontend Next.js para la interfaz de caja',
       'Catálogo por categorías, descuentos y transacciones',
     ],
-    tech: [
-      { name: 'NestJS', remoteIcon: icon('nestjs', 'E0234E') },
-      { name: 'Next.js', remoteIcon: icon('nextdotjs', 'ffffff') },
-      { name: 'PostgreSQL', remoteIcon: icon('postgresql', '4169E1') },
-      { name: 'TypeScript', remoteIcon: icon('typescript', '3178C6') },
-    ],
+    tech: ['NestJS', 'Next.js', 'PostgreSQL', 'TypeScript'],
   },
 ];
 

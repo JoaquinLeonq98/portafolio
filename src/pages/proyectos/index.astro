@@ -1,0 +1,55 @@
+---
+import Teja from '../../components/Teja.astro';
+import { projectCategories, projects } from '../../data/projects';
+import Layout from '../../layouts/Layout.astro';
+
+const filtros = [['todos', 'Todos'], ...Object.entries(projectCategories)];
+---
+
+<Layout
+  title="Proyectos de software, páginas web y apps | Joaquín León Quero"
+  description="Sistemas, sitios, apps y productos SaaS a la medida, hechos por Joaquín León Quero: el reto de cada cliente, qué se resolvió y cómo está hecho."
+>
+  <div class="ancho todos-p">
+    <h1 class="entra">Proyectos</h1>
+    <div class="filtros entra" role="group" aria-label="Filtrar por tipo">
+      {
+        filtros.map(([tipo, texto], i) => (
+          <button type="button" data-tipo={tipo} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {texto}
+          </button>
+        ))
+      }
+    </div>
+    <p id="cuenta" class="solo-lector" role="status"></p>
+    <ul class="rejilla">
+      {
+        projects.map((project) => (
+          <li data-tipo={project.category} class="sube">
+            <a href={`/proyectos/${project.slug}/`}>
+              <Teja project={project} sizes="(min-width: 860px) 410px, 92vw" />
+              <h2>{project.nombre ?? project.title}</h2>
+              <p>{project.resumen}</p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Layout>
+
+<script>
+  const filtros = document.querySelectorAll<HTMLButtonElement>('.filtros button');
+  const proyectos = document.querySelectorAll<HTMLElement>('.rejilla li');
+  const cuenta = document.querySelector<HTMLElement>('#cuenta')!;
+
+  filtros.forEach((filtro) =>
+    filtro.addEventListener('click', () => {
+      const { tipo } = filtro.dataset;
+      filtros.forEach((otro) => otro.setAttribute('aria-pressed', String(otro === filtro)));
+      proyectos.forEach((proyecto) => (proyecto.hidden = tipo !== 'todos' && proyecto.dataset.tipo !== tipo));
+      const visibles = [...proyectos].filter((proyecto) => !proyecto.hidden).length;
+      cuenta.textContent = visibles === 1 ? '1 proyecto' : `${visibles} proyectos`;
+    }),
+  );
+</script>

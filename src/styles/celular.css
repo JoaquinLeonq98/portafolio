@@ -1,0 +1,400 @@
+/* Pantallas chicas y medianas. Va después de todo lo anterior. */
+@media (max-width: 859px) {
+  body {
+    font-size: 17px;
+  }
+  .panel {
+    border-radius: 24px;
+  }
+  .solo-escritorio,
+  .cabecera .boton,
+  .cabecera a.solo-escritorio {
+    display: none;
+  }
+  .solo-movil {
+    display: inline;
+  }
+  .vitrina {
+    grid-template-columns: 1fr;
+    height: auto;
+    gap: 12px;
+  }
+  .puntos {
+    height: 430px;
+  }
+  .retrato {
+    height: 350px;
+  }
+  .presenta {
+    display: grid;
+    justify-content: stretch;
+  }
+  .presenta .boton {
+    flex: 1;
+    padding: 0 16px;
+  }
+  .tareas {
+    left: 10px;
+    right: 10px;
+    bottom: 12px;
+  }
+  .tareas > div {
+    width: 100%;
+  }
+  .tareas button {
+    flex: 1;
+    padding: 0 4px;
+    font-size: 15px;
+  }
+  .obra {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .pieza.grande {
+    height: 520px;
+  }
+  .pieza.media {
+    height: 480px;
+  }
+  .grande .p1 {
+    right: auto;
+    left: 24px;
+    width: 460px;
+    max-width: none;
+    border-radius: 12px;
+    bottom: -70px;
+  }
+  .grande .p2 {
+    right: 20px;
+    width: 150px;
+    border-radius: 26px;
+    border-width: 5px;
+  }
+  .muro {
+    grid-template-columns: 1fr;
+    height: auto;
+    gap: 36px;
+    padding: 36px 12px 0;
+    margin-top: 12px;
+  }
+  .muro-texto {
+    padding-inline: 12px;
+  }
+  .muro .boton {
+    margin-top: 24px;
+  }
+  .columnas {
+    height: 440px;
+    gap: 10px;
+  }
+  .teja {
+    border-radius: 14px;
+    margin-bottom: 10px;
+  }
+  .teja.letra {
+    font-size: 19px;
+  }
+  .media .z1 {
+    bottom: -170px;
+  }
+  .media .s1 {
+    width: 620px;
+  }
+  .chica .icono {
+    width: 88px;
+    height: 88px;
+    border-radius: 22px;
+  }
+  .chica .icono img {
+    width: 68px;
+  }
+  .chica .icono.lleno img {
+    width: 88px;
+  }
+  .letrero {
+    height: 96px;
+  }
+  .presentacion,
+  .datos,
+  .contacto .panel,
+  .logros,
+  .cifra-caso,
+  .detalle,
+  .caso .vitrina,
+  .caso .vitrina.ancha {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .logros li:nth-child(n),
+  .logros.n3 li:nth-child(3) {
+    grid-column: auto;
+    min-height: 0;
+    grid-template: 1fr auto / minmax(0, 1fr);
+  }
+  .logros.n3 li:nth-child(3) .il {
+    grid-area: 1 / 1;
+  }
+  .logros.n3 li:nth-child(3) .dice {
+    grid-area: 2 / 1;
+  }
+  .n3 li:nth-child(3) .il-bar {
+    padding-bottom: 28px;
+    height: 290px;
+  }
+  .caso-titulo > div:first-child,
+  .caso-titulo .fila {
+    flex: 1 1 100%;
+    order: 0;
+  }
+  .rejilla {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .letra-caso.panel {
+    height: 210px;
+  }
+  .il-lee {
+    gap: 12px;
+  }
+  .pdf {
+    width: 104px;
+    padding: 16px;
+  }
+  .il-lee .hoja {
+    width: 180px;
+    padding: 18px;
+  }
+  .il-tablero > div {
+    padding: 10px;
+  }
+  .il-tablero p {
+    font-size: 13px;
+  }
+  .il-tablero > b {
+    width: calc(100% - 20px);
+  }
+  .il-mod span {
+    padding: 14px;
+  }
+  .il-web .aviso,
+  .il-lista .aviso,
+  .il-firma .aviso {
+    right: 7%;
+    bottom: 5%;
+  }
+  .mon {
+    width: 178px;
+  }
+  .il-tacha {
+    font-size: 27px;
+  }
+  .il-bar {
+    gap: 9px;
+    height: 290px;
+  }
+  .il-bar i {
+    width: 30px;
+  }
+  .il-lista,
+  .il-web,
+  .il-firma,
+  .il-cua {
+    padding-bottom: 54px;
+  }
+  .caso .vitrina.ancha {
+    height: auto;
+  }
+  .il-lote {
+    gap: 10px;
+  }
+  .excel {
+    width: 112px;
+    padding: 10px;
+  }
+  .excel i {
+    height: 17px;
+  }
+  .paso {
+    gap: 5px;
+  }
+  .pila-doc {
+    width: 118px;
+  }
+  .pila-doc .chip {
+    left: 22px;
+  }
+  .il-exp,
+  .il-vac {
+    padding-bottom: 52px;
+  }
+  .datos {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 20px;
+  }
+  .empleos li {
+    grid-template-columns: 1fr;
+    padding: 22px 0;
+  }
+  .cuando {
+    text-align: left;
+  }
+  .logo-caso.panel {
+    height: 210px;
+  }
+  .logo-caso img {
+    width: 190px;
+  }
+  .retrato.captura {
+    height: auto;
+  }
+  .caso-titulo .fila {
+    order: 2;
+  }
+  .ficha > div {
+    align-self: start;
+  }
+  .ficha .ic {
+    top: 0;
+  }
+  .logros {
+    gap: 12px;
+  }
+  .logro {
+    min-height: 0;
+  }
+  .il {
+    min-height: 290px;
+    padding: 28px 16px;
+  }
+  .il-horas .aviso {
+    right: 8%;
+    top: 7%;
+  }
+  .il-exp .aviso {
+    right: 8%;
+    bottom: 3%;
+  }
+  .il-vac .aviso {
+    bottom: 3%;
+  }
+  .il-ordenes {
+    zoom: 0.8;
+  }
+  .il-equipo > div {
+    gap: 12px;
+    grid-template-columns: 44px auto 86px;
+  }
+  .il-bit {
+    gap: 14px;
+    padding-inline: 10px;
+  }
+  .il-bit span {
+    width: 68px;
+    padding: 18px 2px;
+  }
+  .il-bit b {
+    font-size: 13px;
+  }
+  .il-bit span + span::before {
+    width: 10px;
+    right: calc(100% + 2px);
+  }
+  .capas {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    margin-top: 32px;
+  }
+  .capas li {
+    grid-template-columns: 76px 1fr;
+    column-gap: 18px;
+    padding: 0;
+  }
+  .nodo-i {
+    grid-row: 1 / 3;
+  }
+  .capas b {
+    margin: auto 0 0;
+  }
+  .capas li:not(:last-child)::before {
+    left: 37px;
+    right: auto;
+    top: 82px;
+    width: 2px;
+    height: 24px;
+    background: radial-gradient(circle, var(--punto) 1px, transparent 1.4px) 0 0 / 2px 8px;
+  }
+  .capas li:not(:last-child)::after {
+    left: 33px;
+    top: 80px;
+    --dx: 0px;
+    --dy: 20px;
+  }
+  .cifra-caso,
+  .cifra-caso ul {
+    gap: 12px;
+  }
+  .caso section.cifra-caso {
+    margin-top: 12px;
+  }
+  .detalle details > div {
+    padding-left: 0;
+  }
+  .ficha {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 860px) and (max-width: 1120px) {
+  .caso .vitrina.ancha {
+    grid-template-columns: 1.5fr 1fr;
+    height: 420px;
+  }
+  .ancha .tareas button {
+    padding: 0 7px;
+    font-size: 14px;
+  }
+  .logros li:nth-child(n) {
+    grid-column: span 6;
+  }
+  .logros.n3 li:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+  .il {
+    zoom: 0.78;
+  }
+  .il-bit {
+    zoom: 0.66;
+    gap: 16px;
+  }
+  .il-bit span {
+    width: 90px;
+  }
+  .il-bit span + span::before {
+    width: 12px;
+    right: calc(100% + 2px);
+  }
+}
+@media (max-width: 379px) {
+  h1 {
+    font-size: 36px;
+  }
+  .ficha {
+    gap: 20px 12px;
+  }
+  .ficha > div {
+    padding-left: 36px;
+  }
+  .ficha dd {
+    font-size: 16px;
+  }
+  .chip {
+    font-size: 15px;
+  }
+  .gente {
+    gap: 7px;
+  }
+  .il {
+    zoom: 0.8;
+  }
+  .il-ordenes {
+    zoom: 0.62;
+  }
+}

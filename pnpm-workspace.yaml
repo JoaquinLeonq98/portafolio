@@ -1,7 +1,19 @@
 allowBuilds:
   esbuild: true
   sharp: true
+  workerd: true
 
 # Equivalentes a package.json#overrides para instalaciones con pnpm.
 overrides:
-  sharp: ^0.35.4
+  sharp: ^0.35.5
+  # Solo pnpm la instala, a través de @netlify/dev-utils, que fija una versión vulnerable.
+  semver: ^7.8.6
+
+# pnpm espera 24 h antes de aceptar una versión nueva. Astro 7.5.3 se instaló el día que salió
+# (21-dic-2026); este bloque se puede borrar desde el 23-dic-2026.
+minimumReleaseAgeExclude:
+  - astro@7.5.3
+  - '@astrojs/internal-helpers@0.14.1'
+  - '@astrojs/markdown-satteri@0.5.1'
+  - '@astrojs/runtime@0.1.5'
+  - '@astrojs/vite-plugin-astro@0.1.8'

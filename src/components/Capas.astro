@@ -1,0 +1,23 @@
+---
+import type { ProjectEntry } from '../data/projects';
+import Icono from './Icono.astro';
+
+interface Props {
+  capas: ProjectEntry['capas'];
+}
+const { capas } = Astro.props;
+---
+
+<ol class="capas">
+  {
+    capas.map(({ icono, nombre, texto }, i) => (
+      <li style={`--i:${i}`}>
+        <span class="nodo-i">
+          <Icono nombre={icono} />
+        </span>
+        <b>{nombre}</b>
+        <span>{texto}</span>
+      </li>
+    ))
+  }
+</ol>

@@ -1,337 +1,272 @@
 ---
 import { Image } from 'astro:assets';
+import Capas from '../../components/Capas.astro';
+import Cifra from '../../components/Cifra.astro';
+import Detalle from '../../components/Detalle.astro';
+import EnlaceExterno from '../../components/EnlaceExterno.astro';
+import Flecha from '../../components/Flecha.astro';
+import Galeria from '../../components/Galeria.astro';
+import Icono from '../../components/Icono.astro';
+import Logros from '../../components/Logros.astro';
+import Puntos from '../../components/Puntos.astro';
+import type { NombreIcono } from '../../data/iconos';
+import { projects, projectStatuses } from '../../data/projects';
 import Layout from '../../layouts/Layout.astro';
-import Footer from '../../components/Footer.astro';
-import ProjectCover from '../../components/ProjectCover.astro';
-import ProjectStatusBadge from '../../components/ProjectStatusBadge.astro';
-import TechPills from '../../components/TechPills.astro';
-import { getProjectBySlug, projectCategories, projects } from '../../data/projects';
-import { whatsappHref } from '../../data/contact';
 
 export function getStaticPaths() {
-  return projects.map((p) => ({ params: { slug: p.slug } }));
+  return projects.map((project, i) => ({
+    params: { slug: project.slug },
+    props: { project, siguiente: projects[(i + 1) % projects.length] },
+  }));
 }
 
-const { slug } = Astro.params;
-const project = slug ? getProjectBySlug(slug) : undefined;
+const { project, siguiente } = Astro.props;
+const { portada, outcomes, support, upcoming, gallery } = project;
+const nombre = project.nombre ?? project.title;
+const tituloLogros = project.tituloLogros ?? 'Qué se resolvió';
 
-if (!project) {
-  return Astro.redirect('/');
-}
-
-const paragraphs = project.fullDescription.split(/\n\n+/).filter(Boolean);
-const gallery = project.gallery ?? [];
-const galleryHero = gallery[0];
-const galleryRest = gallery.slice(1);
-const visitHref = project.href?.trim();
-const docPdf = project.documentationPdfHref?.trim();
-const upcoming = project.upcoming ?? [];
-const outcomes = project.outcomes ?? [];
-const support = project.support ?? [];
-
-const projectIndex = projects.indexOf(project);
-const prevProject = projects[(projectIndex - 1 + projects.length) % projects.length];
-const nextProject = projects[(projectIndex + 1) % projects.length];
-
-function galleryFullSrc(item: (typeof gallery)[number]): string {
-  return 'image' in item ? item.image.src : item.src;
-}
-
-const facts = [
-  { label: 'Cliente', value: project.client },
-  { label: 'Tipo', value: project.kind },
-  ...(project.period ? [{ label: 'Periodo', value: project.period }] : []),
+const ficha: { icono: NombreIcono; dato: string; valor: string }[] = [
+  { icono: 'edificio', dato: 'Cliente', valor: project.client },
+  { icono: 'modulos', dato: 'Tipo', valor: project.tipo },
+  ...(project.period ? [{ icono: 'calendario' as const, dato: 'Periodo', valor: project.period }] : []),
+  { icono: 'pulso', dato: 'Estado', valor: projectStatuses[project.status] },
 ];
+
+const ruta = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { name: 'Inicio', url: '/' },
+    { name: 'Proyectos', url: '/proyectos/' },
+    { name: nombre, url: `/proyectos/${project.slug}/` },
+  ].map(({ name, url }, i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(url, Astro.site).href })),
+};
 ---
 
-<Layout title={`${project.title} — ${project.kind} | Joaquín León Quero`} description={project.excerpt}>
-  <main id="contenido" tabindex="-1">
-    <article class="pb-16 pt-8 md:pb-24 md:pt-12">
-      <div data-reveal-group class="mx-auto max-w-7xl px-5 sm:px-8">
-        <nav aria-label="Ruta de navegación" class="text-sm text-muted">
-          <ol class="flex min-w-0 items-center gap-2">
-            <li><a href="/" class="link-ink text-muted">Inicio</a></li>
-            <li aria-hidden="true" class="text-faint">/</li>
-            <li><a href="/#proyectos" class="link-ink text-muted">Proyectos</a></li>
-            <li aria-hidden="true" class="text-faint">/</li>
-            <li aria-current="page" class="min-w-0 truncate text-ink">{project.title}</li>
-          </ol>
-        </nav>
+<Layout
+  title={`${project.title} — ${project.kind} | Joaquín León Quero`}
+  description={project.excerpt}
+  datos={ruta}
+  contactoPegado
+>
+  <article class="caso">
+    <div class="ancho">
+      <nav class="ruta" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a><span aria-hidden="true">/</span>
+        <a href="/proyectos/">Proyectos</a><span aria-hidden="true">/</span>
+        <span aria-current="page">{nombre}</span>
+      </nav>
 
-        <header class="mt-10 grid gap-x-16 gap-y-8 md:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center">
-          <div>
-            <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-              <span class="font-semibold text-folio">{projectCategories[project.category]}</span>
-              <span class="text-faint" aria-hidden="true">·</span>
-              <ProjectStatusBadge status={project.status} />
-            </p>
-            <h1 class="mt-4 text-[clamp(2.25rem,5vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink">
-              {project.title}
-            </h1>
-            <p class="mt-5 max-w-[52ch] text-lg leading-8 text-muted">{project.excerpt}</p>
-            <div class="mt-8 flex flex-wrap gap-3">
-              {visitHref && (
-                <a href={visitHref} target="_blank" rel="noopener noreferrer" class="button-primary">
-                  Visitar sitio <span aria-hidden="true">↗</span>
-                  <span class="sr-only">(se abre en otra pestaña)</span>
-                </a>
-              )}
-              {docPdf && (
-                <a href={docPdf} target="_blank" rel="noopener noreferrer" class="button-secondary">
-                  Documentación (PDF) <span aria-hidden="true">↗</span>
-                </a>
-              )}
-              <a href="/#contacto" class:list={[visitHref ? 'button-secondary' : 'button-primary']}>Quiero algo similar</a>
-            </div>
-          </div>
-          <ProjectCover project={project} sizes="(min-width: 1024px) 52vw, 92vw" eager class="card aspect-[16/10]" />
-        </header>
-
-        <dl class="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
-          {facts.map((fact) => (
-            <div class="bg-surface px-6 py-5">
-              <dt class="text-sm text-muted">{fact.label}</dt>
-              <dd class="mt-1.5 font-medium leading-snug text-ink">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <div class="grid gap-12 pt-14 lg:grid-cols-12 lg:gap-0">
-          <div class="min-w-0 lg:col-span-8 lg:border-r lg:border-line lg:pr-14">
-            {project.confidentialityNote && (
-              <aside class="mb-10 flex max-w-[68ch] gap-3 rounded-xl border border-line bg-surface px-5 py-4 text-sm leading-relaxed text-muted" role="note">
-                <svg class="mt-0.5 h-4 w-4 shrink-0 text-pending" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <rect x="5" y="11" width="14" height="10" rx="2" />
-                  <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke-linecap="round" />
-                </svg>
-                <p>{project.confidentialityNote}</p>
-              </aside>
-            )}
-
-            <section class="max-w-[68ch]" aria-labelledby="reto-heading">
-              <p class="eyebrow">01</p>
-              <h2 id="reto-heading" class="mt-2 text-2xl font-semibold tracking-[-0.02em] text-ink">El reto</h2>
-              <p class="mt-4 text-lg leading-8 text-ink">{project.challenge}</p>
-            </section>
-
-            <section class="mt-14 max-w-[68ch]" aria-labelledby="solucion-heading">
-              <p class="eyebrow">02</p>
-              <h2 id="solucion-heading" class="mt-2 text-2xl font-semibold tracking-[-0.02em] text-ink">Lo que construimos</h2>
-              <div class="mt-4 space-y-5">
-                {paragraphs.map((block) => (
-                  <p class="text-base leading-8 text-muted">{block}</p>
-                ))}
-              </div>
-            </section>
-
-            {outcomes.length > 0 && (
-              <section class="mt-14 max-w-[68ch]" aria-labelledby="resultados-heading">
-                <p class="eyebrow">03</p>
-                <h2 id="resultados-heading" class="mt-2 text-2xl font-semibold tracking-[-0.02em] text-ink">Qué se resolvió</h2>
-                <ul class="mt-5 grid gap-3 sm:grid-cols-2">
-                  {outcomes.map((item) => (
-                    <li class="card flex gap-3 p-5 text-[0.9375rem] leading-6 text-ink">
-                      <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-
-            {support.length > 0 && (
-              <section class="mt-14 max-w-[68ch]" aria-labelledby="soporte-heading">
-                <p class="eyebrow">{outcomes.length > 0 ? '04' : '03'}</p>
-                <h2 id="soporte-heading" class="mt-2 text-2xl font-semibold tracking-[-0.02em] text-ink">Soporte y acompañamiento</h2>
-                <ul class="mt-5 border-t border-line">
-                  {support.map((item) => (
-                    <li class="flex gap-3 border-b border-line py-3.5 leading-relaxed text-muted">
-                      <span class="mt-[0.65rem] h-1 w-3 shrink-0 bg-folio" aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-
-            <section class="mt-14 max-w-[68ch]" aria-labelledby="tech-sheet-heading">
-              <h2 id="tech-sheet-heading" class="text-xl font-semibold tracking-[-0.02em] text-ink">Ficha técnica</h2>
-              <ul class="mt-5 border-t border-line">
-                {project.techSheet.map((line) => (
-                  <li class="flex gap-3 border-b border-line py-3.5 leading-relaxed text-ink">
-                    <span class="mt-[0.65rem] h-1 w-3 shrink-0 bg-accent" aria-hidden="true" />
-                    <span>{line}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            {upcoming.length > 0 && (
-              <section class="mt-14 max-w-[68ch]" aria-labelledby="upcoming-heading">
-                <h2 id="upcoming-heading" class="flex items-center gap-3 text-xl font-semibold tracking-[-0.02em] text-ink">
-                  Próximamente
-                  <span class="h-1.5 w-1.5 rounded-full bg-pending" aria-hidden="true" />
-                </h2>
-                <ul class="mt-5 space-y-4">
-                  {upcoming.map((item) => (
-                    <li class="border-l-[1px] border-line-strong pl-5 leading-relaxed text-muted">{item}</li>
-                  ))}
-                </ul>
-              </section>
-            )}
-          </div>
-
-          <aside class="self-start lg:sticky lg:top-24 lg:col-span-4 lg:pl-14" aria-label="Resumen del proyecto">
-            <div class="card p-6">
-              <p class="text-sm text-muted">Estado</p>
-              <ProjectStatusBadge status={project.status} class="mt-1.5" />
-              <p class="mt-6 text-sm text-muted">Stack</p>
-              <TechPills tech={project.tech} class="mt-3" />
-            </div>
-            <div class="card mt-6 p-6">
-              <p class="font-semibold text-ink">¿Tienes un reto parecido?</p>
-              <p class="mt-2 text-sm leading-6 text-muted">Cuéntame tu caso y te propongo cómo resolverlo, por etapas.</p>
-              <div class="mt-5 flex flex-col gap-2.5">
-                <a href="/#contacto" class="button-primary button-sm">Cotizar proyecto</a>
-                <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="button-secondary button-sm">
-                  WhatsApp <span class="sr-only">(se abre en otra pestaña)</span>
-                </a>
-              </div>
-            </div>
-          </aside>
+      <div class="caso-titulo entra">
+        <div>
+          <h1>{nombre}</h1>
+          <p class="lema">{project.lema}</p>
+        </div>
+        <div class="fila">
+          {
+            project.href && (
+              <EnlaceExterno class="boton lleno" href={project.href}>
+                Visitar sitio <Flecha />
+              </EnlaceExterno>
+            )
+          }
+          {
+            project.documentationPdfHref && (
+              <EnlaceExterno class="boton lleno" href={project.documentationPdfHref}>
+                Documentación <Flecha />
+              </EnlaceExterno>
+            )
+          }
+          <a class="boton" href="#contacto">Quiero algo similar</a>
         </div>
       </div>
 
-      {gallery.length > 0 && galleryHero && (
-        <section data-reveal class="mx-auto mt-20 max-w-7xl px-5 sm:px-8" aria-labelledby="gallery-heading">
-          <h2 id="gallery-heading" class="border-t border-line pt-10 text-[clamp(1.5rem,2.6vw,2.25rem)] font-semibold tracking-[-0.025em] text-ink">
-            Galería
-          </h2>
-
-          <figure class="mt-8">
-            <button
-              type="button"
-              class="group block w-full cursor-zoom-in overflow-hidden rounded-xl border border-line bg-surface"
-              data-project-gallery-open
-              data-full-src={galleryFullSrc(galleryHero)}
-              data-alt={galleryHero.alt}
-              aria-label={`Ampliar: ${galleryHero.alt}`}
-            >
-              <span class="flex max-h-[min(74vh,680px)] min-h-[200px] items-center justify-center p-3 sm:p-6">
-                {'image' in galleryHero ? (
-                  <Image src={galleryHero.image} alt={galleryHero.alt} class="max-h-[min(70vh,640px)] w-full object-contain transition duration-500 group-hover:scale-[1.01]" loading="eager" quality={90} />
-                ) : (
-                  <img src={galleryHero.src} alt={galleryHero.alt} width={1200} height={720} class="max-h-[min(70vh,640px)] w-full object-contain transition duration-500 group-hover:scale-[1.01]" loading="eager" decoding="async" />
-                )}
-              </span>
-            </button>
-            <figcaption class="mt-3 flex gap-2 text-sm text-muted">
-              <span>{galleryHero.alt}</span>
-            </figcaption>
-          </figure>
-
-          {galleryRest.length > 0 && (
-            <div class="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-              {galleryRest.map((item) => (
-                <figure>
-                  <button
-                    type="button"
-                    class="group block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-xl border border-line bg-surface"
-                    data-project-gallery-open
-                    data-full-src={galleryFullSrc(item)}
-                    data-alt={item.alt}
-                    aria-label={`Ampliar: ${item.alt}`}
-                  >
-                    {'image' in item ? (
-                      <Image src={item.image} alt={item.alt} class="h-full w-full object-contain p-2 transition duration-500 group-hover:scale-[1.02]" loading="lazy" quality={88} />
-                    ) : (
-                      <img src={item.src} alt={item.alt} width={800} height={600} class="h-full w-full object-contain p-2 transition duration-500 group-hover:scale-[1.02]" loading="lazy" decoding="async" />
-                    )}
-                  </button>
-                  <figcaption class="mt-3 flex gap-2 text-sm leading-snug text-muted">
-                    <span class="line-clamp-2">{item.alt}</span>
-                  </figcaption>
-                </figure>
-              ))}
+      <div class:list={['vitrina', 'entra', { ancha: portada.tipo === 'captura' }]} style="--d:.16s">
+        {
+          portada.tipo === 'captura' && (
+            <div class="retrato panel captura">
+              <Image
+                src={portada.imagen}
+                alt={portada.alt}
+                widths={[480, 800, 1200, 1700].filter((ancho) => ancho <= portada.imagen.width)}
+                sizes="(min-width: 860px) 890px, 100vw"
+                loading="eager"
+                style={`object-position:${portada.posicion ?? '50% 50%'}`}
+              />
             </div>
-          )}
-        </section>
-      )}
-
-      {gallery.length > 0 && (
-        <dialog
-          id="project-gallery-lightbox"
-          class="m-auto w-[min(96vw,1200px)] max-w-none border-0 bg-transparent p-0 backdrop:bg-black/80"
-          aria-labelledby="project-gallery-lightbox-title"
-        >
-          <div class="overflow-hidden rounded-xl border border-line bg-paper">
-            <div class="flex items-start justify-between gap-3 border-b border-line px-4 py-3 sm:px-5">
-              <p id="project-gallery-lightbox-title" class="min-w-0 flex-1 text-sm leading-snug text-ink"></p>
-              <button type="button" class="button-secondary min-h-11 shrink-0 px-3 py-1.5" data-close-project-gallery>
-                Cerrar
-              </button>
+          )
+        }
+        {
+          portada.tipo === 'logo' && (
+            <div class:list={['retrato', 'panel', 'logo-caso', { gris: portada.gris }]}>
+              <Image src={portada.imagen} alt={nombre} loading="eager" />
             </div>
-            <div class="max-h-[min(85vh,900px)] overflow-auto p-3 sm:p-5">
-              <img id="project-gallery-lightbox-img" class="mx-auto h-auto max-h-[min(78vh,820px)] w-full max-w-full object-contain" alt="" width="1200" height="800" />
+          )
+        }
+        {
+          portada.tipo === 'siglas' && (
+            <div class="retrato panel letra-caso">
+              <b>{portada.texto}</b>
             </div>
-          </div>
-        </dialog>
-      )}
-    </article>
-
-    {gallery.length > 0 && (
-      <script is:inline>
-        (function () {
-          var dlg = document.getElementById('project-gallery-lightbox');
-          var img = document.getElementById('project-gallery-lightbox-img');
-          var cap = document.getElementById('project-gallery-lightbox-title');
-          if (!dlg || !img || !cap) return;
-
-          document.querySelectorAll('[data-project-gallery-open]').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-              var src = btn.getAttribute('data-full-src');
-              var alt = btn.getAttribute('data-alt') || '';
-              if (!src) return;
-              img.src = src;
-              img.alt = alt;
-              cap.textContent = alt;
-              if (typeof dlg.showModal === 'function') dlg.showModal();
-            });
-          });
-
-          var closeBtn = document.querySelector('[data-close-project-gallery]');
-          if (closeBtn) closeBtn.addEventListener('click', function () { dlg.close(); });
-          dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-          dlg.addEventListener('close', function () { img.removeAttribute('src'); });
-        })();
-      </script>
-    )}
-
-    <nav data-reveal aria-label="Más proyectos" class="mx-auto max-w-7xl px-5 sm:px-8">
-      <div class="grid border-y border-line sm:grid-cols-2">
-        <a href={`/proyectos/${prevProject.slug}`} class="project-pager group border-b border-line py-6 sm:border-b-0 sm:border-r sm:pr-8">
-          <span class="text-sm text-muted"><span class="pager-arrow inline-block" aria-hidden="true">←</span> Anterior</span>
-          <span class="pager-title mt-1.5 block text-lg font-semibold tracking-[-0.015em] text-ink">{prevProject.title}</span>
-        </a>
-        <a href={`/proyectos/${nextProject.slug}`} class="project-pager group py-6 sm:pl-8 sm:text-right">
-          <span class="text-sm text-muted">Siguiente <span class="pager-arrow pager-arrow-next inline-block" aria-hidden="true">→</span></span>
-          <span class="pager-title mt-1.5 block text-lg font-semibold tracking-[-0.015em] text-ink">{nextProject.title}</span>
-        </a>
+          )
+        }
+        <Puntos
+          puntos={project.puntos}
+          descripcion={`Dibujo de puntos: ${project.puntos.map(({ texto }) => texto).join(', ')}`}
+          grupo={tituloLogros}
+        />
       </div>
-      <p class="mt-8 text-center">
-        <a href="/#proyectos" class="link-ink text-sm">Ver todos los proyectos</a>
-      </p>
-    </nav>
-    <Footer />
-  </main>
-</Layout>
 
-<style>
-  .pager-title { text-decoration-line: underline; text-decoration-color: transparent; text-underline-offset: 6px; transition: color .2s, text-decoration-color .2s; }
-  .project-pager:hover .pager-title, .project-pager:focus-visible .pager-title { color: var(--accent); text-decoration-color: currentColor; }
-  @media (prefers-reduced-motion: no-preference) {
-    .pager-arrow { transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
-    .project-pager:hover .pager-arrow { transform: translateX(-4px); }
-    .project-pager:hover .pager-arrow-next { transform: translateX(4px); }
-  }
-</style>
+      <dl class="ficha">
+        {
+          ficha.map(({ icono, dato, valor }) => (
+            <div>
+              <dt>
+                <Icono nombre={icono} />
+                {dato}
+              </dt>
+              <dd>{valor}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <section class="sube">
+        <h2 class="solo-lector">El reto</h2>
+        <p class="frase">
+          {
+            project.retoCorto.split(' ').map((palabra, i) => (
+              <>
+                <span style={`--i:${i}`}>{palabra}</span>{' '}
+              </>
+            ))
+          }
+        </p>
+        <div class="sueltos" aria-hidden="true">
+          {
+            project.sueltos.map(({ icono, texto }, i) => (
+              <span style={`--i:${i}`}>
+                <Icono nombre={icono} />
+                {texto}
+              </span>
+            ))
+          }
+        </div>
+      </section>
+
+      <section>
+        <h2 class="sube">{tituloLogros}</h2>
+        <Logros logros={project.logros} />
+        <p class="nota">{project.nota}</p>
+      </section>
+
+      {
+        project.destacada && (
+          <div class="galeria">
+            <figure class="panel sube">
+              <Image
+                src={project.destacada.imagen}
+                alt={project.destacada.alt}
+                widths={[480, 800, 1240, 1860, 2160]}
+                sizes="(min-width: 1296px) 1232px, 95vw"
+              />
+            </figure>
+          </div>
+        )
+      }
+
+      <section class="capas-caso panel sube">
+        <h2>Cómo está hecho</h2>
+        <Capas capas={project.capas} />
+      </section>
+
+      <section class="cifra-caso">
+        <div class="panel cifra sube">
+          <Cifra texto={project.cifra.texto} />
+          <p>{project.cifra.pie}</p>
+        </div>
+        <ul>
+          {
+            project.extras.map(({ icono, texto }) => (
+              <li class="panel sube">
+                <Icono nombre={icono} />
+                <p>{texto}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="detalle sube">
+        <h2>A detalle</h2>
+        <div>
+          <Detalle icono="tabla" titulo="El reto">
+            <p>{project.challenge}</p>
+          </Detalle>
+          <Detalle icono="modulos" titulo="Lo que construimos">
+            {project.fullDescription.split('\n\n').map((parrafo) => <p>{parrafo}</p>)}
+          </Detalle>
+          {
+            outcomes && (
+              <Detalle icono="palomita" titulo="Resultados">
+                <ul>
+                  {outcomes.map((resultado) => (
+                    <li>{resultado}</li>
+                  ))}
+                </ul>
+              </Detalle>
+            )
+          }
+          <Detalle icono="codigo" titulo="Ficha técnica">
+            <ul>
+              {project.techSheet.map((linea) => <li>{linea}</li>)}
+              <li>Tecnologías: {project.tech.join(', ')}</li>
+            </ul>
+          </Detalle>
+          {
+            support && (
+              <Detalle icono="ciclo" titulo={upcoming ? 'Soporte y próximos módulos' : 'Soporte'}>
+                <ul>
+                  {support.map((linea) => (
+                    <li>{linea}</li>
+                  ))}
+                </ul>
+                {upcoming && (
+                  <>
+                    <p class="proximo">Próximamente</p>
+                    <ul>
+                      {upcoming.map((linea) => (
+                        <li>{linea}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </Detalle>
+            )
+          }
+          {
+            project.confidentialityNote && (
+              <Detalle icono="candado" titulo="Confidencialidad">
+                <p>{project.confidentialityNote}</p>
+              </Detalle>
+            )
+          }
+          {
+            gallery && (
+              <Detalle icono="imagen" titulo="Capturas">
+                <Galeria imagenes={gallery} />
+              </Detalle>
+            )
+          }
+        </div>
+      </section>
+
+      <a class="sigue panel" href={`/proyectos/${siguiente.slug}/`}>
+        <div>
+          <span class="suave">Siguiente proyecto</span>
+          <h2>{siguiente.nombre ?? siguiente.title}</h2>
+        </div>
+        <Flecha />
+      </a>
+    </div>
+  </article>
+</Layout>

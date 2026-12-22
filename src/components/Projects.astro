@@ -1,72 +1,104 @@
 ---
-import SectionHeading from './SectionHeading.astro';
-import ProjectCard from './ProjectCard.astro';
-import { projectCategories, projects, type ProjectCategory } from '../data/projects';
+import { Image } from 'astro:assets';
+import coparmexLogo from '../assets/projects/coparmex-evo-preview.png';
+import ncsLogo from '../assets/projects/ncs-logo.png';
+import prizmmaPanel from '../assets/projects/recortes/prizmma-panel.webp';
+import prizmmaTelefono from '../assets/projects/recortes/prizmma-telefono.webp';
+import solvatecPortada from '../assets/projects/recortes/solvatec-portada.webp';
+import zyraTelefono from '../assets/projects/recortes/zyra-telefono.webp';
+import { getProjectBySlug, projects } from '../data/projects';
+import Flecha from './Flecha.astro';
+import Teja from './Teja.astro';
 
-const [featured, ...rest] = projects;
-const filters = (Object.keys(projectCategories) as ProjectCategory[])
-  .map((key) => ({ key, label: projectCategories[key], count: projects.filter((p) => p.category === key).length }))
-  .filter((f) => f.count > 0);
+/** Las dos columnas del muro: entre ambas están los 10 proyectos. */
+const muro = [
+  ['prizmma', 'sulem-rodriguez-psicoterapeuta', 'lg-system', 'bank-core', 'portal-ncs'],
+  ['cafeteria-wordpress-astro', 'zyra-mexico', 'coparmex-evo-queretaro', 'solvatec', 'punto-de-venta'],
+].map((columna) => columna.map((slug) => getProjectBySlug(slug)!));
 ---
-<section class="scroll-mt-24 py-16 md:py-24" id="proyectos" aria-labelledby="proyectos-heading">
-  <div class="mx-auto max-w-7xl px-5 sm:px-8">
-    <SectionHeading
-      id="proyectos-heading"
-      eyebrow="Proyectos"
-      title="Problemas reales, resueltos con software"
-      subtitle="Cada caso cuenta el reto del cliente, lo que construimos y el acompañamiento que siguió. Los proyectos confidenciales se describen sin datos internos."
-    />
 
-    <div data-project-filters hidden class="mb-8 flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar proyectos por tipo">
-      <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">
-        Todos <span class="filter-count">{projects.length}</span>
-      </button>
-      {filters.map((f) => (
-        <button type="button" class="filter-chip" data-filter={f.key} aria-pressed="false">
-          {f.label} <span class="filter-count">{f.count}</span>
-        </button>
-      ))}
+<section id="proyectos" class="ancho bloque">
+  <h2 class="sube">Proyectos</h2>
+  <div class="obra">
+    <a class="pieza panel sube grande" href="/proyectos/prizmma/">
+      <div class="dicho">
+        <h3>Prizmma</h3>
+        <p>Recursos humanos sin hojas sueltas</p>
+        <p class="con">Angular, FastAPI, Cloudflare, Expo</p>
+      </div>
+      <Image class="p1" src={prizmmaPanel} alt="Directorio de personal en Prizmma" />
+      <Image class="p2" src={prizmmaTelefono} alt="Saldo de vacaciones en el teléfono" />
+    </a>
+    <a class="pieza panel sube media" href="/proyectos/zyra-mexico/">
+      <div class="dicho">
+        <h3>Zyra</h3>
+        <p>Rentas, de inicio a firma</p>
+        <p class="con">Angular, Flutter, Express, MongoDB</p>
+      </div>
+      <Image class="z1" src={zyraTelefono} alt="App de Zyra" />
+    </a>
+    <a class="pieza panel sube media" href="/proyectos/solvatec/">
+      <div class="dicho">
+        <h3>Solvatec</h3>
+        <p>Cotizaciones por WhatsApp</p>
+        <p class="con">Astro, Tailwind, Cloudflare, Resend</p>
+      </div>
+      <Image class="s1" src={solvatecPortada} alt="Sitio web de Solvatec" widths={[760, 1140, 1520]} sizes="760px" />
+    </a>
+    <a class="pieza panel sube chica" href="/proyectos/portal-ncs/">
+      <span class="icono"><Image src={ncsLogo} alt="NCS" /></span>
+      <div>
+        <h3>Portal NCS</h3>
+        <p>De Excel a Word, en lote</p>
+        <p class="con">Angular, NestJS, PostgreSQL</p>
+      </div>
+    </a>
+    <a class="pieza panel sube chica" href="/proyectos/coparmex-evo-queretaro/">
+      <span class="icono lleno"><Image src={coparmexLogo} alt="COPARMEX" width={232} /></span>
+      <div>
+        <h3>Coparmex</h3>
+        <p>Web y app para asociados</p>
+        <p class="con">Angular, Flutter, Express</p>
+      </div>
+    </a>
+  </div>
+
+  <div class="muro panel sube">
+    <div class="muro-texto">
+      <h2>Sitios, sistemas y apps. <span>Todos a la medida.</span></h2>
+      <a class="boton" href="/proyectos/">Ver los {projects.length} proyectos <Flecha /></a>
     </div>
-    <p data-filter-status class="sr-only" aria-live="polite"></p>
-
-    <div class="grid gap-6 lg:grid-cols-2 lg:gap-8">
-      <ProjectCard project={featured} featured />
-      {rest.map((project) => <ProjectCard project={project} />)}
+    <div class="columnas">
+      {
+        muro.map((columna, i) => (
+          <div class:list={['columna', { baja: i === 1 }]}>
+            {[false, true].map((copia) =>
+              columna.map((project) => (
+                <Teja
+                  project={project}
+                  href={`/proyectos/${project.slug}/`}
+                  copia={copia}
+                  sizes="(min-width: 860px) 290px, 45vw"
+                />
+              )),
+            )}
+          </div>
+        ))
+      }
     </div>
   </div>
 </section>
 
-<style>
-  .filter-chip {
-    display: inline-flex; min-height: 44px; align-items: center; gap: .5rem;
-    border: 1px solid var(--line-strong); border-radius: 9999px; padding: .5rem 1rem;
-    font-size: .875rem; font-weight: 500; color: var(--muted); background: var(--surface);
-    transition: color .2s, border-color .2s, background-color .2s;
-  }
-  .filter-chip:hover { color: var(--ink); border-color: var(--accent); }
-  .filter-chip[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-  .filter-count { font-size: .75rem; opacity: .7; }
-</style>
-
 <script>
-  const bar = document.querySelector<HTMLElement>('[data-project-filters]');
-  const status = document.querySelector<HTMLElement>('[data-filter-status]');
-  const cards = [...document.querySelectorAll<HTMLElement>('[data-project-card]')];
-
-  if (bar) {
-    bar.hidden = false;
-    bar.addEventListener('click', (event) => {
-      const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-filter]');
-      if (!button) return;
-      const filter = button.dataset.filter;
-      bar.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-      let visible = 0;
-      cards.forEach((card) => {
-        const show = filter === 'all' || card.dataset.category === filter;
-        card.hidden = !show;
-        if (show) visible += 1;
-      });
-      if (status) status.textContent = `${visible} ${visible === 1 ? 'proyecto' : 'proyectos'}`;
-    });
-  }
+  /* Con teclado, el muro lleva a la vista el proyecto enfocado y al salir vuelve a su inicio. */
+  const muro = document.querySelector<HTMLElement>('.columnas')!;
+  muro.addEventListener('focusin', ({ target }) => {
+    const teja = target as HTMLElement;
+    if (!teja.matches(':focus-visible')) return;
+    const desfase = teja.getBoundingClientRect().top - muro.getBoundingClientRect().top;
+    muro.scrollTop += desfase - (muro.clientHeight - teja.offsetHeight) / 2;
+  });
+  muro.addEventListener('focusout', ({ relatedTarget }) => {
+    if (!muro.contains(relatedTarget as Node | null)) muro.scrollTop = 0;
+  });
 </script>
