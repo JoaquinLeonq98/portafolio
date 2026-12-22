@@ -36,7 +36,7 @@ Sitio personal de **Joaquín León Quero** (Astro 7 + Tailwind + TypeScript, des
 - `src/pages/404.astro` usa `noIndexar`; las cabeceras de seguridad están en `public/_headers`.
 - Una página nueva se agrega a mano en `src/pages/sitemap.xml.ts`; los proyectos entran solos.
 - Alcance: base en Querétaro y servicio en remoto «para México y otros países» (misma frase que nuluvo.com).
-- Logo personal JL: `public/favicon.svg`. `favicon.ico`, `apple-touch-icon.png` y `compartir.png` (1200 × 630) salen de él. No deformarlo.
+- Logo personal JL: `public/favicon.svg`. `favicon.ico`, `apple-touch-icon.png` y `compartir-jl.jpg` (1200 × 630, menos de 300 KB) salen de él. No deformarlo. Si cambia la imagen para compartir, cambiar también su nombre: WhatsApp guarda la anterior.
 
 ## Proyectos actuales (resumen)
 
@@ -54,6 +54,7 @@ Sitio personal de **Joaquín León Quero** (Astro 7 + Tailwind + TypeScript, des
 ## Convenciones
 
 - Textos en **español**.
+- Experiencia: más de cinco años como desarrollador full-stack (empezó entre 2020 y 2021); no escribir «tres».
 - No inline imports (imports al inicio del módulo).
 - Blanco, negro y grises; el azul es el único acento y se usa poco. Sin sombras, degradados, vidrio esmerilado ni emojis.
 - Títulos en peso 500. Paneles con esquinas de 28 px (24 en celular) y botones en forma de píldora.
