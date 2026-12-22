@@ -47,7 +47,7 @@ Sitio personal de **Joaquín León Quero** (Astro 7 + Tailwind + TypeScript, des
 - Una página nueva se agrega a mano en `src/pages/sitemap.xml.ts`; los proyectos y los servicios entran solos.
 - `www.joaquinleon.dev` redirige con 301 a `joaquinleon.dev` mediante una regla de redirección de la zona en Cloudflare, no en este repositorio.
 - Alcance: base en Querétaro y servicio en remoto «para México y otros países» (misma frase que nuluvo.com).
-- Logo personal JL: `public/favicon.svg`. `favicon.ico`, `apple-touch-icon.png` y `compartir-jl.jpg` (1200 × 630, menos de 300 KB) salen de él. No deformarlo. Si cambia la imagen para compartir, cambiar también su nombre: WhatsApp guarda la anterior.
+- Logo personal JL: `public/favicon.svg`. `favicon.ico`, `apple-touch-icon.png` y `compartir-jl.jpg` (1200 × 630, menos de 300 KB) salen de él. No deformarlo. Si cambia la imagen para compartir, cambiar también su nombre: WhatsApp guarda la anterior. Si cambia el logo, cambiar también `?v=` en los iconos de `Layout.astro`.
 
 ## Proyectos actuales (resumen)
 
