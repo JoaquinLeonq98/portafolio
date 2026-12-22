@@ -1,0 +1,36 @@
+---
+import type { Etiqueta } from '../data/projects';
+import Icono from './Icono.astro';
+
+/** El problema en una frase que se enciende palabra por palabra, con sus papeles sueltos. */
+interface Props {
+  /** Título de la sección, solo para lectores de pantalla. */
+  titulo: string;
+  texto: string;
+  sueltos: Etiqueta[];
+}
+const { titulo, texto, sueltos } = Astro.props;
+---
+
+<section class="sube">
+  <h2 class="solo-lector">{titulo}</h2>
+  <p class="frase">
+    {
+      texto.split(' ').map((palabra, i) => (
+        <>
+          <span style={`--i:${i}`}>{palabra}</span>{' '}
+        </>
+      ))
+    }
+  </p>
+  <div class="sueltos" aria-hidden="true">
+    {
+      sueltos.map(({ icono, texto }, i) => (
+        <span style={`--i:${i}`}>
+          <Icono nombre={icono} />
+          {texto}
+        </span>
+      ))
+    }
+  </div>
+</section>

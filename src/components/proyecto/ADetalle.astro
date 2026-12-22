@@ -1,0 +1,74 @@
+---
+import type { ProjectEntry } from '../../data/projects';
+import Apartado from '../Apartado.astro';
+import Apartados from '../Apartados.astro';
+import Galeria from '../Galeria.astro';
+
+/** Los textos completos del proyecto, plegados. */
+interface Props {
+  project: ProjectEntry;
+}
+const { challenge, fullDescription, outcomes, techSheet, tech, support, upcoming, confidentialityNote, gallery } =
+  Astro.props.project;
+---
+
+<Apartados titulo="A detalle">
+  <Apartado icono="tabla" titulo="El reto">
+    <p>{challenge}</p>
+  </Apartado>
+  <Apartado icono="modulos" titulo="Lo que construimos">
+    {fullDescription.split('\n\n').map((parrafo) => <p>{parrafo}</p>)}
+  </Apartado>
+  {
+    outcomes && (
+      <Apartado icono="palomita" titulo="Resultados">
+        <ul>
+          {outcomes.map((resultado) => (
+            <li>{resultado}</li>
+          ))}
+        </ul>
+      </Apartado>
+    )
+  }
+  <Apartado icono="codigo" titulo="Ficha técnica">
+    <ul>
+      {techSheet.map((linea) => <li>{linea}</li>)}
+      <li>Tecnologías: {tech.join(', ')}</li>
+    </ul>
+  </Apartado>
+  {
+    support && (
+      <Apartado icono="ciclo" titulo={upcoming ? 'Soporte y próximos módulos' : 'Soporte'}>
+        <ul>
+          {support.map((linea) => (
+            <li>{linea}</li>
+          ))}
+        </ul>
+        {upcoming && (
+          <>
+            <p class="proximo">Próximamente</p>
+            <ul>
+              {upcoming.map((linea) => (
+                <li>{linea}</li>
+              ))}
+            </ul>
+          </>
+        )}
+      </Apartado>
+    )
+  }
+  {
+    confidentialityNote && (
+      <Apartado icono="candado" titulo="Confidencialidad">
+        <p>{confidentialityNote}</p>
+      </Apartado>
+    )
+  }
+  {
+    gallery && (
+      <Apartado icono="imagen" titulo="Capturas">
+        <Galeria imagenes={gallery} />
+      </Apartado>
+    )
+  }
+</Apartados>

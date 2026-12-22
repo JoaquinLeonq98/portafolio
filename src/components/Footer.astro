@@ -1,5 +1,6 @@
 ---
 import { contact, whatsappHref } from '../data/contact';
+import type { ProjectType } from '../lib/contact-schema';
 import EnlaceExterno from './EnlaceExterno.astro';
 import Flecha from './Flecha.astro';
 import Form from './Form.astro';
@@ -7,8 +8,10 @@ import Form from './Form.astro';
 interface Props {
   /** Pegado al bloque anterior, sin el espacio de sección. */
   pegado?: boolean;
+  /** Opción ya elegida en el formulario. */
+  necesidad?: ProjectType;
 }
-const { pegado = false } = Astro.props;
+const { pegado = false, necesidad } = Astro.props;
 ---
 
 <footer id="contacto" class:list={['contacto', pegado ? 'pegado' : 'bloque']}>
@@ -18,7 +21,7 @@ const { pegado = false } = Astro.props;
         <h2 id="titulo-contacto" aria-live="polite">Cuéntame qué necesitas.</h2>
         <EnlaceExterno class="boton" href={whatsappHref}>Prefiero WhatsApp <Flecha /></EnlaceExterno>
       </div>
-      <Form />
+      <Form necesidad={necesidad} />
     </div>
     <p class="pie">
       <span>© {new Date().getFullYear()} Joaquín León Quero</span>

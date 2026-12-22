@@ -1,9 +1,15 @@
 import type { APIRoute } from 'astro';
 import { projects } from '../data/projects';
+import { services } from '../data/services';
 
 export const prerender = true;
 
-const rutas = ['/', '/proyectos/', ...projects.map(({ slug }) => `/proyectos/${slug}/`)];
+const rutas = [
+  '/',
+  ...services.map(({ slug }) => `/servicios/${slug}/`),
+  '/proyectos/',
+  ...projects.map(({ slug }) => `/proyectos/${slug}/`),
+];
 
 export const GET: APIRoute = ({ site }) => {
   const urls = rutas.map((ruta) => `  <url><loc>${new URL(ruta, site)}</loc></url>`).join('\n');

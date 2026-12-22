@@ -1,0 +1,84 @@
+/* Apartados plegados: «A detalle» y preguntas frecuentes. La altura la anima `scripts/apartados.ts`. */
+.apartados {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 24px 64px;
+}
+/* El título acompaña mientras se lee un apartado largo. */
+.apartados > h2 {
+  position: sticky;
+  top: 32px;
+  align-self: start;
+}
+.apartado {
+  border-top: 1px solid var(--fina);
+}
+.apartado:last-child {
+  border-bottom: 1px solid var(--fina);
+}
+.apartado summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 84px;
+  padding-block: 14px;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.25s;
+}
+.apartado summary::-webkit-details-marker {
+  display: none;
+}
+.apartado summary:hover {
+  color: var(--acento);
+}
+.apartado .titulo {
+  margin-right: auto;
+  text-wrap: balance;
+}
+.apartado .signo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--tinta);
+  transition:
+    background 0.35s,
+    color 0.35s;
+}
+.apartado .signo .ic {
+  width: 20px;
+  height: 20px;
+}
+.apartado[open]:not(.cerrando) .signo {
+  background: var(--tinta);
+  color: var(--fondo);
+}
+.apartado[open]:not(.cerrando) .signo .ic {
+  rotate: 45deg;
+}
+.apartado .texto {
+  padding: 4px 60px 32px 0;
+  max-width: 48em;
+  color: var(--suave);
+}
+.apartado .texto.sangrado {
+  padding-left: 40px;
+}
+.apartado p + p,
+.apartado li + li {
+  margin-top: 12px;
+}
+.proximo {
+  margin-top: 24px;
+  margin-bottom: 12px;
+  color: var(--tinta);
+  font-weight: 500;
+}

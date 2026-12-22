@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import type { Portada, Punto } from '../data/projects';
+import Puntos from './Puntos.astro';
+
+/** Imagen y lienzo de puntos, bajo el título de una ficha o de un servicio. */
+interface Props {
+  portada: Portada;
+  /** Nombre que lee un lector de pantalla cuando la portada es un logotipo. */
+  nombre: string;
+  puntos: Punto[];
+  /** Nombre del grupo de botones del lienzo. */
+  grupo: string;
+}
+const { portada, nombre, puntos, grupo } = Astro.props;
+---
+
+<div class:list={['vitrina', 'entra', { ancha: portada.tipo === 'captura' }]} style="--d:.16s">
+  {
+    portada.tipo === 'captura' && (
+      <div class="retrato panel captura">
+        <Image
+          src={portada.imagen}
+          alt={portada.alt}
+          widths={[480, 800, 1200, 1700].filter((ancho) => ancho <= portada.imagen.width)}
+          sizes="(min-width: 860px) 890px, 100vw"
+          loading="eager"
+          style={`object-position:${portada.posicion ?? '50% 50%'}`}
+        />
+      </div>
+    )
+  }
+  {
+    portada.tipo === 'logo' && (
+      <div class:list={['retrato', 'panel', 'logo-caso', { gris: portada.gris }]}>
+        <Image src={portada.imagen} alt={nombre} loading="eager" />
+      </div>
+    )
+  }
+  {
+    portada.tipo === 'siglas' && (
+      <div class="retrato panel letra-caso">
+        <b>{portada.texto}</b>
+      </div>
+    )
+  }
+  <Puntos
+    puntos={puntos}
+    descripcion={`Dibujo de puntos: ${puntos.map(({ texto }) => texto).join(', ')}`}
+    grupo={grupo}
+  />
+</div>

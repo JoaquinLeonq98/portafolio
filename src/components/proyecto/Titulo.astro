@@ -1,0 +1,34 @@
+---
+import type { ProjectEntry } from '../../data/projects';
+import EnlaceExterno from '../EnlaceExterno.astro';
+import Flecha from '../Flecha.astro';
+
+interface Props {
+  project: ProjectEntry;
+}
+const { project } = Astro.props;
+---
+
+<div class="caso-titulo entra">
+  <div>
+    <h1>{project.nombre ?? project.title}</h1>
+    <p class="lema">{project.lema}</p>
+  </div>
+  <div class="fila">
+    {
+      project.href && (
+        <EnlaceExterno class="boton lleno" href={project.href}>
+          Visitar sitio <Flecha />
+        </EnlaceExterno>
+      )
+    }
+    {
+      project.documentationPdfHref && (
+        <EnlaceExterno class="boton lleno" href={project.documentationPdfHref}>
+          Documentación <Flecha />
+        </EnlaceExterno>
+      )
+    }
+    <a class="boton" href="#contacto">Quiero algo similar</a>
+  </div>
+</div>

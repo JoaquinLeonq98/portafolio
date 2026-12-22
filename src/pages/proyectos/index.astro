@@ -1,5 +1,5 @@
 ---
-import Teja from '../../components/Teja.astro';
+import Rejilla from '../../components/Rejilla.astro';
 import { projectCategories, projects } from '../../data/projects';
 import Layout from '../../layouts/Layout.astro';
 
@@ -22,19 +22,7 @@ const filtros = [['todos', 'Todos'], ...Object.entries(projectCategories)];
       }
     </div>
     <p id="cuenta" class="solo-lector" role="status"></p>
-    <ul class="rejilla">
-      {
-        projects.map((project) => (
-          <li data-tipo={project.category} class="sube">
-            <a href={`/proyectos/${project.slug}/`}>
-              <Teja project={project} sizes="(min-width: 860px) 410px, 92vw" />
-              <h2>{project.nombre ?? project.title}</h2>
-              <p>{project.resumen}</p>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <Rejilla proyectos={projects} />
   </div>
 </Layout>
 

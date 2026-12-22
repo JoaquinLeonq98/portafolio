@@ -1,0 +1,28 @@
+---
+import type { NombreIcono } from '../data/iconos';
+import Icono from './Icono.astro';
+
+/** Un título que despliega su contenido con suavidad. Va dentro de `Apartados.astro`. */
+interface Props {
+  titulo: string;
+  icono?: NombreIcono;
+}
+const { titulo, icono } = Astro.props;
+---
+
+<details class="apartado">
+  <summary>
+    {icono && <Icono nombre={icono} />}
+    <span class="titulo">{titulo}</span>
+    <span class="signo"><Icono nombre="mas" /></span>
+  </summary>
+  <div class="cuerpo">
+    <div class:list={['texto', { sangrado: icono }]}><slot /></div>
+  </div>
+</details>
+
+<script>
+  import { iniciarApartado } from '../scripts/apartados';
+
+  document.querySelectorAll<HTMLDetailsElement>('.apartado').forEach(iniciarApartado);
+</script>

@@ -1,0 +1,32 @@
+---
+import type { NombreIcono } from '../../data/iconos';
+import { projectStatuses, type ProjectEntry } from '../../data/projects';
+import Icono from '../Icono.astro';
+
+/** Cliente, tipo, periodo y estado. */
+interface Props {
+  project: ProjectEntry;
+}
+const { project } = Astro.props;
+
+const datos: { icono: NombreIcono; dato: string; valor: string }[] = [
+  { icono: 'edificio', dato: 'Cliente', valor: project.client },
+  { icono: 'modulos', dato: 'Tipo', valor: project.tipo },
+  ...(project.period ? [{ icono: 'calendario' as const, dato: 'Periodo', valor: project.period }] : []),
+  { icono: 'pulso', dato: 'Estado', valor: projectStatuses[project.status] },
+];
+---
+
+<dl class="ficha">
+  {
+    datos.map(({ icono, dato, valor }) => (
+      <div>
+        <dt>
+          <Icono nombre={icono} />
+          {dato}
+        </dt>
+        <dd>{valor}</dd>
+      </div>
+    ))
+  }
+</dl>

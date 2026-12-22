@@ -61,8 +61,9 @@ El override de `sharp` fija una versión corregida (0.35.5 o superior). Comprueb
 ## Contenido
 
 - `src/data/projects.ts`: fuente única de proyectos, galerías y enlaces.
+- `src/data/services.ts`: servicios de la portada y sus páginas en `/servicios/`.
 - `src/data/experience.ts`: trayectoria resumida; el detalle está en el CV.
-- `src/pages/`: portada, lista de proyectos y plantilla de ficha.
+- `src/pages/`: portada, lista de proyectos, y plantillas de ficha y de servicio.
 - `src/components/Ilustracion.astro`: ilustraciones de las tarjetas, con datos de ejemplo.
 - `src/scripts/`: lienzos de puntos (portada, letrero y cifras) en TypeScript, sin dependencias.
 - `src/styles/`: `global.css` define los colores e importa el resto en orden.

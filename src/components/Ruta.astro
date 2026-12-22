@@ -1,0 +1,24 @@
+---
+import type { Paso } from '../lib/ruta';
+
+/** Ruta de navegación visible; `datosRuta` la describe para los buscadores. */
+interface Props {
+  pasos: Paso[];
+}
+const { pasos } = Astro.props;
+---
+
+<nav class="ruta" aria-label="Ruta de navegación">
+  {
+    pasos.map(({ nombre, href }, i) =>
+      i < pasos.length - 1 ? (
+        <>
+          <a href={href}>{nombre}</a>
+          <span aria-hidden="true">/</span>
+        </>
+      ) : (
+        <span aria-current="page">{nombre}</span>
+      ),
+    )
+  }
+</nav>

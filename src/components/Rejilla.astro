@@ -1,0 +1,25 @@
+---
+import type { ProjectEntry } from '../data/projects';
+import Teja from './Teja.astro';
+
+/** Proyectos en columnas. `titulo` es el nivel del encabezado de cada uno. */
+interface Props {
+  proyectos: ProjectEntry[];
+  titulo?: 'h2' | 'h3';
+}
+const { proyectos, titulo: Titulo = 'h2' } = Astro.props;
+---
+
+<ul class="rejilla">
+  {
+    proyectos.map((project) => (
+      <li data-tipo={project.category} class="sube">
+        <a href={`/proyectos/${project.slug}/`}>
+          <Teja project={project} sizes="(min-width: 860px) 410px, 92vw" />
+          <Titulo>{project.nombre ?? project.title}</Titulo>
+          <p>{project.resumen}</p>
+        </a>
+      </li>
+    ))
+  }
+</ul>

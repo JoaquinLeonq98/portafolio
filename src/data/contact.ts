@@ -7,7 +7,9 @@ export const contact = {
   github: 'https://github.com/JoaquinLeonq98',
 } as const;
 
-const whatsappMessage = encodeURIComponent('Hola Joaquín, vi tu portafolio y quiero cotizar un proyecto.');
-export const whatsappHref = `https://wa.me/${contact.phoneE164.replace('+', '')}?text=${whatsappMessage}`;
+/** Enlace a WhatsApp con el mensaje ya escrito. */
+export const whatsapp = (mensaje: string) =>
+  `https://wa.me/${contact.phoneE164.replace('+', '')}?text=${encodeURIComponent(mensaje)}`;
+export const whatsappHref = whatsapp('Hola Joaquín, vi tu portafolio y quiero cotizar un proyecto.');
 
 export const cvHref = '/CV_Joaquin_Leon_2026_ES.pdf';

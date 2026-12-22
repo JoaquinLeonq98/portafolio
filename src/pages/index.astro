@@ -1,6 +1,5 @@
 ---
 import { getImage, Image } from 'astro:assets';
-import type { ComponentProps } from 'astro/types';
 import retrato from '../assets/JoaquinPerfil.jpg';
 import EnlaceExterno from '../components/EnlaceExterno.astro';
 import Experience from '../components/Experience.astro';
@@ -10,54 +9,21 @@ import Process from '../components/Process.astro';
 import Projects from '../components/Projects.astro';
 import Puntos from '../components/Puntos.astro';
 import { contact, whatsappHref } from '../data/contact';
+import { getProjectBySlug } from '../data/projects';
+import { datosServicio, services } from '../data/services';
 import Layout from '../layouts/Layout.astro';
 
-const servicios: ComponentProps<typeof Logros>['logros'] = [
-  {
-    icono: 'pantalla',
-    titulo: 'Sitios que traen clientes',
-    texto: 'Páginas web con cotización por WhatsApp, agenda en línea y SEO local.',
-    ilustracion: { tipo: 'web' },
-    ejemplo: { nombre: 'Solvatec', href: '/proyectos/solvatec/' },
-  },
-  {
-    icono: 'modulos',
-    titulo: 'Sistemas a la medida',
-    texto: 'Software propio para cuando las hojas de cálculo ya no alcanzan.',
-    ilustracion: { tipo: 'tablero' },
-    ejemplo: { nombre: 'Portal NCS', href: '/proyectos/portal-ncs/' },
-  },
-  {
-    icono: 'cohete',
-    titulo: 'Productos SaaS',
-    texto: 'De la idea a algo que se puede vender, por etapas.',
-    ilustracion: {
-      tipo: 'modulos',
-      modulos: [
-        { icono: 'persona', texto: 'Personal' },
-        { icono: 'calendario', texto: 'Vacaciones' },
-        { icono: 'megafono', texto: 'Avisos' },
-        { icono: 'mas', texto: 'Otro módulo' },
-      ],
-    },
-    ejemplo: { nombre: 'Prizmma', href: '/proyectos/prizmma/' },
-  },
-  {
-    icono: 'ciclo',
-    titulo: 'Automatización y soporte',
-    texto: 'Agentes de IA con revisión humana y mejoras a tu sistema.',
-    ilustracion: {
-      tipo: 'lista',
-      filas: [
-        { icono: 'documento', texto: 'Evidencias' },
-        { icono: 'pulso', texto: 'Reportes' },
-        { icono: 'correo', texto: 'Respuestas' },
-      ],
-      aviso: { icono: 'palomita', texto: 'Tú apruebas' },
-    },
-    ejemplo: { nombre: 'Consultorio psicoterapéutico', href: '/proyectos/sulem-rodriguez-psicoterapeuta/' },
-  },
-];
+const tarjetas = services.map(({ slug, nombre, icono, tarjeta, ejemplo }) => {
+  const proyecto = getProjectBySlug(ejemplo)!;
+  return {
+    ...tarjeta,
+    icono,
+    enlaces: [
+      { texto: nombre, href: `/servicios/${slug}/` },
+      { texto: `Ver ${proyecto.nombre ?? proyecto.title}`, href: `/proyectos/${ejemplo}/` },
+    ],
+  };
+});
 
 const inicio = new URL('/', Astro.site).href;
 const persona = { '@id': `${inicio}#persona` };
@@ -86,16 +52,7 @@ const datos = {
       knowsAbout: ['Desarrollo de software a la medida', 'Páginas web', 'Agentes de IA', 'Automatización', 'SaaS'],
       sameAs: [contact.linkedin, contact.github],
     },
-    ...servicios.map(({ titulo, texto }) => ({
-      '@type': 'Service',
-      name: titulo,
-      description: texto,
-      provider: persona,
-      areaServed: [
-        { '@type': 'Country', name: 'México' },
-        { '@type': 'Place', name: 'Otros países, en remoto' },
-      ],
-    })),
+    ...services.map((servicio) => datosServicio(servicio, inicio)),
   ],
 };
 ---
@@ -141,9 +98,7 @@ const datos = {
 
   <section id="servicios" class="ancho bloque">
     <h2 class="sube">¿En qué te puedo ayudar?</h2>
-    <Logros
-      logros={servicios}
-    />
+    <Logros logros={tarjetas} />
     <Process />
   </section>
 

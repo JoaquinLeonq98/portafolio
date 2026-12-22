@@ -1,0 +1,26 @@
+---
+import type { ProjectEntry } from '../../data/projects';
+import Cifra from '../Cifra.astro';
+import Icono from '../Icono.astro';
+
+/** La cifra dibujada con puntos y lo que la acompaña. */
+type Props = Pick<ProjectEntry, 'cifra' | 'extras'>;
+const { cifra, extras } = Astro.props;
+---
+
+<section class="cifra-caso">
+  <div class="panel cifra sube">
+    <Cifra texto={cifra.texto} />
+    <p>{cifra.pie}</p>
+  </div>
+  <ul>
+    {
+      extras.map(({ icono, texto }) => (
+        <li class="panel sube">
+          <Icono nombre={icono} />
+          <p>{texto}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
