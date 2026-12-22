@@ -5,6 +5,10 @@ allowBuilds:
 
 # Equivalentes a package.json#overrides para instalaciones con pnpm.
 overrides:
+  # svgo (vía astro) pide versiones con alertas de seguridad de css-what y domutils;
+  # css-select 7 trae las corregidas. Quitar cuando svgo la use.
+  css-select: ^7.0.0
+  css-what: ^8.1.0
   sharp: ^0.35.5
   # Solo pnpm la instala, a través de @netlify/dev-utils, que fija una versión vulnerable.
   semver: ^7.8.6
