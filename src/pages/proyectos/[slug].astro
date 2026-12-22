@@ -1,17 +1,18 @@
 ---
-import { Image } from 'astro:assets';
 import Capas from '../../components/Capas.astro';
-import Cifra from '../../components/Cifra.astro';
-import Detalle from '../../components/Detalle.astro';
-import EnlaceExterno from '../../components/EnlaceExterno.astro';
-import Flecha from '../../components/Flecha.astro';
-import Galeria from '../../components/Galeria.astro';
-import Icono from '../../components/Icono.astro';
+import Frase from '../../components/Frase.astro';
 import Logros from '../../components/Logros.astro';
-import Puntos from '../../components/Puntos.astro';
-import type { NombreIcono } from '../../data/iconos';
-import { projects, projectStatuses } from '../../data/projects';
+import ADetalle from '../../components/proyecto/ADetalle.astro';
+import Dato from '../../components/proyecto/Dato.astro';
+import Destacada from '../../components/proyecto/Destacada.astro';
+import Ficha from '../../components/proyecto/Ficha.astro';
+import Titulo from '../../components/proyecto/Titulo.astro';
+import Ruta from '../../components/Ruta.astro';
+import Sigue from '../../components/Sigue.astro';
+import Vitrina from '../../components/Vitrina.astro';
+import { projects } from '../../data/projects';
 import Layout from '../../layouts/Layout.astro';
+import { datosRuta } from '../../lib/ruta';
 
 export function getStaticPaths() {
   return projects.map((project, i) => ({
@@ -21,137 +22,29 @@ export function getStaticPaths() {
 }
 
 const { project, siguiente } = Astro.props;
-const { portada, outcomes, support, upcoming, gallery } = project;
 const nombre = project.nombre ?? project.title;
 const tituloLogros = project.tituloLogros ?? 'Qué se resolvió';
 
-const ficha: { icono: NombreIcono; dato: string; valor: string }[] = [
-  { icono: 'edificio', dato: 'Cliente', valor: project.client },
-  { icono: 'modulos', dato: 'Tipo', valor: project.tipo },
-  ...(project.period ? [{ icono: 'calendario' as const, dato: 'Periodo', valor: project.period }] : []),
-  { icono: 'pulso', dato: 'Estado', valor: projectStatuses[project.status] },
+const pasos = [
+  { nombre: 'Inicio', href: '/' },
+  { nombre: 'Proyectos', href: '/proyectos/' },
+  { nombre, href: `/proyectos/${project.slug}/` },
 ];
-
-const ruta = {
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { name: 'Inicio', url: '/' },
-    { name: 'Proyectos', url: '/proyectos/' },
-    { name: nombre, url: `/proyectos/${project.slug}/` },
-  ].map(({ name, url }, i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(url, Astro.site).href })),
-};
 ---
 
 <Layout
   title={`${project.title} — ${project.kind} | Joaquín León Quero`}
   description={project.excerpt}
-  datos={ruta}
+  datos={datosRuta(pasos, Astro.site)}
   contactoPegado
 >
   <article class="caso">
     <div class="ancho">
-      <nav class="ruta" aria-label="Ruta de navegación">
-        <a href="/">Inicio</a><span aria-hidden="true">/</span>
-        <a href="/proyectos/">Proyectos</a><span aria-hidden="true">/</span>
-        <span aria-current="page">{nombre}</span>
-      </nav>
-
-      <div class="caso-titulo entra">
-        <div>
-          <h1>{nombre}</h1>
-          <p class="lema">{project.lema}</p>
-        </div>
-        <div class="fila">
-          {
-            project.href && (
-              <EnlaceExterno class="boton lleno" href={project.href}>
-                Visitar sitio <Flecha />
-              </EnlaceExterno>
-            )
-          }
-          {
-            project.documentationPdfHref && (
-              <EnlaceExterno class="boton lleno" href={project.documentationPdfHref}>
-                Documentación <Flecha />
-              </EnlaceExterno>
-            )
-          }
-          <a class="boton" href="#contacto">Quiero algo similar</a>
-        </div>
-      </div>
-
-      <div class:list={['vitrina', 'entra', { ancha: portada.tipo === 'captura' }]} style="--d:.16s">
-        {
-          portada.tipo === 'captura' && (
-            <div class="retrato panel captura">
-              <Image
-                src={portada.imagen}
-                alt={portada.alt}
-                widths={[480, 800, 1200, 1700].filter((ancho) => ancho <= portada.imagen.width)}
-                sizes="(min-width: 860px) 890px, 100vw"
-                loading="eager"
-                style={`object-position:${portada.posicion ?? '50% 50%'}`}
-              />
-            </div>
-          )
-        }
-        {
-          portada.tipo === 'logo' && (
-            <div class:list={['retrato', 'panel', 'logo-caso', { gris: portada.gris }]}>
-              <Image src={portada.imagen} alt={nombre} loading="eager" />
-            </div>
-          )
-        }
-        {
-          portada.tipo === 'siglas' && (
-            <div class="retrato panel letra-caso">
-              <b>{portada.texto}</b>
-            </div>
-          )
-        }
-        <Puntos
-          puntos={project.puntos}
-          descripcion={`Dibujo de puntos: ${project.puntos.map(({ texto }) => texto).join(', ')}`}
-          grupo={tituloLogros}
-        />
-      </div>
-
-      <dl class="ficha">
-        {
-          ficha.map(({ icono, dato, valor }) => (
-            <div>
-              <dt>
-                <Icono nombre={icono} />
-                {dato}
-              </dt>
-              <dd>{valor}</dd>
-            </div>
-          ))
-        }
-      </dl>
-
-      <section class="sube">
-        <h2 class="solo-lector">El reto</h2>
-        <p class="frase">
-          {
-            project.retoCorto.split(' ').map((palabra, i) => (
-              <>
-                <span style={`--i:${i}`}>{palabra}</span>{' '}
-              </>
-            ))
-          }
-        </p>
-        <div class="sueltos" aria-hidden="true">
-          {
-            project.sueltos.map(({ icono, texto }, i) => (
-              <span style={`--i:${i}`}>
-                <Icono nombre={icono} />
-                {texto}
-              </span>
-            ))
-          }
-        </div>
-      </section>
+      <Ruta pasos={pasos} />
+      <Titulo project={project} />
+      <Vitrina portada={project.portada} nombre={nombre} puntos={project.puntos} grupo={tituloLogros} />
+      <Ficha project={project} />
+      <Frase titulo="El reto" texto={project.retoCorto} sueltos={project.sueltos} />
 
       <section>
         <h2 class="sube">{tituloLogros}</h2>
@@ -159,114 +52,20 @@ const ruta = {
         <p class="nota">{project.nota}</p>
       </section>
 
-      {
-        project.destacada && (
-          <div class="galeria">
-            <figure class="panel sube">
-              <Image
-                src={project.destacada.imagen}
-                alt={project.destacada.alt}
-                widths={[480, 800, 1240, 1860, 2160]}
-                sizes="(min-width: 1296px) 1232px, 95vw"
-              />
-            </figure>
-          </div>
-        )
-      }
+      {project.destacada && <Destacada {...project.destacada} />}
 
       <section class="capas-caso panel sube">
         <h2>Cómo está hecho</h2>
         <Capas capas={project.capas} />
       </section>
 
-      <section class="cifra-caso">
-        <div class="panel cifra sube">
-          <Cifra texto={project.cifra.texto} />
-          <p>{project.cifra.pie}</p>
-        </div>
-        <ul>
-          {
-            project.extras.map(({ icono, texto }) => (
-              <li class="panel sube">
-                <Icono nombre={icono} />
-                <p>{texto}</p>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
-
-      <section class="detalle sube">
-        <h2>A detalle</h2>
-        <div>
-          <Detalle icono="tabla" titulo="El reto">
-            <p>{project.challenge}</p>
-          </Detalle>
-          <Detalle icono="modulos" titulo="Lo que construimos">
-            {project.fullDescription.split('\n\n').map((parrafo) => <p>{parrafo}</p>)}
-          </Detalle>
-          {
-            outcomes && (
-              <Detalle icono="palomita" titulo="Resultados">
-                <ul>
-                  {outcomes.map((resultado) => (
-                    <li>{resultado}</li>
-                  ))}
-                </ul>
-              </Detalle>
-            )
-          }
-          <Detalle icono="codigo" titulo="Ficha técnica">
-            <ul>
-              {project.techSheet.map((linea) => <li>{linea}</li>)}
-              <li>Tecnologías: {project.tech.join(', ')}</li>
-            </ul>
-          </Detalle>
-          {
-            support && (
-              <Detalle icono="ciclo" titulo={upcoming ? 'Soporte y próximos módulos' : 'Soporte'}>
-                <ul>
-                  {support.map((linea) => (
-                    <li>{linea}</li>
-                  ))}
-                </ul>
-                {upcoming && (
-                  <>
-                    <p class="proximo">Próximamente</p>
-                    <ul>
-                      {upcoming.map((linea) => (
-                        <li>{linea}</li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-              </Detalle>
-            )
-          }
-          {
-            project.confidentialityNote && (
-              <Detalle icono="candado" titulo="Confidencialidad">
-                <p>{project.confidentialityNote}</p>
-              </Detalle>
-            )
-          }
-          {
-            gallery && (
-              <Detalle icono="imagen" titulo="Capturas">
-                <Galeria imagenes={gallery} />
-              </Detalle>
-            )
-          }
-        </div>
-      </section>
-
-      <a class="sigue panel" href={`/proyectos/${siguiente.slug}/`}>
-        <div>
-          <span class="suave">Siguiente proyecto</span>
-          <h2>{siguiente.nombre ?? siguiente.title}</h2>
-        </div>
-        <Flecha />
-      </a>
+      <Dato cifra={project.cifra} extras={project.extras} />
+      <ADetalle project={project} />
+      <Sigue
+        texto="Siguiente proyecto"
+        nombre={siguiente.nombre ?? siguiente.title}
+        href={`/proyectos/${siguiente.slug}/`}
+      />
     </div>
   </article>
 </Layout>

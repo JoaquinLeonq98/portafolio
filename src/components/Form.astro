@@ -1,6 +1,12 @@
 ---
 import { contact } from '../data/contact';
-import { projectTypes } from '../lib/contact-schema';
+import { projectTypes, type ProjectType } from '../lib/contact-schema';
+
+interface Props {
+  /** Opción de «¿Qué necesitas?» ya elegida, en las páginas de servicio. */
+  necesidad?: ProjectType;
+}
+const { necesidad } = Astro.props;
 ---
 
 <form id="formulario">
@@ -16,7 +22,7 @@ import { projectTypes } from '../lib/contact-schema';
     ¿Qué necesitas?
     <select name="projectType">
       <option value="">Elige una opción</option>
-      {Object.entries(projectTypes).map(([valor, texto]) => <option value={valor}>{texto}</option>)}
+      {Object.entries(projectTypes).map(([valor, texto]) => <option value={valor} selected={valor === necesidad}>{texto}</option>)}
     </select>
   </label>
   <label>

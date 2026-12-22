@@ -216,12 +216,17 @@
   font-weight: 500;
   letter-spacing: -0.05em;
 }
+.enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-top: 6px;
+}
 .ejemplo {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  margin-top: 6px;
   font-weight: 500;
   text-decoration: none;
 }
@@ -307,7 +312,7 @@
 .rejilla .teja.azul {
   background: #0369a1;
 }
-.rejilla h2 {
+.rejilla :is(h2, h3) {
   margin-top: 18px;
   font-size: 26px;
   letter-spacing: -0.03em;
@@ -328,7 +333,7 @@
 .galeria figure + figure {
   margin-top: 16px;
 }
-/* Capas, cifra y detalle */
+/* Capas y cifra */
 .capas-caso {
   padding: clamp(24px, 4.6vw, 64px);
 }
@@ -426,52 +431,6 @@
   height: 34px;
   color: var(--acento);
 }
-.detalle {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 24px 64px;
-}
-.detalle details {
-  border-top: 1px solid var(--fina);
-}
-.detalle details:last-child {
-  border-bottom: 1px solid var(--fina);
-}
-.detalle summary {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  min-height: 76px;
-  font-size: 21px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  cursor: pointer;
-  list-style: none;
-}
-.detalle summary::-webkit-details-marker {
-  display: none;
-}
-.detalle summary span {
-  margin-right: auto;
-}
-.detalle summary .ic:last-child {
-  transition: rotate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.detalle [open] summary .ic:last-child {
-  rotate: 45deg;
-}
-.detalle summary:hover {
-  color: var(--acento);
-}
-.detalle details > div {
-  padding: 0 0 28px 40px;
-  color: var(--suave);
-  max-width: 44em;
-}
-.detalle details p + p,
-.detalle li + li {
-  margin-top: 12px;
-}
 .caso > .ancho > .sigue {
   margin-top: clamp(80px, 10vw, 144px);
 }
@@ -498,18 +457,12 @@
 }
 
 /* Capturas plegadas y su visor */
-.proximo {
-  margin-top: 24px;
-  margin-bottom: 12px;
-  color: var(--tinta);
-  font-weight: 500;
-}
 .capturas {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
   gap: 12px;
 }
-.detalle .capturas li {
+.apartado .capturas li {
   margin: 0;
 }
 .capturas button {
@@ -549,4 +502,9 @@
   max-height: calc(94vh - 110px);
   margin-inline: auto;
   border-radius: 14px;
+}
+/* Páginas de servicio: el título es una frase, no un nombre */
+.servicio-titulo h1 {
+  max-width: 12.5em;
+  font-size: clamp(40px, 6vw, 84px);
 }

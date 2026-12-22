@@ -5,14 +5,14 @@ import Icono from './Icono.astro';
 import Ilustracion from './Ilustracion.astro';
 
 interface Props {
-  logros: (Logro & { ejemplo?: { nombre: string; href: string } })[];
+  logros: (Logro & { enlaces?: { texto: string; href: string }[] })[];
 }
 const { logros } = Astro.props;
 ---
 
 <ul class:list={['logros', `n${logros.length}`]}>
   {
-    logros.map(({ icono, titulo, texto, ilustracion, ejemplo }) => (
+    logros.map(({ icono, titulo, texto, ilustracion, enlaces }) => (
       <li class="logro panel sube">
         <Ilustracion datos={ilustracion} />
         <div class="dice">
@@ -20,10 +20,14 @@ const { logros } = Astro.props;
           <div>
             <h3>{titulo}</h3>
             <p>{texto}</p>
-            {ejemplo && (
-              <a class="ejemplo" href={ejemplo.href}>
-                Ver {ejemplo.nombre} <Flecha />
-              </a>
+            {enlaces && (
+              <div class="enlaces">
+                {enlaces.map(({ texto, href }) => (
+                  <a class="ejemplo" href={href}>
+                    {texto} <Flecha />
+                  </a>
+                ))}
+              </div>
             )}
           </div>
         </div>

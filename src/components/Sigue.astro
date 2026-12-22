@@ -1,0 +1,19 @@
+---
+import Flecha from './Flecha.astro';
+
+/** Paso a la siguiente ficha o servicio. */
+interface Props {
+  texto: string;
+  nombre: string;
+  href: string;
+}
+const { texto, nombre, href } = Astro.props;
+---
+
+<a class="sigue panel" href={href}>
+  <div>
+    <span class="suave">{texto}</span>
+    <h2>{nombre}</h2>
+  </div>
+  <Flecha />
+</a>

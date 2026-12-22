@@ -487,6 +487,9 @@
       stroke-dashoffset: 0;
     }
   }
+  .apartado .signo .ic {
+    transition: rotate 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
   /* Cambio de tema: el nuevo entra como puntos que crecen */
   .cambiando-tema::view-transition-old(root) {
     animation: none;

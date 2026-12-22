@@ -1,0 +1,89 @@
+---
+import Apartado from '../../components/Apartado.astro';
+import Apartados from '../../components/Apartados.astro';
+import EnlaceExterno from '../../components/EnlaceExterno.astro';
+import Frase from '../../components/Frase.astro';
+import Logros from '../../components/Logros.astro';
+import Process from '../../components/Process.astro';
+import Rejilla from '../../components/Rejilla.astro';
+import Ruta from '../../components/Ruta.astro';
+import Sigue from '../../components/Sigue.astro';
+import Vitrina from '../../components/Vitrina.astro';
+import { whatsapp } from '../../data/contact';
+import { getProjectBySlug } from '../../data/projects';
+import { datosServicio, services } from '../../data/services';
+import Layout from '../../layouts/Layout.astro';
+import { datosRuta } from '../../lib/ruta';
+
+export function getStaticPaths() {
+  return services.map((servicio, i) => ({
+    params: { slug: servicio.slug },
+    props: { servicio, siguiente: services[(i + 1) % services.length] },
+  }));
+}
+
+const { servicio, siguiente } = Astro.props;
+const pasos = [
+  { nombre: 'Inicio', href: '/' },
+  { nombre: servicio.nombre, href: `/servicios/${servicio.slug}/` },
+];
+const datos = {
+  '@graph': [datosRuta(pasos, Astro.site), datosServicio(servicio, new URL('/', Astro.site).href)],
+};
+---
+
+<Layout
+  title={servicio.title}
+  description={servicio.description}
+  datos={datos}
+  necesidad={servicio.necesidad}
+  contactoPegado
+>
+  <article class="caso">
+    <div class="ancho">
+      <Ruta pasos={pasos} />
+      <div class="caso-titulo servicio-titulo entra">
+        <div>
+          <h1>{servicio.h1}</h1>
+          <p class="lema">{servicio.lema}</p>
+        </div>
+        <div class="fila">
+          <EnlaceExterno class="boton lleno" href={whatsapp(servicio.saludo)}>Cotizar por WhatsApp</EnlaceExterno>
+          <a class="boton" href="#ejemplos">Ver ejemplos</a>
+        </div>
+      </div>
+      <Vitrina
+        portada={servicio.portada}
+        nombre={servicio.nombre}
+        puntos={servicio.puntos}
+        grupo={`Qué resuelve: ${servicio.nombre}`}
+      />
+      <Frase titulo="El problema" texto={servicio.problema} sueltos={servicio.sueltos} />
+
+      <section>
+        <h2 class="sube">Qué puede incluir</h2>
+        <Logros logros={servicio.incluye} />
+        <p class="nota">Ilustraciones con datos de ejemplo.</p>
+      </section>
+
+      <section><Process /></section>
+
+      <section id="ejemplos">
+        <h2 class="sube">Proyectos parecidos</h2>
+        <Rejilla proyectos={servicio.proyectos.map((slug) => getProjectBySlug(slug)!)} titulo="h3" />
+      </section>
+
+      <Apartados titulo="Preguntas frecuentes">
+        {
+          servicio.preguntas.map(({ pregunta, respuesta }) => (
+            <Apartado titulo={pregunta}>
+              <p>{respuesta}</p>
+            </Apartado>
+          ))
+        }
+      </Apartados>
+
+      <Sigue texto="Otro servicio" nombre={siguiente.nombre} href={`/servicios/${siguiente.slug}/`} />
+    </div>
+  </article>
+</Layout>

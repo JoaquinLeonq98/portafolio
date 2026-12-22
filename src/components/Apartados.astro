@@ -1,0 +1,12 @@
+---
+/** Sección con título a un lado y una lista de `Apartado.astro` al otro. */
+interface Props {
+  titulo: string;
+}
+const { titulo } = Astro.props;
+---
+
+<section class="apartados sube">
+  <h2>{titulo}</h2>
+  <div><slot /></div>
+</section>

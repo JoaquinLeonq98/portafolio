@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import type { ProjectEntry } from '../../data/projects';
+
+/** Imagen ancha después de las tarjetas. */
+type Props = NonNullable<ProjectEntry['destacada']>;
+const { imagen, alt } = Astro.props;
+---
+
+<div class="galeria">
+  <figure class="panel sube">
+    <Image src={imagen} alt={alt} widths={[480, 800, 1240, 1860, 2160]} sizes="(min-width: 1296px) 1232px, 95vw" />
+  </figure>
+</div>
