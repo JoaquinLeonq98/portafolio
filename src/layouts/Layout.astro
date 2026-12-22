@@ -49,9 +49,10 @@ const imagen = new URL('/compartir-jl.jpg', Astro.site);
     <meta name="google-site-verification" content="uzl5io4MBs8Wzb-F12c4wSGsHz3SVxJA23SHkH4AQ8c" />
     <meta name="twitter:card" content="summary_large_image" />
     {noIndexar ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {/* `?v=` obliga a navegadores y a Google a soltar el icono anterior; cambiarlo si cambia el logo. */}
+    <link rel="icon" href="/favicon.ico?v=jl" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=jl" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=jl" />
     <link rel="preload" href={letra} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     {
