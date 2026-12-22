@@ -32,7 +32,7 @@ Full-stack developer who combines product delivery (web, backend, deployment) wi
 - Astro 7 + Tailwind 4 + TypeScript, deployed on Cloudflare Workers; only `/api/contact` is on-demand.
 - Projects live in `src/data/projects.ts` (single source). Contact form posts to `/api/contact` (Resend).
 - Copy is in Spanish. The CV (`public/CV_Joaquin_Leon_2026_ES.pdf`, Dec 2026) is the source of truth for profile, experience, skills and featured work.
-- Must support light and dark themes (user request, Oct 2026). Sulem live URL is `https://sulem-rodriguez-psicoterapia.netlify.app/`. NCS next module (Excel → Word evidence batches) is specified and not yet built.
+- Must support light and dark themes (user request, Oct 2026). Sulem live URL is `https://psicologiaconsule.com/`. NCS next module (Excel → Word evidence batches) is specified and not yet built.
 
 ## Brand Commitments
 

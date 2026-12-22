@@ -48,7 +48,7 @@ Sitio personal de **Joaquín León Quero** (Astro 7 + Tailwind + TypeScript, des
 - `portal-ncs` (en producción, https://portal.ncs.com.mx): horas, capacidad, órdenes de compra, reportes y evidencias de QA en lote.
 - `lg-system` (en desarrollo, confidencial): UVA de etiquetado.
 - `solvatec` (https://solvatec.com.mx/): sitio de maquila y logística.
-- `sulem-rodriguez-psicoterapeuta` (https://sulem-rodriguez-psicoterapia.netlify.app/): agenda con Google Calendar. El dominio psicologia-sulem.com no existía al 2026-12-21.
+- `sulem-rodriguez-psicoterapeuta` (https://psicologiaconsule.com/): agenda con Google Calendar.
 - `zyra-mexico`, `coparmex-evo-queretaro`, `bank-core` (demo), `cafeteria-wordpress-astro`, `punto-de-venta`.
 
 ## Convenciones

@@ -641,7 +641,7 @@ export const projects: ProjectEntry[] = [
     client: 'Sulem Rodríguez',
     tipo: 'Sitio con agenda en línea',
     period: 'Abril a octubre de 2026',
-    href: 'https://sulem-rodriguez-psicoterapia.netlify.app/',
+    href: 'https://psicologiaconsule.com/',
     excerpt:
       'Sitio para un consultorio de psicoterapia con agenda propia: los pacientes ven la disponibilidad real y reservan su sesión, presencial o en línea.',
     resumen: 'Citas que se reservan solas',
